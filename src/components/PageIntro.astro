@@ -1,0 +1,63 @@
+---
+/** Opening composition for section pages: large serif title, lede, optional art on the right. */
+interface Props {
+  title: string;
+  lede?: string;
+  class?: string;
+}
+const { title, lede, class: cls } = Astro.props;
+const hasArt = Astro.slots.has("art");
+---
+
+<header class:list={["page-intro wrap", cls, { "has-art": hasArt }]}>
+  <div class="pi-text">
+    <h1 class="title-xl rise">{title}</h1>
+    {lede && <p class="lede rise" style="--i:1">{lede}</p>}
+    <div class="pi-extra rise" style="--i:2"><slot /></div>
+  </div>
+  {hasArt && <div class="pi-art"><slot name="art" /></div>}
+</header>
+
+<style>
+  .page-intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    row-gap: var(--s-6);
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-bottom: var(--s-8);
+  }
+
+  .pi-text {
+    grid-column: 1 / span 8;
+    align-self: end;
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+
+  .has-art .pi-text {
+    grid-column: 1 / span 6;
+  }
+
+  .pi-extra:empty {
+    display: none;
+  }
+
+  .pi-art {
+    grid-column: 8 / -1;
+    position: relative;
+  }
+
+  @media (max-width: 48rem) {
+    .pi-text,
+    .has-art .pi-text,
+    .pi-art {
+      grid-column: 1 / -1;
+    }
+
+    .pi-art {
+      grid-row: 1;
+    }
+  }
+</style>

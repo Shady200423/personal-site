@@ -1,31 +1,365 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site, languages } from "../data/site";
+import ArrowLink from "../components/ArrowLink.astro";
+import { cv, site } from "../lib/data";
+
+const core = cv.experience.filter((e) => e.group === "core");
+const other = cv.experience.filter((e) => e.group === "other");
 ---
 
-<BaseLayout title={`CV — ${site.name}`} description="Academic CV" lang="en">
-  <section class="section">
-    <div class="container-wide">
-      <div class="mx-auto max-w-2xl text-center">
-        <h1 class="text-4xl font-display">Academic CV</h1>
-        <p class="mt-4 text-lg text-ink-700 dark:text-ink-200">
-          Choose your preferred language to view the CV.
-        </p>
-        <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          {languages.map((language) => (
-            <a class="solid-button" href={`/${language.code}/cv/`}>{language.label}</a>
-          ))}
-        </div>
-      </div>
+<BaseLayout
+  title="CV"
+  description={`Curriculum vitae of ${site.name}: education at USI, experience in web development, AI education and field research, skills and languages.`}
+  bodyClass="t-cv"
+>
+  <header class="wrap cv-head">
+    <div>
+      <h1 class="title-xl rise">Curriculum vitae</h1>
+      <p class="lede rise" style="--i:1">{cv.summary}</p>
     </div>
-  </section>
+    <div class="cv-actions no-print">
+      {
+        site.cvPdf ? (
+          <a class="button" href={site.cvPdf} download>
+            Download PDF
+          </a>
+        ) : (
+          <button class="button" type="button" data-print>
+            Print or save as PDF
+          </button>
+        )
+      }
+      <ArrowLink href="/contact/">Contact</ArrowLink>
+    </div>
+  </header>
+
+  <div class="wrap cv">
+    <section class="block" aria-labelledby="edu">
+      <h2 id="edu" class="b-title">Education</h2>
+      <ol class="entries" role="list">
+        {
+          cv.education.map((e) => (
+            <li class="entry">
+              <p class="period">{e.period}</p>
+              <div>
+                <h3>{e.title}</h3>
+                <p class="org">{e.organisation}</p>
+                {e.details.length > 0 && (
+                  <ul class="details">
+                    {e.details.map((d) => (
+                      <li>{d}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <details class="courses">
+        <summary>Additional courses at USI ({cv.courses.length})</summary>
+        <ul class="details">{cv.courses.map((c) => <li>{c}</li>)}</ul>
+      </details>
+    </section>
+
+    <section class="block" aria-labelledby="exp">
+      <h2 id="exp" class="b-title">Experience</h2>
+      <ol class="entries" role="list">
+        {
+          core.map((e) => (
+            <li class="entry">
+              <p class="period">{e.period}</p>
+              <div>
+                <h3>{e.project ? <a href={`/work/${e.project}/`}>{e.title}</a> : e.title}</h3>
+                <p class="org">{e.organisation}</p>
+                {e.details.length > 0 && (
+                  <ul class="details">
+                    {e.details.map((d) => (
+                      <li>{d}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    {
+      other.length > 0 && (
+        <section class="block" aria-labelledby="other">
+          <h2 id="other" class="b-title">Other work</h2>
+          <ol class="entries compact" role="list">
+            {other.map((e) => (
+              <li class="entry">
+                <p class="period">{e.period}</p>
+                <div>
+                  <h3>{e.title}</h3>
+                  <p class="org">{e.organisation}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <section class="block" aria-labelledby="act">
+      <h2 id="act" class="b-title">Additional activities</h2>
+      <ol class="entries compact" role="list">
+        {
+          cv.activities.map((e) => (
+            <li class="entry">
+              <p class="period">{e.period}</p>
+              <div>
+                <h3>{e.title}</h3>
+                <p class="org">{e.organisation}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="skills">
+      <h2 id="skills" class="b-title">Skills</h2>
+      <div class="skills">
+        {
+          cv.skills.map((g) => (
+            <div>
+              <h3 class="s-group">{g.group}</h3>
+              <dl class="levels">
+                {g.items.map((i) => (
+                  <div>
+                    <dt>{i.name}</dt>
+                    <dd data-level={i.level.toLowerCase()}>{i.level}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="block two" aria-label="Languages and interests">
+      <div>
+        <h2 class="b-title">Languages</h2>
+        <dl class="levels">
+          {
+            cv.languages.map((l) => (
+              <div>
+                <dt>{l.name}</dt>
+                <dd>{l.level}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div>
+        <h2 class="b-title">Interests</h2>
+        <ul class="details">{cv.interests.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <script>
-  const saved = localStorage.getItem("language");
-  const browser = navigator.language?.startsWith("it") ? "it" : "en";
-  const target = saved || browser;
-  if (location.pathname === "/cv" || location.pathname === "/cv/") {
-    window.location.replace(`/${target}/cv/`);
-  }
+  document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
 </script>
+
+<style>
+  .cv-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--s-6);
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-bottom: var(--s-7);
+  }
+
+  .cv-head > div:first-child {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .cv-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .cv {
+    display: grid;
+    gap: var(--s-8);
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    border-top: 1px solid var(--ink);
+    padding-top: var(--s-5);
+  }
+
+  .b-title {
+    grid-column: 1 / span 3;
+    font-size: var(--step-2);
+  }
+
+  .entries,
+  .skills,
+  .courses {
+    grid-column: 4 / -1;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--s-5);
+    padding-bottom: var(--s-5);
+    margin-bottom: var(--s-5);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .period {
+    font-size: var(--step--1);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2em;
+  }
+
+  .entry h3 {
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+
+  .entry h3 a {
+    text-decoration-color: var(--accent);
+  }
+
+  .org {
+    margin-top: var(--s-1);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .details {
+    margin-top: var(--s-3);
+    padding-left: 1.1em;
+    display: grid;
+    gap: var(--s-2);
+    max-width: 44rem;
+  }
+
+  .details li::marker {
+    color: var(--rule-strong);
+  }
+
+  .compact .entry {
+    padding-bottom: var(--s-3);
+    margin-bottom: var(--s-3);
+  }
+
+  .courses {
+    margin-top: var(--s-5);
+  }
+
+  .courses summary {
+    cursor: pointer;
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--s-6) var(--s-5);
+  }
+
+  .s-group {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-bottom: var(--s-3);
+  }
+
+  .levels {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .levels div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-bottom: var(--s-2);
+    border-bottom: 1px dotted var(--rule-strong);
+  }
+
+  .levels dd {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .two {
+    row-gap: var(--s-6);
+  }
+
+  .two > div {
+    grid-column: span 6;
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+  }
+
+  @media (max-width: 60rem) {
+    .b-title,
+    .entries,
+    .skills,
+    .courses,
+    .two > div {
+      grid-column: 1 / -1;
+    }
+
+    .b-title {
+      margin-bottom: var(--s-5);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: var(--s-1);
+    }
+  }
+
+  @media print {
+    .cv-head {
+      padding-top: 0;
+    }
+
+    .cv {
+      gap: 1.5rem;
+    }
+
+    .entry {
+      break-inside: avoid;
+    }
+
+    .courses[open] summary {
+      display: none;
+    }
+  }
+</style>

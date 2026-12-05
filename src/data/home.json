@@ -1,0 +1,10 @@
+{
+  "intro": "I study communication at USI in Lugano. Most of my time goes to the space between media and technology: building a website for an academic division, teaching students how to use generative AI, and collecting data in schools for research on children and media.",
+  "statement": "Communication Space is the journal where I think in public — about how AI is changing the way we inform ourselves, how media systems shape opinion, and what it takes to communicate clearly in a digital society.",
+  "featured": ["ica-history-division-website", "digicamp-ai-and-communication", "mike-study", "documentary-and-podcast"],
+  "invitation": {
+    "title": "Working on something where communication meets technology?",
+    "text": "I'm open to research collaborations, student projects and conversations about AI and media. The fastest way to reach me is email.",
+    "label": "Write to me"
+  }
+}

@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import { getArticles, getCategories, slugify } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  const tags = new Map<string, string>();
+  articles.forEach((a) => a.data.tags.forEach((t) => tags.set(slugify(t), t)));
+  return [...tags.entries()].map(([slug, label]) => ({
+    params: { tag: slug },
+    props: { label, articles: articles.filter((a) => a.data.tags.some((t) => slugify(t) === slug)) }
+  }));
+}
+
+const { label, articles } = Astro.props;
+const categories = await getCategories();
+---
+
+<BaseLayout title={`Tagged “${label}” — Journal`} editorial description={`Journal articles tagged ${label}.`}>
+  <header class="wrap head">
+    <p class="kicker"><a href="/journal/">Journal</a></p>
+    <h1 class="title-l rise">Tagged “{label}”</h1>
+    <p class="meta">
+      {articles.length} {articles.length === 1 ? "article" : "articles"}. See also
+      <a href={`/explore/?tag=${slugify(label)}`}>projects and research with this tag</a>.
+    </p>
+  </header>
+  <section class="wrap section" aria-label="Articles">
+    <ol class="grid-list" role="list">
+      {articles.map((a) => <li><ArticleCard article={a} category={categories.get(a.data.category)?.title} headingLevel="h2" /></li>)}
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    display: grid;
+    gap: var(--s-4);
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+  }
+
+  .grid-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--s-7) var(--s-6);
+  }
+</style>

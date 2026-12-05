@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  href: string;
+  class?: string;
+  external?: boolean;
+  download?: boolean;
+}
+const { href, class: cls, external = false, download = false } = Astro.props;
+---
+
+<a
+  class:list={["link-arrow", cls]}
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  download={download || undefined}
+  ><slot /><Icon name={download ? "download" : external ? "arrow-up-right" : "arrow"} />{
+    external && <span class="visually-hidden"> (opens in a new tab)</span>
+  }</a
+>

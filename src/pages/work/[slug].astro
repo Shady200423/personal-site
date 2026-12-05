@@ -1,0 +1,303 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArrowLink from "../../components/ArrowLink.astro";
+import Cover from "../../components/Cover.astro";
+import ProjectTile from "../../components/ProjectTile.astro";
+import { getProjects, formatPeriod, statusLabel, slugify, type Project } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] }
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const isExternal = (url: string) => /^https?:\/\//.test(url);
+
+const facts = [
+  { label: "Role", value: data.role },
+  { label: "Organisation", value: data.organisation },
+  { label: "Period", value: formatPeriod(data.start, data.end, data.status) },
+  { label: "Type", value: data.kind }
+].filter((f) => f.value);
+
+const jsonLd = {
+  "@type": "CreativeWork",
+  name: data.title,
+  description: data.summary,
+  dateCreated: data.start.toISOString().slice(0, 10),
+  creator: { "@id": `${new URL("/", Astro.site).href}#person` },
+  keywords: data.tags.join(", ")
+};
+---
+
+<BaseLayout title={data.title} description={data.summary} jsonLd={jsonLd}>
+  <article>
+    <header class="wrap p-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a></nav>
+      <span class="status rise" data-status={data.status}>{statusLabel(data.status)}</span>
+      <h1 class="title-xl rise" style="--i:1">{data.title}</h1>
+      <p class="lede rise" style="--i:2">{data.summary}</p>
+    </header>
+
+    <div class="wrap">
+      <Cover
+        class="p-cover"
+        src={data.cover}
+        alt={data.coverAlt}
+        seed={project.id}
+        tone="dark"
+        eager
+        sizes="100vw"
+        widths={[700, 1100, 1600, 2000]}
+      />
+    </div>
+
+    <div class="wrap p-body">
+      <aside class="facts" aria-label="Project facts">
+        <dl>
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {
+          data.methods.length > 0 && (
+            <div>
+              <h2 class="f-h">Methods &amp; tools</h2>
+              <ul class="pill-list" role="list">
+                {data.methods.map((m) => <li class="pill">{m}</li>)}
+              </ul>
+            </div>
+          )
+        }
+        {
+          data.links.length > 0 && (
+            <div>
+              <h2 class="f-h">Links</h2>
+              <ul class="links" role="list">
+                {data.links.map((l) => (
+                  <li>
+                    <ArrowLink href={l.url} external={isExternal(l.url)}>
+                      {l.label}
+                    </ArrowLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+
+      <div class="main">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          data.responsibilities.length > 0 && (
+            <section class="block" aria-labelledby="resp">
+              <h2 id="resp" class="title-s">Responsibilities</h2>
+              <ul class="ticks" role="list">
+                {data.responsibilities.map((r) => <li>{r}</li>)}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          data.outcomes.length > 0 && (
+            <section class="block" aria-labelledby="out">
+              <h2 id="out" class="title-s">Outcomes</h2>
+              <ul class="ticks" role="list">
+                {data.outcomes.map((r) => <li>{r}</li>)}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          data.gallery.length > 0 && (
+            <section class="block gallery" aria-label="Gallery">
+              {data.gallery.map((g) => (
+                <figure>
+                  <Cover src={g.image} alt={g.alt} seed={g.image} bw={false} sizes="(min-width: 60rem) 50vw, 100vw" />
+                  {g.caption && <figcaption class="meta">{g.caption}</figcaption>}
+                </figure>
+              ))}
+            </section>
+          )
+        }
+
+        {
+          data.tags.length > 0 && (
+            <ul class="pill-list tags" role="list" aria-label="Topics">
+              {data.tags.map((t) => (
+                <li>
+                  <a class="pill" href={`/explore/?tag=${encodeURIComponent(slugify(t))}`}>
+                    {t}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </article>
+
+  {
+    next.id !== project.id && (
+      <section class="section wrap next" aria-labelledby="next-title">
+        <h2 id="next-title" class="kicker">Next project</h2>
+        <ProjectTile project={next} size="full" />
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .p-head {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+    padding-top: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+    padding-bottom: var(--s-7);
+    max-width: calc(var(--max) * 0.8);
+    margin-inline: 0 auto;
+  }
+
+  .crumbs a {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .p-head h1 {
+    max-width: 18ch;
+  }
+
+  :global(.p-cover) {
+    aspect-ratio: 21 / 9;
+    max-height: 70vh;
+    width: 100%;
+  }
+
+  .p-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    padding-top: var(--s-7);
+  }
+
+  .facts {
+    grid-column: 1 / span 4;
+    display: grid;
+    align-content: start;
+    gap: var(--s-6);
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  .facts dl {
+    display: grid;
+    gap: var(--s-4);
+    border-top: 1px solid var(--ink);
+    padding-top: var(--s-4);
+  }
+
+  dt,
+  .f-h {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-bottom: var(--s-2);
+  }
+
+  dt {
+    margin: 0;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .links {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .main {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: var(--s-7);
+    align-content: start;
+  }
+
+  .block {
+    display: grid;
+    gap: var(--s-4);
+    max-width: var(--measure);
+  }
+
+  .ticks {
+    border-top: 1px solid var(--rule);
+  }
+
+  .ticks li {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+  }
+
+  .gallery figure {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .next {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .next :global(.tile) {
+    min-height: 20rem;
+  }
+
+  @media (max-width: 60rem) {
+    .facts,
+    .main {
+      grid-column: 1 / -1;
+      position: static;
+    }
+
+    .main {
+      margin-top: var(--s-7);
+    }
+
+    :global(.p-cover) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

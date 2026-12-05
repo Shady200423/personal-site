@@ -1,0 +1,109 @@
+---
+/**
+ * Generated artwork used when an item has no cover image.
+ * Deterministic: the same seed always draws the same plate.
+ * Motifs echo the site's graphic language — orbits, grids and halftone.
+ */
+interface Props {
+  seed: string;
+  tone?: "light" | "dark";
+  motif?: "orbit" | "grid" | "halftone" | "lines";
+  accent?: boolean;
+  class?: string;
+}
+const { seed, tone = "dark", class: cls } = Astro.props;
+
+let h = 2166136261;
+for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+const rand = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+
+const motifs = ["orbit", "grid", "halftone", "lines"] as const;
+const motif = Astro.props.motif ?? motifs[Math.floor(rand() * motifs.length)];
+const W = 800;
+const H = 600;
+const bg = tone === "dark" ? "#1d1c1a" : "#e4e0d6";
+const fg = tone === "dark" ? "#ebe8e1" : "#161514";
+const accent = "#8b8fe3";
+const cx = 240 + rand() * 320;
+const cy = 170 + rand() * 260;
+const r = 90 + rand() * 120;
+const useAccent = Astro.props.accent ?? rand() > 0.45;
+const id = `p${(h >>> 0).toString(36)}`;
+
+const dots: { x: number; y: number; r: number }[] = [];
+if (motif === "halftone") {
+  const step = 22;
+  for (let y = step / 2; y < H; y += step)
+    for (let x = step / 2; x < W; x += step) {
+      const d = Math.hypot(x - cx, y - cy);
+      const s = Math.max(0, 1 - d / (r * 2.6)) * 9;
+      if (s > 0.6) dots.push({ x, y, r: s });
+    }
+}
+const lines = Array.from({ length: 18 }, (_, i) => i);
+---
+
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width={W} height={H} fill={bg}></rect>
+  {
+    motif === "orbit" && (
+      <g fill="none" stroke={fg} stroke-width="1.2" opacity="0.85">
+        <ellipse cx={cx} cy={cy} rx={r * 2.2} ry={r * 0.7} transform={`rotate(${-18 + rand() * 36} ${cx} ${cy})`} />
+        <ellipse cx={cx} cy={cy} rx={r * 1.6} ry={r * 1.05} transform={`rotate(${rand() * 60} ${cx} ${cy})`} opacity="0.5" />
+        <circle cx={cx} cy={cy} r={r * 0.32} fill={useAccent ? accent : fg} stroke="none" />
+        <circle cx={cx + r * 2.2 * 0.7} cy={cy - r * 0.3} r="6" fill={fg} stroke="none" />
+      </g>
+    )
+  }
+  {
+    motif === "grid" && (
+      <g stroke={fg} stroke-width="1" opacity="0.6">
+        {lines.map((i) => (
+          <line x1={i * 48} y1="0" x2={i * 48} y2={H} />
+        ))}
+        {lines.slice(0, 13).map((i) => (
+          <line x1="0" y1={i * 48} x2={W} y2={i * 48} />
+        ))}
+        <rect
+          x={Math.round(cx / 48) * 48}
+          y={Math.round(cy / 48) * 48}
+          width={48 * (2 + Math.floor(rand() * 3))}
+          height={48 * (2 + Math.floor(rand() * 2))}
+          fill={useAccent ? accent : fg}
+          stroke="none"
+          opacity="1"
+        />
+      </g>
+    )
+  }
+  {
+    motif === "halftone" && (
+      <g fill={fg} opacity="0.85">
+        {dots.map((d) => (
+          <circle cx={d.x} cy={d.y} r={d.r} />
+        ))}
+      </g>
+    )
+  }
+  {
+    motif === "lines" && (
+      <g fill="none" stroke={fg} stroke-width="1.1" opacity="0.8">
+        <defs>
+          <clipPath id={id}>
+            <circle cx={cx} cy={cy} r={r * 1.4} />
+          </clipPath>
+        </defs>
+        <g clip-path={`url(#${id})`}>
+          {Array.from({ length: 40 }, (_, i) => (
+            <line x1="0" y1={i * 16} x2={W} y2={i * 16 - 120} />
+          ))}
+        </g>
+        <path
+          d={`M -20 ${cy + r} C ${cx - r} ${cy + r * 2.2}, ${cx + r} ${cy - r * 2}, ${W + 20} ${cy - r * 0.4}`}
+          stroke={useAccent ? accent : fg}
+          stroke-width="2"
+        />
+      </g>
+    )
+  }
+</svg>

@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowLink from "../components/ArrowLink.astro";
+import Plate from "../components/Plate.astro";
+import { site } from "../lib/data";
+---
+
+<BaseLayout title="Contact" description={`Get in touch with ${site.name} about research, collaborations, student projects or conversations about AI and media.`}>
+  <section class="wrap contact">
+    <div class="c-text">
+      <h1 class="title-xl rise">Get in touch</h1>
+      <p class="lede rise" style="--i:1">
+        I'm happy to hear about research collaborations, student projects, writing, or simply a good question about AI and media. Email is the best way to reach me; I usually reply within a few days.
+      </p>
+      <a class="email rise" style="--i:2" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="meta rise" style="--i:3">Based in {site.location}.</p>
+    </div>
+    <div class="c-art" aria-hidden="true"><Plate seed="contact" motif="orbit" tone="light" /></div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="profiles">
+    <h2 id="profiles" class="title-s">Elsewhere</h2>
+    <ul class="profiles" role="list">
+      {
+        site.profiles.map((p) => (
+          <li>
+            <ArrowLink href={p.url} external>
+              {p.label}
+            </ArrowLink>
+          </li>
+        ))
+      }
+      <li><ArrowLink href="/rss.xml">Journal RSS feed</ArrowLink></li>
+      <li><ArrowLink href="/cv/">Curriculum vitae</ArrowLink></li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    align-items: center;
+  }
+
+  .c-text {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+
+  .email {
+    font-family: var(--serif);
+    font-size: var(--step-4);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .c-art {
+    grid-column: 9 / -1;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .c-art :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .profiles {
+    margin-top: var(--s-5);
+    border-top: 1px solid var(--ink);
+  }
+
+  .profiles li {
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .profiles :global(.link-arrow) {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  @media (max-width: 48rem) {
+    .c-text {
+      grid-column: 1 / -1;
+    }
+
+    .c-art {
+      grid-column: 7 / -1;
+      grid-row: 1;
+      margin-bottom: var(--s-5);
+    }
+  }
+</style>

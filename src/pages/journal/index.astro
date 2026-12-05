@@ -1,0 +1,195 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import JournalNav from "../../components/JournalNav.astro";
+import Plate from "../../components/Plate.astro";
+import { site } from "../../lib/data";
+import { getArticles, getCategories, formatDate, isoDate } from "../../lib/content";
+
+const articles = await getArticles();
+const categories = await getCategories();
+const lead = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a !== lead);
+const cat = (id: string) => categories.get(id)?.title;
+---
+
+<BaseLayout
+  title="Journal"
+  editorial
+  description={`${site.editorialName} is the journal of ${site.name}: articles, research notes, reading notes and reflections on AI, media and communication.`}
+>
+  <header class="wrap masthead">
+    <div class="m-text">
+      <h1 class="title-xl rise">Journal</h1>
+      <p class="lede rise" style="--i:1">
+        Articles, notes and reflections on communication, technology and society. Published in {site.editorialName}.
+      </p>
+    </div>
+    <div class="m-art" aria-hidden="true">
+      <Plate seed="journal-masthead" motif="lines" tone="light" />
+    </div>
+  </header>
+
+  <div class="wrap"><JournalNav current="all" /></div>
+
+  {
+    lead ? (
+      <section class="wrap lead" aria-label="Featured article">
+        <ArticleCard article={lead} category={cat(lead.data.category)} size="lead" headingLevel="h2" eager />
+      </section>
+    ) : (
+      <p class="wrap empty">Nothing published yet. The first article is on its way.</p>
+    )
+  }
+
+  {
+    rest.length > 0 && (
+      <section class="section wrap" aria-labelledby="more-title">
+        <h2 id="more-title" class="title-m more-h">More from the journal</h2>
+        <ol class="stream" role="list">
+          {rest.map((a) => (
+            <li>
+              <ArticleCard article={a} category={cat(a.data.category)} headingLevel="h3" />
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    articles.length > 0 && (
+      <section class="section wrap archive" aria-labelledby="arch-title">
+        <h2 id="arch-title" class="title-s">Index</h2>
+        <ol class="index" role="list">
+          {articles.map((a) => (
+            <li>
+              <time class="meta" datetime={isoDate(a.data.date)}>
+                {formatDate(a.data.date)}
+              </time>
+              <a href={`/journal/${a.id}/`}>{a.data.title}</a>
+              <span class="meta">{cat(a.data.category)}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="rss meta">
+          Follow with the <a href="/rss.xml">RSS feed</a>, or search everything on <a href="/explore/">Explore</a>.
+        </p>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .masthead {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-bottom: var(--s-7);
+    align-items: end;
+  }
+
+  .m-text {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .m-art {
+    grid-column: 8 / -1;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .m-art :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .lead {
+    padding-top: var(--s-6);
+  }
+
+  .lead :global(.card) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--s-6);
+    align-items: center;
+  }
+
+  .more-h {
+    margin-bottom: var(--s-6);
+  }
+
+  .stream {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-7) var(--s-6);
+  }
+
+  .stream li:nth-child(4n + 1) {
+    grid-column: span 2;
+  }
+
+  .index {
+    margin-top: var(--s-4);
+    border-top: 1px solid var(--ink);
+  }
+
+  .index li {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    gap: var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .index a {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .index a:hover {
+    text-decoration: underline;
+  }
+
+  .rss {
+    margin-top: var(--s-5);
+  }
+
+  .empty {
+    padding-block: var(--s-8);
+    color: var(--muted);
+  }
+
+  @media (max-width: 60rem) {
+    .m-text,
+    .m-art {
+      grid-column: 1 / -1;
+    }
+
+    .m-art {
+      margin-top: var(--s-6);
+    }
+
+    .lead :global(.card) {
+      grid-template-columns: 1fr;
+    }
+
+    .stream {
+      grid-template-columns: 1fr;
+    }
+
+    .stream li:nth-child(4n + 1) {
+      grid-column: auto;
+    }
+
+    .index li {
+      grid-template-columns: 1fr;
+      gap: var(--s-1);
+    }
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import ProjectTile from "../../components/ProjectTile.astro";
+import Plate from "../../components/Plate.astro";
+import { getProjects, formatPeriod, statusLabel } from "../../lib/content";
+import { statuses } from "../../lib/taxonomy";
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const counts = Object.fromEntries(
+  Object.keys(statuses).map((s) => [s, projects.filter((p) => p.data.status === s).length])
+);
+// Alternate wide and narrow tiles so the mosaic never reads as a row of identical cards.
+const pattern = ["wide", "narrow", "narrow", "wide"] as const;
+---
+
+<BaseLayout
+  title="Work"
+  description="Projects, collaborations and practical work by Nicola Paonessa: web development for academic organisations, AI education, field research and community management."
+>
+  <PageIntro
+    title="My work"
+    lede="A selection of projects, collaborations and initiatives I have been part of — from building websites for academic communities to research in the field."
+  >
+    <a class="link-arrow" href="#all-projects">All {projects.length} projects</a>
+    <Fragment slot="art">
+      <div class="art">
+        <Plate seed="work-intro" motif="grid" tone="light" accent />
+      </div>
+    </Fragment>
+  </PageIntro>
+
+  {
+    featured.length > 0 && (
+      <section class="wrap mosaic" aria-labelledby="featured-title">
+        <h2 id="featured-title" class="visually-hidden">Featured projects</h2>
+        {featured.map((p, i) => (
+          <ProjectTile project={p} size={pattern[i % pattern.length]} eager={i < 2} />
+        ))}
+      </section>
+    )
+  }
+
+  <section id="all-projects" class="section wrap" aria-labelledby="all-title">
+    <header class="list-head">
+      <h2 id="all-title" class="title-l">All projects</h2>
+      <div class="filters" role="group" aria-label="Filter by status">
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">All <span class="n">{projects.length}</span></button>
+        {
+          Object.entries(statuses).map(([key, label]) =>
+            counts[key] ? (
+              <button class="pill" type="button" data-filter={key} aria-pressed="false">
+                {label} <span class="n">{counts[key]}</span>
+              </button>
+            ) : null
+          )
+        }
+      </div>
+    </header>
+
+    <ul class="list" role="list">
+      {
+        projects.map((p) => (
+          <li data-status={p.data.status}>
+            <a href={`/work/${p.id}/`}>
+              <span class="l-title">{p.data.title}</span>
+              <span class="l-role">{p.data.role}</span>
+              <span class="l-period">{formatPeriod(p.data.start, p.data.end, p.data.status)}</span>
+              <span class="status" data-status={p.data.status}>
+                {statusLabel(p.data.status)}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="empty" hidden>No projects with this status yet.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filters button");
+  const rows = document.querySelectorAll<HTMLElement>(".list li");
+  const empty = document.querySelector<HTMLElement>(".empty");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      let shown = 0;
+      rows.forEach((r) => {
+        const on = f === "all" || r.dataset.status === f;
+        r.hidden = !on;
+        if (on) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    })
+  );
+</script>
+
+<style>
+  .art {
+    aspect-ratio: 5 / 4;
+    max-width: 30rem;
+    margin-left: auto;
+  }
+
+  .art :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+
+  .mosaic :global(.is-wide) {
+    grid-column: span 7;
+    min-height: 26rem;
+  }
+
+  .mosaic :global(.is-narrow) {
+    grid-column: span 5;
+    min-height: 26rem;
+  }
+
+  .list-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--s-5);
+    margin-bottom: var(--s-6);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .n {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .list a {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2.2fr) minmax(0, 1.3fr);
+    gap: var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--charcoal);
+    transition: background-color var(--fast) ease, padding var(--fast) var(--ease);
+  }
+
+  .list a:hover {
+    background: var(--paper-light);
+    padding-inline: var(--s-3);
+  }
+
+  .l-title {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    color: var(--ink);
+  }
+
+  .l-role,
+  .l-period {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .l-period {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .empty {
+    padding-block: var(--s-6);
+    color: var(--muted);
+  }
+
+  @media (max-width: 48rem) {
+    .mosaic :global(.is-wide),
+    .mosaic :global(.is-narrow) {
+      grid-column: 1 / -1;
+      min-height: 20rem;
+    }
+
+    .list a {
+      grid-template-columns: 1fr auto;
+      gap: var(--s-1) var(--s-4);
+    }
+
+    .l-title {
+      grid-column: 1 / -1;
+    }
+
+    .l-role {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

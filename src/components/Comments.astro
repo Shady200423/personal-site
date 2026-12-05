@@ -1,0 +1,54 @@
+---
+/**
+ * Giscus comments (GitHub Discussions on Shady200423/personal-site).
+ * Nothing is loaded from giscus.app until the reader asks for it.
+ */
+---
+
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title" class="title-s">Discussion</h2>
+  <p class="meta">Comments use GitHub Discussions through Giscus. Loading them connects to giscus.app and GitHub.</p>
+  <button class="button is-ghost" type="button" data-load-comments>Load comments</button>
+  <div class="giscus"></div>
+</section>
+
+<script>
+  document.querySelector<HTMLButtonElement>("[data-load-comments]")?.addEventListener("click", (e) => {
+    const button = e.currentTarget as HTMLButtonElement;
+    const s = document.createElement("script");
+    const attrs: Record<string, string> = {
+      src: "https://giscus.app/client.js",
+      "data-repo": "Shady200423/personal-site",
+      "data-repo-id": "R_kgDORnN6lA",
+      "data-category": "General",
+      "data-category-id": "DIC_kwDORnN6lM4C4Ztt",
+      "data-mapping": "pathname",
+      "data-strict": "0",
+      "data-reactions-enabled": "1",
+      "data-emit-metadata": "0",
+      "data-input-position": "top",
+      "data-theme": "light",
+      "data-lang": "en",
+      "data-loading": "lazy",
+      crossorigin: "anonymous"
+    };
+    Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
+    s.async = true;
+    document.querySelector(".giscus")?.appendChild(s);
+    button.remove();
+  });
+</script>
+
+<style>
+  .comments {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .giscus {
+    width: 100%;
+  }
+</style>

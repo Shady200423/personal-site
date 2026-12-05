@@ -1,0 +1,414 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { buildSearchIndex } from "../lib/search-index";
+import { research } from "../lib/data";
+
+const docs = await buildSearchIndex();
+const categories = [...new Set(docs.filter((d) => d.type !== "page").map((d) => d.category))].sort();
+const tags = [...new Map(docs.flatMap((d) => d.tags).map((t) => [t.slug, t.label])).entries()].sort((a, b) =>
+  a[1].localeCompare(b[1])
+);
+const years = [...new Set(docs.map((d) => d.year).filter((y): y is number => y !== null))].sort((a, b) => b - a);
+const counts = {
+  project: docs.filter((d) => d.type === "project").length,
+  research: docs.filter((d) => d.type === "research").length,
+  article: docs.filter((d) => d.type === "article").length,
+  page: docs.filter((d) => d.type === "page").length
+};
+const typeOptions = [
+  { value: "project", label: "Projects" },
+  { value: "research", label: "Research" },
+  { value: "article", label: "Journal" },
+  { value: "page", label: "Pages" }
+] as const;
+const suggestions = ["Artificial Intelligence", "Disinformation", "Field research", "Community", "Opinion formation"];
+const datalist = [...new Set([...tags.map((t) => t[1]), ...research.interests.map((i) => i.title)])];
+---
+
+<BaseLayout
+  title="Explore"
+  description="Search everything on the site — projects, research, journal articles and pages — with filters for type, category, tag and year."
+>
+  <header class="wrap x-head">
+    <h1 class="title-xl rise">Explore</h1>
+    <p class="lede rise" style="--i:1">
+      Search across projects, research and the journal. Filters and searches are saved in the address, so you can share them.
+    </p>
+  </header>
+
+  <div class="wrap x-body">
+    <form id="explore-form" class="x-form" role="search" action="/explore/" method="get">
+      <div class="field q">
+        <label for="q" class="visually-hidden">Search the site</label>
+        <Icon name="search" />
+        <input
+          id="q"
+          name="q"
+          type="search"
+          list="suggest"
+          placeholder="Search for a topic, a project, a method…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd aria-hidden="true">/</kbd>
+        <datalist id="suggest">
+          {datalist.map((s) => <option value={s} />)}
+        </datalist>
+      </div>
+
+      <div class="try">
+        <span class="meta">Try</span>
+        {
+          suggestions.map((s) => (
+            <button type="button" class="pill" data-suggest={s}>
+              {s}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="filters">
+        <fieldset class="types">
+          <legend>Content type</legend>
+          {
+            typeOptions.map((t) => (
+              <label class="check">
+                <input type="checkbox" name="type" value={t.value} />
+                <span class="pill">
+                  {t.label} <span class="n">{counts[t.value]}</span>
+                </span>
+              </label>
+            ))
+          }
+        </fieldset>
+
+        <div class="selects">
+          <label>
+            <span>Category</span>
+            <select name="category">
+              <option value="">All categories</option>
+              {categories.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Tag</span>
+            <select name="tag">
+              <option value="">All tags</option>
+              {tags.map(([slug, label]) => <option value={slug}>{label}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Year</span>
+            <select name="year">
+              <option value="">Any year</option>
+              {years.map((y) => <option value={y}>{y}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Sort</span>
+            <select name="sort">
+              <option value="">Best match</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </label>
+          <button type="reset" class="reset link-arrow">Clear all</button>
+        </div>
+      </div>
+    </form>
+
+    <section class="x-results" aria-label="Search results">
+      <p id="result-status" class="status-line" role="status" aria-live="polite"></p>
+      <ol id="results" class="results" role="list">
+        <li class="result">
+          <noscript>Search needs JavaScript. You can browse <a href="/work/">Work</a>, <a href="/research/">Research</a> and the <a href="/journal/">Journal</a> directly.</noscript>
+        </li>
+      </ol>
+      <div id="no-results" class="no-results" hidden>
+        <h2 class="title-s">No results for <span data-empty-query></span>.</h2>
+        <p>Check the spelling, use a broader word, or remove some filters.</p>
+        <button type="button" class="button is-ghost" data-clear>Clear search and filters</button>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline type="application/json" id="search-data" set:html={JSON.stringify(docs).replace(/</g, "\\u003c")} />
+</BaseLayout>
+
+<script>
+  import { initExplore } from "../scripts/explore";
+  initExplore();
+</script>
+
+<style>
+  .x-head {
+    display: grid;
+    gap: var(--s-5);
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-bottom: var(--s-6);
+  }
+
+  .x-body {
+    display: grid;
+    gap: var(--s-7);
+  }
+
+  .x-form {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .q {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .q > :global(svg) {
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: none;
+  }
+
+  .q input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: var(--s-4) var(--s-4);
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    color: var(--ink);
+    outline: none;
+  }
+
+  .q:focus-within {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 6px;
+  }
+
+  .q input::placeholder {
+    color: var(--rule-strong);
+  }
+
+  .q input::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+
+  kbd {
+    font-family: var(--sans);
+    font-size: var(--step--2);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 0.1em 0.5em;
+    color: var(--muted);
+  }
+
+  .try {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .filters {
+    min-width: 0;
+    display: grid;
+    gap: var(--s-4);
+    padding: var(--s-5);
+    background: var(--paper-light);
+    border: 1px solid var(--rule);
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    align-items: center;
+  }
+
+  legend,
+  .selects label > span {
+    font-size: var(--step--2);
+    color: var(--muted);
+  }
+
+  legend {
+    float: left;
+    margin-right: var(--s-3);
+  }
+
+  .check {
+    position: relative;
+  }
+
+  .check input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .check input:checked + .pill {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .check input:checked + .pill .n {
+    color: var(--rule);
+  }
+
+  .check input:focus-visible + .pill {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  .n {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+    align-items: end;
+  }
+
+  .selects label {
+    display: grid;
+    gap: var(--s-1);
+    flex: 1 1 10rem;
+  }
+
+  select {
+    width: 100%;
+    min-width: 0;
+    appearance: none;
+    padding: 0.5em 2em 0.5em 0.75em;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--paper)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23262523' stroke-width='1.4'/%3E%3C/svg%3E")
+      no-repeat right 0.6em center / 1em;
+    font-size: var(--step--1);
+  }
+
+  .reset {
+    background: none;
+    border: 0;
+    padding: 0.5em 0;
+  }
+
+  .status-line {
+    font-size: var(--step--1);
+    color: var(--muted);
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--ink);
+    min-height: 2em;
+  }
+
+  .results :global(.result) {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .results :global(.r-type) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .results :global(.r-badge) {
+    display: inline-block;
+    padding: 0.05em 0.6em;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: var(--step--2);
+  }
+
+  .results :global([data-type="research"] .r-badge) {
+    background: var(--accent-wash);
+    border-color: var(--accent-wash);
+  }
+
+  .results :global([data-type="project"] .r-badge) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .results :global(.r-title) {
+    font-size: var(--step-2);
+    line-height: 1.15;
+  }
+
+  .results :global(.r-title a) {
+    text-decoration: none;
+  }
+
+  .results :global(.r-title a:hover) {
+    text-decoration: underline;
+  }
+
+  .results :global(.r-snippet) {
+    max-width: 46rem;
+    color: var(--charcoal);
+  }
+
+  .results :global(mark) {
+    background: var(--accent-wash);
+    color: inherit;
+    padding: 0 0.1em;
+  }
+
+  .results :global(.r-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-1);
+  }
+
+  .results :global(.r-tags .pill) {
+    font-size: var(--step--2);
+  }
+
+  .no-results {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+    padding-block: var(--s-7);
+  }
+
+  @media (min-width: 64rem) {
+    .x-body {
+      grid-template-columns: minmax(17rem, 4fr) minmax(0, 8fr);
+      align-items: start;
+    }
+
+    .x-form {
+      position: sticky;
+      top: 6.5rem;
+    }
+
+    .q input {
+      font-size: var(--step-2);
+    }
+
+    .selects label {
+      flex-basis: 100%;
+    }
+  }
+</style>

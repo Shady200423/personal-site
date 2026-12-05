@@ -2,6 +2,9 @@ node_modules
 dist
 .astro
 .DS_Store
-.playwright-cli
-output/playwright
 .vercel
+.env*
+private/
+.playwright-cli
+output/
+.claude/settings.local.json

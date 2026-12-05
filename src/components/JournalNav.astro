@@ -1,0 +1,25 @@
+---
+import { getArticles, getCategories } from "../lib/content";
+interface Props {
+  current?: string;
+}
+const { current = "all" } = Astro.props;
+const articles = await getArticles();
+const categories = await getCategories();
+const used = [...categories.entries()].filter(([id]) => articles.some((a) => a.data.category === id));
+---
+
+<nav class="jnav" aria-label="Journal categories">
+  <ul class="pill-list" role="list">
+    <li><a class="pill" href="/journal/" aria-current={current === "all" ? "page" : undefined}>All</a></li>
+    {
+      used.map(([id, c]) => (
+        <li>
+          <a class="pill" href={`/journal/category/${id}/`} aria-current={current === id ? "page" : undefined}>
+            {c.title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

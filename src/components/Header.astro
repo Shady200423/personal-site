@@ -1,0 +1,255 @@
+---
+import Icon from "./Icon.astro";
+
+/**
+ * Site header. Inside the Journal the wordmark switches to the editorial identity,
+ * "Communication Space", so the publication reads as its own space within the site.
+ */
+interface Props {
+  editorial?: boolean;
+}
+const { editorial = false } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  { label: "About", href: "/about/" },
+  { label: "Work", href: "/work/" },
+  { label: "Research", href: "/research/" },
+  { label: "Journal", href: "/journal/" },
+  { label: "CV", href: "/cv/" },
+  { label: "Contact", href: "/contact/" }
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+const mark = editorial ? ["Communication", "Space."] : ["Nicola", "Paonessa."];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href={editorial ? "/journal/" : "/"}>
+      <span>{mark[0]}</span>{" "}<span>{mark[1]}</span><span class="visually-hidden">{editorial ? " Journal home" : " Home"}</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+      <span class="menu-label">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul role="list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-explore">
+          <a href="/explore/" aria-current={isCurrent("/explore/") ? "page" : undefined}>
+            <Icon name="search" /><span>Explore</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    const set = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      document.documentElement.classList.toggle("menu-open", open);
+    };
+    toggle.addEventListener("click", () => set(toggle.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        set(false);
+        toggle.focus();
+      }
+    });
+    nav.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) set(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--fast) ease;
+  }
+
+  :global(html.scrolled) .site-header {
+    border-bottom-color: var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    min-height: 4.75rem;
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sans);
+    font-weight: 650;
+    font-size: 1.0625rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+  }
+
+  .nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: var(--step--1);
+    color: var(--ink);
+    text-decoration: none;
+    padding-block: 0.35rem;
+  }
+
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--fast) var(--ease);
+  }
+
+  .nav a:hover::after,
+  .nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .nav-explore {
+    padding-left: clamp(0.5rem, 1.2vw, 1rem);
+    border-left: 1px solid var(--rule);
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: 0;
+    padding: 0.5rem 0;
+    color: var(--ink);
+    font-size: var(--step--1);
+  }
+
+  .menu-toggle :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  :global(.i-close) {
+    display: none;
+  }
+
+  @media (max-width: 56rem) {
+    .menu-toggle {
+      display: inline-flex;
+      position: relative;
+      z-index: 2;
+    }
+
+    :global(html.menu-open .i-open) {
+      display: none;
+    }
+
+    :global(html.menu-open .i-close) {
+      display: block;
+    }
+
+    :global(html.menu-open) {
+      overflow: hidden;
+    }
+
+    /* backdrop-filter would make the header the containing block of the fixed menu */
+    :global(html.menu-open) .site-header {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--paper);
+    }
+
+    .wordmark {
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: var(--paper);
+      padding: 7rem var(--gutter) var(--s-7);
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity var(--fast) ease,
+        visibility 0s linear var(--fast);
+    }
+
+    :global(html.menu-open) .nav {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity var(--fast) ease;
+    }
+
+    .nav ul {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-3);
+    }
+
+    .nav a {
+      font-family: var(--serif);
+      font-size: var(--step-4);
+      letter-spacing: -0.02em;
+    }
+
+    .nav :global(svg) {
+      width: 0.6em;
+      height: 0.6em;
+    }
+
+    .nav-explore {
+      border-left: 0;
+      padding-left: 0;
+      margin-top: var(--s-4);
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--rule);
+      width: 100%;
+    }
+  }
+</style>

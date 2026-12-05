@@ -1,17 +1,54 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowLink from "../components/ArrowLink.astro";
 ---
 
-<BaseLayout title="Page not found" description="This page does not exist.">
-  <section class="section">
-    <div class="container-wide">
-      <div class="mx-auto max-w-xl text-center">
-        <h1 class="text-4xl font-display">404</h1>
-        <p class="mt-4 text-lg text-ink-700 dark:text-ink-200">
-          This page could not be found.
-        </p>
-        <a class="solid-button mt-6" href="/en/">Back to home</a>
+<BaseLayout title="Page not found" noindex>
+  <section class="wrap nf">
+    <p class="kicker">Error 404</p>
+    <h1 class="title-xl">This page is not here.</h1>
+    <p class="lede">The address may be old or mistyped. The site was reorganised in December 2026, so some links have changed.</p>
+    <form class="nf-search" action="/explore/" method="get" role="search">
+      <label for="nf-q">Search the site</label>
+      <div>
+        <input id="nf-q" name="q" type="search" placeholder="What were you looking for?" />
+        <button class="button" type="submit">Search</button>
       </div>
-    </div>
+    </form>
+    <ArrowLink href="/">Go to the homepage</ArrowLink>
   </section>
 </BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+    padding-top: clamp(3rem, 2rem + 5vw, 8rem);
+  }
+
+  .nf-search {
+    display: grid;
+    gap: var(--s-2);
+    width: min(100%, 32rem);
+  }
+
+  .nf-search label {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .nf-search div {
+    display: flex;
+    gap: var(--s-2);
+  }
+
+  .nf-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6em 0.9em;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--paper-light);
+  }
+</style>

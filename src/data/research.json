@@ -1,0 +1,17 @@
+{
+  "intro": "An archive of my academic work: papers, coursework, notes and the field research I have contributed to as a student assistant at USI. The topics below are the questions I am working through — interests, not specialisations.",
+  "interests": [
+    { "title": "Artificial Intelligence and Communication", "note": "How generative AI enters the way messages are produced, mediated and received." },
+    { "title": "Public Opinion Formation", "note": "Whether information from AI systems shapes opinions differently from traditional sources — the subject of my bachelor thesis." },
+    { "title": "Human–AI Interaction", "note": "How people talk to, trust and argue with conversational systems." },
+    { "title": "Media Trust and Credibility", "note": "What makes a source believable, and how that changes when the source is a model." },
+    { "title": "Digital Journalism", "note": "How newsrooms and news formats adapt to platforms and automation." },
+    { "title": "Media Systems", "note": "The structures — economic, technical, regulatory — that decide what information circulates." },
+    { "title": "Digital Society", "note": "Children, families and everyday media use: what field work in schools has taught me to look at." }
+  ],
+  "questions": [
+    "Does information from a generative AI system change opinions differently from the same information in a newspaper?",
+    "How do people judge the credibility of an answer when they cannot see its source?",
+    "Can conversational systems act as persuasive agents, and who is accountable when they do?"
+  ]
+}

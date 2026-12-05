@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import JournalNav from "../../../components/JournalNav.astro";
+import { getArticles, getCategories } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  const categories = await getCategories();
+  return [...categories.entries()]
+    .filter(([id]) => articles.some((a) => a.data.category === id))
+    .map(([id, category]) => ({
+      params: { slug: id },
+      props: { id, category, articles: articles.filter((a) => a.data.category === id) }
+    }));
+}
+
+const { id, category, articles } = Astro.props;
+---
+
+<BaseLayout title={`${category.title} — Journal`} editorial description={category.description || `${category.title} in the journal.`}>
+  <header class="wrap head">
+    <p class="kicker"><a href="/journal/">Journal</a></p>
+    <h1 class="title-xl rise">{category.title}</h1>
+    {category.description && <p class="lede rise" style="--i:1">{category.description}</p>}
+  </header>
+  <div class="wrap"><JournalNav current={id} /></div>
+  <section class="section wrap" aria-label={`Articles in ${category.title}`}>
+    <ol class="grid-list" role="list">
+      {
+        articles.map((a, i) => (
+          <li>
+            <ArticleCard article={a} category={category.title} eager={i === 0} headingLevel="h2" />
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    display: grid;
+    gap: var(--s-4);
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-bottom: var(--s-6);
+  }
+
+  .grid-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--s-7) var(--s-6);
+  }
+</style>

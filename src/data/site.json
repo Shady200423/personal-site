@@ -1,0 +1,16 @@
+{
+  "name": "Nicola Paonessa",
+  "tagline": "Communication, Technology & Research",
+  "editorialName": "Communication Space",
+  "description": "Nicola Paonessa studies communication at USI in Lugano and works where media, technology and research meet. Projects, academic work and Communication Space, his journal.",
+  "url": "https://communication-space.vercel.app",
+  "location": "Lugano, Switzerland",
+  "email": "nicola.paonessa@usi.ch",
+  "profiles": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nicola-paonessa-4bbb17272/" },
+    { "label": "GitHub", "url": "https://github.com/Shady200423" },
+    { "label": "Instagram", "url": "https://www.instagram.com/shadyy._._/" }
+  ],
+  "cvPdf": "",
+  "ogImage": "/og-image.jpg"
+}

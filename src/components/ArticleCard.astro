@@ -1,0 +1,118 @@
+---
+import Cover from "./Cover.astro";
+import { formatDate, isoDate, readingTime, type Article } from "../lib/content";
+
+interface Props {
+  article: Article;
+  category?: string;
+  size?: "lead" | "default" | "compact";
+  headingLevel?: "h2" | "h3";
+  eager?: boolean;
+}
+const { article, category, size = "default", headingLevel: H = "h3", eager = false } = Astro.props;
+const { data } = article;
+const href = `/journal/${article.id}/`;
+---
+
+<article class:list={["card", `is-${size}`]}>
+  <Cover
+    class="card-cover"
+    src={data.cover}
+    alt={data.coverAlt}
+    seed={article.id}
+    eager={eager}
+    sizes={size === "lead" ? "(min-width: 60rem) 60vw, 100vw" : "(min-width: 60rem) 30vw, 100vw"}
+  />
+  <div class="card-body">
+    {category && <p class="kicker">{category}</p>}
+    <H class="card-title"><a href={href}>{data.title}</a></H>
+    {size !== "compact" && <p class="card-sub">{data.subtitle}</p>}
+    <p class="meta">
+      <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+      <span aria-hidden="true">/</span>
+      <span>{readingTime(article.body)} min read</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+  }
+
+  .card :global(.card-cover) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .is-lead :global(.card-cover) {
+    aspect-ratio: 16 / 10;
+  }
+
+  .card-body {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .card-title {
+    font-size: var(--step-2);
+    line-height: 1.15;
+  }
+
+  .is-lead .card-title {
+    font-size: var(--step-3);
+    line-height: 1.06;
+  }
+
+  .is-compact .card-title {
+    font-size: var(--step-1);
+  }
+
+  .card-title a {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size var(--slow) var(--ease);
+  }
+
+  /* Whole card is clickable through the title link */
+  .card-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:hover .card-title a,
+  .card-title a:focus-visible {
+    background-size: 100% 1px;
+    color: var(--ink);
+  }
+
+  .card :global(.frame img),
+  .card :global(.frame svg) {
+    transition: transform 1.2s var(--ease);
+  }
+
+  .card:hover :global(.frame img),
+  .card:hover :global(.frame svg) {
+    transform: scale(1.03);
+  }
+
+  .card-sub {
+    color: var(--charcoal);
+    max-width: 36rem;
+  }
+
+  .is-lead .card-sub {
+    font-size: var(--step-1);
+  }
+
+  .meta {
+    display: flex;
+    gap: 0.6em;
+  }
+</style>

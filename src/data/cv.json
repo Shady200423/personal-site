@@ -1,0 +1,227 @@
+{
+  "summary": "Communication student at USI – Università della Svizzera italiana, with hands-on experience in web development for academic organisations, teaching generative AI, and field research with children and young people.",
+  "education": [
+    {
+      "period": "02/2024 – present",
+      "title": "Bachelor in Communication",
+      "organisation": "USI – Università della Svizzera italiana, Lugano",
+      "details": [
+        "Experimental bachelor thesis (in progress): a comparison between information sources based on generative artificial intelligence and traditional sources in the formation of opinions."
+      ]
+    },
+    {
+      "period": "04/2025 – 05/2025",
+      "title": "Engineering for Developers (extra-curricular course)",
+      "organisation": "DeepLearning.AI, online — developed in collaboration with OpenAI",
+      "details": [
+        "Practical and theoretical work on writing and optimising prompts for large language models, and on building chatbots."
+      ]
+    }
+  ],
+  "courses": [
+    "Communication in Management",
+    "Web Scraping and Data Wrangling: analysing and transforming datasets for digital communication",
+    "Google Ads for the Search Network",
+    "Preparing for the Future of Cinema and the Audiovisual",
+    "A Digital Assistant for the City of Lugano",
+    "Public Speaking – Accademia Dimitri",
+    "Communication Challenges for the Health of Humankind",
+    "Introduction to GenAI: From Theory to Practice"
+  ],
+  "experience": [
+    {
+      "period": "09/2026 – present",
+      "title": "Student Assistant, Events",
+      "organisation": "USI – Università della Svizzera italiana, Lugano",
+      "group": "core",
+      "details": [
+        "Operational support for university events: preparing rooms and materials, welcoming and checking in participants, logistics during events and support to the organising team."
+      ]
+    },
+    {
+      "period": "05/2026 – present",
+      "title": "Web Developer & Project Consultant",
+      "organisation": "International Communication Association (ICA) – Communication History Division, remote",
+      "group": "core",
+      "project": "ica-history-division-website",
+      "details": [
+        "Defined the website architecture and technology stack and advised on content-management workflows for the division.",
+        "Built and launched the official website (icahistory.org), handling front-end integration and version control on GitHub.",
+        "Managed DNS records, domain configuration and cloud hosting on Vercel.",
+        "Implemented and configured a CMS so the academic team can publish material independently."
+      ]
+    },
+    {
+      "period": "04/2026 – 09/2026",
+      "title": "Student Assistant – ALICE project",
+      "organisation": "USI – Università della Svizzera italiana, Lugano",
+      "group": "core",
+      "project": "alice-project",
+      "details": [
+        "Supported the research team in administering structured questionnaires in schools.",
+        "Collected and carried out a first organisation of the data gathered during research sessions."
+      ]
+    },
+    {
+      "period": "04/2026 – 09/2026",
+      "title": "Student Assistant – JAMES project",
+      "organisation": "USI – Università della Svizzera italiana, Lugano",
+      "group": "core",
+      "project": "james-project",
+      "details": [
+        "Managed operational contact with schools: phone outreach, scheduling and logistics of field visits.",
+        "Administered structured questionnaires to students during field sessions.",
+        "Worked with the research team on managing, archiving and processing the collected datasets."
+      ]
+    },
+    {
+      "period": "01/2026 – 05/2026",
+      "title": "Lecturer – “AI and Communication: From Strategy to Prompt”",
+      "organisation": "DigiCamp USI, Lugano",
+      "group": "core",
+      "project": "digicamp-ai-and-communication",
+      "details": [
+        "Conceived, designed and taught a theoretical and practical module on integrating generative AI into strategic communication workflows, with an introduction to GenAI and prompt writing.",
+        "Developed the programme, supporting materials and slides, bridging communication theory and the technical use of AI.",
+        "Led lectures and interactive lab sessions on prompt engineering, language models and digital communication strategy."
+      ]
+    },
+    {
+      "period": "09/2025 – 02/2026",
+      "title": "Student Assistant – MIKE project",
+      "organisation": "USI – Università della Svizzera italiana, Lugano",
+      "group": "core",
+      "project": "mike-study",
+      "details": [
+        "Conducted field work in schools, leading individual oral interviews with children aged 6 to 12.",
+        "Supported the research team in collecting, archiving and organising qualitative and quantitative data.",
+        "Prepared materials and handled logistics for field sessions."
+      ]
+    },
+    {
+      "period": "05/2025 – 09/2025",
+      "title": "Student Assistant, IT",
+      "organisation": "USI – Università della Svizzera italiana, Lugano",
+      "group": "core",
+      "details": [
+        "On-site IT support for the university-wide migration from Windows 10 to Windows 11 across all campuses.",
+        "Troubleshot problems during the rollout to keep student and staff workstations running.",
+        "Configured hardware and software and provided first-level technical assistance."
+      ]
+    },
+    {
+      "period": "10/2023 – 03/2024",
+      "title": "Video Editor",
+      "organisation": "G Punto, digital marketing agency — Naples, remote",
+      "group": "core",
+      "details": [
+        "Created and edited video content for different media, including editing, cutting and post-production, on tight deadlines."
+      ]
+    },
+    {
+      "period": "01/2022 – 03/2024",
+      "title": "Founder & Project Manager",
+      "organisation": "Independent gaming & community management project, remote",
+      "group": "core",
+      "project": "project-omnia",
+      "details": [
+        "Conceived, planned and ran an online platform and community that grew to more than 500 active users.",
+        "Recruited, coordinated and supervised a team of 15 volunteer staff and moderators.",
+        "Oversaw the project's finances: a total volume of €30,000–45,000 generated by the community's voluntary support.",
+        "Led communication, user support and public relations. The project closed after two years so I could focus on university."
+      ]
+    },
+    {
+      "period": "02/2025 – present",
+      "title": "Assistant Coach",
+      "organisation": "Rugbytots, Lugano",
+      "group": "other",
+      "details": [
+        "Motor-skills sessions for children aged 2 to 6: helping children with exercises, preparing materials and working with parents and the head coach."
+      ]
+    },
+    {
+      "period": "12/2024 – 10/2026",
+      "title": "Private Tutor",
+      "organisation": "Team School Ticino, Lugano",
+      "group": "other",
+      "details": [
+        "Tutoring for students of all ages, including preparing additional materials tailored to each student's needs."
+      ]
+    },
+    {
+      "period": "12/2024 – 01/2025",
+      "title": "Assistant Chef",
+      "organisation": "Hotel Post am See, Pertisau, Austria",
+      "group": "other",
+      "details": [
+        "Daily support to the kitchen team: preparation, station management and quality control."
+      ]
+    },
+    {
+      "period": "07/2023 – 08/2023",
+      "title": "Assistant Chef",
+      "organisation": "Hotel Spinale, Madonna di Campiglio, Italy",
+      "group": "other",
+      "details": ["Breakfast service, pastry and orders in a five-star hotel."]
+    },
+    {
+      "period": "05/2023 – 06/2023",
+      "title": "Waiter",
+      "organisation": "Valle del Salto restaurant, Taverna, Italy",
+      "group": "other",
+      "details": []
+    }
+  ],
+  "activities": [
+    { "period": "02/2026 – 10/2026", "title": "Social Media Manager", "organisation": "UEMS Instagram page, Europe — remote" },
+    { "period": "09/2025 – 06/2026", "title": "Group leader, documentary and podcast", "organisation": "University project, USI – Università della Svizzera italiana" },
+    { "period": "01/2023 – 01/2024", "title": "Volunteer", "organisation": "Volt, Catanzaro, Italy" },
+    { "period": "12/2022 – 01/2023", "title": "Assistant (school work placement)", "organisation": "Studio Legale Liritano, law and commercial firm — Catanzaro, Italy" }
+  ],
+  "skills": [
+    {
+      "group": "Web development & cloud",
+      "items": [
+        { "name": "HTML, CSS", "level": "Advanced" },
+        { "name": "CloudCannon, Vercel, Notion", "level": "Intermediate" },
+        { "name": "JavaScript, Python, GitHub", "level": "Basic" }
+      ]
+    },
+    {
+      "group": "AI & digital tools",
+      "items": [
+        { "name": "Prompt engineering", "level": "Advanced" },
+        { "name": "AI-assisted development", "level": "Advanced" }
+      ]
+    },
+    {
+      "group": "Content creation & design",
+      "items": [
+        { "name": "Canva, CapCut", "level": "Advanced" },
+        { "name": "Affinity Designer, Affinity Photo", "level": "Intermediate" },
+        { "name": "DaVinci Resolve", "level": "Basic" }
+      ]
+    },
+    {
+      "group": "Productivity & data",
+      "items": [
+        { "name": "Microsoft Office, Google Workspace", "level": "Advanced" },
+        { "name": "Data analysis and spreadsheets (Excel)", "level": "Intermediate" }
+      ]
+    },
+    {
+      "group": "Communication & community",
+      "items": [
+        { "name": "Discord and community management", "level": "Advanced" },
+        { "name": "Social media and web analytics", "level": "Basic" }
+      ]
+    }
+  ],
+  "languages": [
+    { "name": "Italian", "level": "Native" },
+    { "name": "English", "level": "Advanced" },
+    { "name": "Spanish", "level": "Basic" }
+  ],
+  "interests": ["Photography (street and portrait)", "Exploring AI tools and trends", "Contemporary fiction, especially Korean manhwa and novels"]
+}

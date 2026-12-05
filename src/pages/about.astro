@@ -1,0 +1,229 @@
+---
+import { getEntry, render } from "astro:content";
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ArrowLink from "../components/ArrowLink.astro";
+import { cv, site } from "../lib/data";
+import portrait from "../assets/media/nicola-paonessa-portrait.jpg";
+
+const about = await getEntry("pages", "about");
+if (!about) throw new Error("src/content/pages/about.md is missing");
+const { Content } = await render(about);
+const recent = cv.experience.filter((e) => e.group === "core").slice(0, 5);
+---
+
+<BaseLayout title="About" description={about.data.description} type="profile">
+  <PageIntro title="About me" lede={about.data.lede}>
+    <ArrowLink href="/cv/">View CV</ArrowLink>
+    <Fragment slot="art">
+      <figure class="collage">
+        <div class="frame tall">
+          <Picture
+            src={portrait}
+            alt="Portrait of Nicola Paonessa"
+            formats={["avif", "webp"]}
+            widths={[360, 600, 900]}
+            sizes="(min-width: 48rem) 30vw, 80vw"
+            class="photo"
+            loading="eager"
+          />
+        </div>
+        <svg class="scribble" viewBox="0 0 300 120" aria-hidden="true" focusable="false">
+          <path d="M5 90 C 60 20, 120 120, 170 60 S 260 10, 295 70" fill="none" stroke="currentColor" stroke-width="1.2"></path>
+        </svg>
+      </figure>
+    </Fragment>
+  </PageIntro>
+
+  <section class="wrap story-grid" aria-label="My story">
+    <aside class="side">
+      <h2 class="side-h">Interests</h2>
+      <ul class="pill-list" role="list">
+        {about.data.interests.map((i) => <li class="pill">{i}</li>)}
+      </ul>
+
+      {
+        about.data.now.length > 0 && (
+          <>
+            <h2 class="side-h">Now</h2>
+            <dl class="now">
+              {about.data.now.map((n) => (
+                <div>
+                  <dt>{n.label}</dt>
+                  <dd>{n.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )
+      }
+    </aside>
+
+    <div class="prose story">
+      <Content />
+    </div>
+  </section>
+
+  <section class="section wrap path" aria-labelledby="path-title">
+    <header class="path-head">
+      <h2 id="path-title" class="title-l">Education &amp; experience</h2>
+      <ArrowLink href="/cv/">View CV</ArrowLink>
+    </header>
+    <ol class="timeline" role="list">
+      {
+        [...cv.education.slice(0, 1), ...recent].map((e) => (
+          <li>
+            <p class="meta">{e.period}</p>
+            <h3>{e.project ? <a href={`/work/${e.project}/`}>{e.title}</a> : e.title}</h3>
+            <p class="org">{e.organisation}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="cta">Want to talk? <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .collage {
+    position: relative;
+    margin: 0;
+    max-width: 26rem;
+    margin-left: auto;
+  }
+
+  .tall {
+    aspect-ratio: 4 / 5;
+    transform: rotate(1.5deg);
+    box-shadow: 0 0 0 10px var(--paper-light);
+  }
+
+  .scribble {
+    position: absolute;
+    left: -30%;
+    bottom: -12%;
+    width: 70%;
+    color: var(--ink);
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    padding-top: var(--s-7);
+    border-top: 1px solid var(--rule);
+  }
+
+  .side {
+    grid-column: 1 / span 4;
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+  }
+
+  .side-h {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-top: var(--s-4);
+  }
+
+  .side-h:first-child {
+    margin-top: 0;
+  }
+
+  .now {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .now dt {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .now dd {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+
+  .story {
+    grid-column: 6 / -1;
+  }
+
+  .story :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .path-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-5);
+    margin-bottom: var(--s-6);
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .timeline li {
+    padding: var(--s-5) var(--s-5) var(--s-5) 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+
+  .timeline h3 {
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+
+  .timeline h3 a {
+    text-decoration-color: var(--rule-strong);
+  }
+
+  .org {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .cta {
+    margin-top: var(--s-7);
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    color: var(--ink);
+  }
+
+  @media (max-width: 60rem) {
+    .side,
+    .story {
+      grid-column: 1 / -1;
+    }
+
+    .story {
+      margin-top: var(--s-7);
+    }
+
+    .timeline {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .timeline {
+      grid-template-columns: 1fr;
+    }
+
+    .scribble {
+      display: none;
+    }
+  }
+</style>

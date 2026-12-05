@@ -1,0 +1,57 @@
+---
+import { Picture } from "astro:assets";
+import Plate from "./Plate.astro";
+import { resolveImage } from "../lib/images";
+
+/** Cover image with Astro optimisation, falling back to a generated plate. */
+interface Props {
+  src?: string;
+  alt?: string;
+  seed: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  tone?: "light" | "dark";
+  motif?: "orbit" | "grid" | "halftone" | "lines";
+  bw?: boolean;
+  class?: string;
+}
+const {
+  src,
+  alt = "",
+  seed,
+  sizes = "(min-width: 60rem) 33vw, 100vw",
+  widths = [400, 700, 1000, 1400],
+  eager = false,
+  tone,
+  motif,
+  bw = true,
+  class: cls
+} = Astro.props;
+const image = resolveImage(src);
+const srcWidths =
+  image && typeof image !== "string"
+    ? [...new Set([...widths.filter((w) => w < image.width), Math.min(image.width, Math.max(...widths))])]
+    : [];
+---
+
+<div class:list={["frame", cls]}>
+  {
+    image && typeof image !== "string" ? (
+      <Picture
+        src={image}
+        alt={alt}
+        formats={["avif", "webp"]}
+        widths={srcWidths}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : undefined}
+        class:list={[bw && "photo"]}
+      />
+    ) : image ? (
+      <img src={image} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" class:list={[bw && "photo"]} />
+    ) : (
+      <Plate seed={seed} tone={tone} motif={motif} />
+    )
+  }
+</div>

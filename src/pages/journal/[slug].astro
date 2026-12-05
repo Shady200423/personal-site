@@ -1,0 +1,209 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import Cover from "../../components/Cover.astro";
+import Comments from "../../components/Comments.astro";
+import { site } from "../../lib/data";
+import { getArticles, getCategories, formatDate, isoDate, readingTime, slugify, type Article } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article, all: articles } }));
+}
+
+interface Props {
+  article: Article;
+  all: Article[];
+}
+const { article, all } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+const categories = await getCategories();
+const category = categories.get(data.category);
+
+// Related: same category or shared tags, scored, newest first.
+const related = all
+  .filter((a) => a.id !== article.id)
+  .map((a) => ({
+    a,
+    score: (a.data.category === data.category ? 2 : 0) + a.data.tags.filter((t) => data.tags.includes(t)).length
+  }))
+  .sort((x, y) => y.score - x.score || +y.a.data.date - +x.a.data.date)
+  .slice(0, 3)
+  .map((x) => x.a);
+
+const jsonLd = {
+  "@type": "BlogPosting",
+  headline: data.title,
+  description: data.subtitle,
+  datePublished: data.date.toISOString(),
+  dateModified: (data.updated ?? data.date).toISOString(),
+  author: { "@id": `${new URL("/", Astro.site).href}#person` },
+  publisher: { "@id": `${new URL("/", Astro.site).href}#person` },
+  isPartOf: { "@type": "Blog", name: site.editorialName, url: new URL("/journal/", Astro.site).href },
+  articleSection: category?.title,
+  keywords: data.tags.join(", "),
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.subtitle}
+  type="article"
+  published={data.date}
+  modified={data.updated}
+  jsonLd={jsonLd}
+  editorial
+>
+  <article class="story">
+    <header class="wrap s-head">
+      <p class="kicker rise">
+        {category ? <a href={`/journal/category/${data.category}/`}>{category.title}</a> : "Journal"}
+      </p>
+      <h1 class="title-xl rise" style="--i:1">{data.title}</h1>
+      <p class="standfirst rise" style="--i:2">{data.subtitle}</p>
+      <p class="byline meta rise" style="--i:3">
+        <span>By <a href="/about/">{site.name}</a></span>
+        <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+        {data.updated && <span>Updated <time datetime={isoDate(data.updated)}>{formatDate(data.updated)}</time></span>}
+        <span>{readingTime(article.body)} min read</span>
+      </p>
+    </header>
+
+    <div class="wrap">
+      <Cover
+        class="s-cover"
+        src={data.cover}
+        alt={data.coverAlt}
+        seed={article.id}
+        tone="dark"
+        eager
+        sizes="100vw"
+        widths={[700, 1100, 1600, 2000]}
+      />
+    </div>
+
+    <div class="wrap s-body">
+      <div class="prose has-dropcap">
+        <Content />
+      </div>
+
+      <footer class="s-foot">
+        {
+          data.tags.length > 0 && (
+            <ul class="pill-list" role="list" aria-label="Tags">
+              {data.tags.map((t) => (
+                <li>
+                  <a class="pill" href={`/journal/tag/${slugify(t)}/`}>
+                    {t}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {data.comments && <Comments />}
+      </footer>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section wrap" aria-labelledby="related-title">
+        <h2 id="related-title" class="title-m rel-h">Keep reading</h2>
+        <div class="rel">
+          {related.map((a) => (
+            <ArticleCard article={a} category={categories.get(a.data.category)?.title} size="compact" />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .s-head {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: center;
+    text-align: center;
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-bottom: var(--s-7);
+  }
+
+  .s-head h1 {
+    max-width: 20ch;
+  }
+
+  .kicker a {
+    color: var(--accent-ink);
+    text-decoration: none;
+  }
+
+  .standfirst {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-2);
+    line-height: 1.35;
+    max-width: 36rem;
+    color: var(--charcoal);
+  }
+
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-2) var(--s-5);
+  }
+
+  :global(.s-cover) {
+    aspect-ratio: 21 / 9;
+    max-height: 70vh;
+    width: 100%;
+  }
+
+  .s-body {
+    display: grid;
+    justify-items: center;
+    padding-top: var(--s-8);
+  }
+
+  .s-foot {
+    width: 100%;
+    max-width: var(--measure);
+    margin-top: var(--s-8);
+    display: grid;
+    gap: var(--s-7);
+  }
+
+  .rel-h {
+    margin-bottom: var(--s-6);
+  }
+
+  .rel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  @media (max-width: 48rem) {
+    .s-head {
+      justify-items: start;
+      text-align: left;
+    }
+
+    .byline {
+      justify-content: flex-start;
+    }
+
+    :global(.s-cover) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .rel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

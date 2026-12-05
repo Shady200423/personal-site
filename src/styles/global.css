@@ -1,99 +1,646 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Spectral:wght@300;400;500;600&display=swap");
+/* ==========================================================================
+   Nicola Paonessa — design tokens and base styles. See DESIGN_SYSTEM.md.
+   ========================================================================== */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  /* Colour */
+  --paper: #eeebe4;
+  --paper-deep: #e4e0d6;
+  --paper-light: #f6f4ef;
+  --ink: #000;
+  --charcoal: #262523;
+  --muted: #5f5b54;
+  --rule: #c9c3b6;
+  --rule-strong: #8f897d;
+  --night: #161514;
+  --night-ink: #ebe8e1;
+  --night-muted: #a8a397;
+  --accent: #8b8fe3; /* periwinkle — graphic fills only */
+  --accent-ink: #3a3d9c; /* periwinkle for text and focus, 7:1 on paper */
+  --accent-wash: #dcdcf3;
 
-@layer base {
-  :root {
-    color-scheme: light;
-  }
+  /* Type */
+  --serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  .dark {
-    color-scheme: dark;
-  }
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.8vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --step-4: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  --step-5: clamp(2.75rem, 1.8rem + 4.6vw, 5.5rem);
+  --step-display: clamp(3.4rem, 1.2rem + 9.6vw, 10.5rem);
 
+  /* Space (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section: clamp(4rem, 3rem + 5vw, 8rem);
+
+  /* Layout */
+  --max: 84rem;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --measure: 38rem;
+  --radius: 2px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --fast: 160ms;
+  --slow: 700ms;
+
+  color-scheme: light;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reset                                                                      */
+/* -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+}
 
-  body {
-    @apply bg-ink-50 text-ink-900 font-body antialiased;
+body {
+  min-height: 100dvh;
+  background-color: var(--paper);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Paper grain: a fixed, very faint noise layer. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.28 0 0 0 0 0.24 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Links and focus                                                            */
+/* -------------------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color var(--fast) ease, text-decoration-color var(--fast) ease;
+}
+
+a:hover {
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--s-2) var(--s-4);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--s-3);
+  color: var(--paper);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Layout primitives                                                          */
+/* -------------------------------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Type utilities                                                             */
+/* -------------------------------------------------------------------------- */
+
+.display {
+  font-family: var(--serif);
+  font-size: var(--step-display);
+  font-weight: 380;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.title-xl {
+  font-size: var(--step-5);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.title-l {
+  font-size: var(--step-4);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.title-m {
+  font-size: var(--step-3);
+}
+
+.title-s {
+  font-size: var(--step-2);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--charcoal);
+  max-width: 34rem;
+}
+
+.meta {
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kicker {
+  font-size: var(--step--1);
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* Text link with arrow, as in the reference: "Explore my work →" */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.35em;
+}
+
+.link-arrow svg {
+  width: 0.9em;
+  height: 0.9em;
+  transition: transform var(--fast) var(--ease);
+}
+
+.link-arrow:hover {
+  text-decoration-color: currentColor;
+}
+
+.link-arrow:hover svg {
+  transform: translateX(3px);
+}
+
+/* Pill used for interests, tags and filters */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.85em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--charcoal);
+  text-decoration: none;
+  background: transparent;
+  transition: background-color var(--fast) ease, border-color var(--fast) ease, color var(--fast) ease;
+}
+
+a.pill:hover,
+button.pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pill[aria-pressed="true"],
+.pill[aria-current="page"],
+.pill.is-solid {
+  background: var(--paper-deep);
+  border-color: var(--paper-deep);
+  color: var(--ink);
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  list-style: none;
+  padding: 0;
+}
+
+/* Status marker: completed / ongoing / planned */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.status::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.status[data-status="ongoing"]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.status[data-status="completed"]::before {
+  background: currentColor;
+}
+
+/* Buttons (used sparingly: forms and the contact call-to-action) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.75em 1.25em;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--step--1);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--fast) ease, color var(--fast) ease;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.is-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.is-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Images                                                                     */
+/* -------------------------------------------------------------------------- */
+
+/* Photographs are shown in black and white, with a slight lift of contrast. */
+.photo {
+  filter: grayscale(1) contrast(1.06) brightness(1.02);
+  background: var(--paper-deep);
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.frame > img,
+.frame > picture > img,
+.frame > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Research section: graph-paper ground, more formal than the rest of the site */
+body.t-research {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--paper-deep) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--paper-deep) 70%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Long-form prose (journal, research, case studies)                          */
+/* -------------------------------------------------------------------------- */
+
+.prose {
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--charcoal);
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2 {
+  font-size: var(--step-3);
+  margin-top: 2em;
+  line-height: 1.12;
+}
+
+.prose h3 {
+  font-size: var(--step-2);
+  margin-top: 1.6em;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.6em;
+}
+
+.prose a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.prose a:hover {
+  color: var(--accent-ink);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.2em;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin-block: 2.5em;
+}
+
+.prose img {
+  margin-block: 2em;
+}
+
+.prose code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--paper-deep);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius);
+}
+
+.prose pre {
+  background: var(--night);
+  color: var(--night-ink);
+  padding: 1.2em;
+  overflow-x: auto;
+  font-size: 0.85em;
+  border-radius: var(--radius);
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.6em 0.8em 0.6em 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Drop cap: journal articles only */
+.prose.has-dropcap > p:first-of-type::first-letter {
+  float: left;
+  font-size: 4.1em;
+  line-height: 0.8;
+  padding: 0.07em 0.08em 0 0;
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Page entrance (one orchestrated moment per page)                           */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise var(--slow) var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-display text-ink-900;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
+    }
   }
 
-  .dark body {
-    @apply bg-ink-900 text-ink-50;
+  /* Scroll-linked reveals for supporting browsers; content is visible otherwise. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+    }
   }
 
-  .dark h1,
-  .dark h2,
-  .dark h3,
-  .dark h4 {
-    @apply text-ink-50;
-  }
-
-  a {
-    @apply text-ink-900 dark:text-ink-50 underline-offset-4 transition;
-  }
-
-  a:hover {
-    @apply text-ink-700 dark:text-ink-200;
-  }
-
-  ::selection {
-    @apply bg-accent-300 text-ink-900;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
   }
 }
 
-@layer components {
-  .section {
-    @apply py-16 md:py-24;
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Print                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@media print {
+  body::before,
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
   }
 
-  .container-wide {
-    @apply mx-auto w-full max-w-6xl px-6;
+  body {
+    background: #fff;
+    color: #000;
   }
 
-  .tag {
-    @apply inline-flex items-center rounded-full border border-ink-300/60 px-3 py-1 text-xs uppercase tracking-wide text-ink-700 dark:border-ink-600/60 dark:text-ink-200;
-  }
-
-  .category-pill {
-    @apply inline-flex items-center rounded-full border border-accent-500/60 bg-accent-300/40 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-ink-800 dark:border-accent-500/50 dark:bg-accent-700/20 dark:text-ink-100;
-  }
-
-  .badge {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.2em] font-semibold;
-  }
-
-  .badge-green {
-    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200;
-  }
-
-  .badge-yellow {
-    @apply bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200;
-  }
-
-  .badge-blue {
-    @apply bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200;
-  }
-
-  .glass {
-    @apply rounded-3xl border border-ink-200/60 bg-white/70 p-8 shadow-soft backdrop-blur dark:border-ink-700/60 dark:bg-ink-800/70;
-  }
-
-  .outline-button {
-    @apply inline-flex items-center justify-center rounded-full border border-ink-400/60 px-5 py-2 text-sm font-semibold uppercase tracking-wide text-ink-900 transition hover:border-ink-900 hover:text-ink-900 dark:border-ink-600/60 dark:text-ink-100 dark:hover:border-ink-100;
-  }
-
-  .solid-button {
-    @apply inline-flex items-center justify-center rounded-full bg-ink-900 px-5 py-2 text-sm font-semibold uppercase tracking-wide text-ink-50 transition hover:bg-ink-700 dark:bg-ink-50 dark:text-ink-900 dark:hover:bg-ink-200;
+  a {
+    text-decoration: none;
   }
 }

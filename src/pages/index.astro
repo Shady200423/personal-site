@@ -1,31 +1,631 @@
 ---
+import { Picture } from "astro:assets";
+import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site, languages } from "../data/site";
+import ArrowLink from "../components/ArrowLink.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import Cover from "../components/Cover.astro";
+import Plate from "../components/Plate.astro";
+import { home, research, site } from "../lib/data";
+import { getArticles, getCategories, getProjects, statusLabel } from "../lib/content";
+import portrait from "../assets/media/nicola-paonessa-portrait.jpg";
+
+const about = await getEntry("pages", "about");
+const projects = await getProjects();
+const featured = home.featured
+  .map((slug) => projects.find((p) => p.id === slug))
+  .filter((p): p is (typeof projects)[number] => Boolean(p));
+const selected = featured.length ? featured : projects.slice(0, 4);
+const articles = (await getArticles()).slice(0, 3);
+const categories = await getCategories();
+const year = (d?: Date) => (d ? d.getUTCFullYear() : "now");
 ---
 
-<BaseLayout title={site.title} description={site.description} lang="en">
-  <section class="section">
-    <div class="container-wide">
-      <div class="mx-auto max-w-2xl text-center">
-        <h1 class="text-4xl font-display md:text-5xl">Welcome</h1>
-        <p class="mt-4 text-lg text-ink-700 dark:text-ink-200">
-          Choose your preferred language to continue.
-        </p>
-        <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          {languages.map((language) => (
-            <a class="solid-button" href={`/${language.code}/`}>{language.label}</a>
+<BaseLayout
+  description={site.description}
+  type="profile"
+  bodyClass="home"
+>
+  <!-- Hero: name, portrait in an arch, an orbit line drawn once on load -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title" class="display">
+        <span class="rise" style="--i:0">Nicola</span>{" "}
+        <span class="rise" style="--i:1">Paonessa</span>
+      </h1>
+      <p class="tagline rise" style="--i:3">{site.tagline}.</p>
+      <p class="intro rise" style="--i:4">{home.intro}</p>
+      <div class="rise" style="--i:5"><ArrowLink href="/work/">Explore my work</ArrowLink></div>
+    </div>
+
+    <figure class="hero-portrait">
+      <div class="arch">
+        <Picture
+          src={portrait}
+          alt="Portrait of Nicola Paonessa"
+          formats={["avif", "webp"]}
+          widths={[420, 640, 900, 1200]}
+          sizes="(min-width: 60rem) 40vw, 90vw"
+          loading="eager"
+          fetchpriority="high"
+          class="photo"
+        />
+      </div>
+      <div class="patch" aria-hidden="true"></div>
+      <svg class="orbit" viewBox="0 0 600 700" aria-hidden="true" focusable="false">
+        <path
+          pathLength="1"
+          d="M20 610 C 70 400, 560 430, 575 570 S 230 735, 150 615 S 610 420, 590 120"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.1"></path>
+        <circle cx="590" cy="120" r="5" fill="currentColor"></circle>
+      </svg>
+    </figure>
+
+    {
+      about && about.data.now.length > 0 && (
+        <dl class="now rise" style="--i:6" aria-label="What I'm doing now">
+          {about.data.now.map((n) => (
+            <div>
+              <dt>{n.label}</dt>
+              <dd>{n.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </section>
+
+  <!-- Selected work: an index with a live preview -->
+  <section class="section wrap work" aria-labelledby="work-title">
+    <header class="head">
+      <h2 id="work-title" class="title-l">Selected work</h2>
+      <ArrowLink href="/work/">All projects</ArrowLink>
+    </header>
+
+    <div class="work-grid">
+      <ol class="index" role="list">
+        {
+          selected.map((p, i) => (
+            <li class="index-row" data-preview={i}>
+              <a href={`/work/${p.id}/`}>
+                <span class="index-title">{p.data.title}</span>
+                <span class="index-meta">
+                  <span>{p.data.kind}</span>
+                  <span class="status" data-status={p.data.status}>
+                    {statusLabel(p.data.status)}
+                  </span>
+                  <span class="years">
+                    {year(p.data.start)}
+                    {year(p.data.start) !== year(p.data.end) && <>–{year(p.data.end)}</>}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="previews" aria-hidden="true">
+        {
+          selected.map((p, i) => (
+            <div class="preview" data-preview={i} data-active={i === 0 ? "" : undefined}>
+              <Cover src={p.data.cover} alt="" seed={p.id} sizes="(min-width: 60rem) 40vw, 1px" />
+              <p class="preview-cap">{p.data.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Research: the questions, set large -->
+  <section class="section research-band" aria-labelledby="research-title">
+    <div class="wrap grid">
+      <div class="r-head">
+        <h2 id="research-title" class="title-l">Questions I'm working through</h2>
+        <p class="r-note">{research.interests.length} research interests, one thesis in progress.</p>
+        <ArrowLink href="/research/">Browse research</ArrowLink>
+      </div>
+      <ul class="questions" role="list">
+        {research.questions.map((q) => <li>{q}</li>)}
+      </ul>
+      <ul class="pill-list interests" role="list" aria-label="Research interests">
+        {research.interests.map((r) => <li class="pill">{r.title}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  {
+    articles.length > 0 && (
+      <section class="section wrap journal" aria-labelledby="journal-title">
+        <header class="head">
+          <h2 id="journal-title" class="title-l">Latest from the journal</h2>
+          <ArrowLink href="/journal/">View all</ArrowLink>
+        </header>
+        <div class:list={["journal-grid", `n${articles.length}`]}>
+          {articles.map((a) => (
+            <ArticleCard article={a} category={categories.get(a.data.category)?.title} />
           ))}
         </div>
+      </section>
+    )
+  }
+
+  <!-- Communication Space -->
+  <section class="space" aria-labelledby="space-title">
+    <div class="wrap grid space-grid">
+      <div class="space-text">
+        <h2 id="space-title" class="title-l">A space for ideas, projects and research.</h2>
+        <p>{home.statement}</p>
+        <div class="space-links">
+          <ArrowLink href="/journal/">Read {site.editorialName}</ArrowLink>
+          <ArrowLink href="/about/">About me</ArrowLink>
+        </div>
       </div>
+      <div class="space-art">
+        <Plate seed="communication-space" motif="orbit" tone="dark" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Invitation -->
+  <section class="section wrap invite" aria-labelledby="invite-title">
+    <h2 id="invite-title" class="title-xl">{home.invitation.title}</h2>
+    <div class="invite-side">
+      <p>{home.invitation.text}</p>
+      <a class="button" href={`mailto:${site.email}`}>{home.invitation.label}</a>
+      <ArrowLink href="/contact/">Other ways to reach me</ArrowLink>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const saved = localStorage.getItem("language");
-  const browser = navigator.language?.startsWith("it") ? "it" : "en";
-  const target = saved || browser;
-  if (location.pathname === "/" && (target === "en" || target === "it")) {
-    window.location.replace(`/${target}/`);
-  }
+  // Selected work: show the preview of the row under the pointer or keyboard focus.
+  const rows = document.querySelectorAll<HTMLElement>(".index-row");
+  const previews = document.querySelectorAll<HTMLElement>(".preview");
+  const show = (i: string) =>
+    previews.forEach((p) => p.toggleAttribute("data-active", p.dataset.preview === i));
+  rows.forEach((row) => {
+    const i = row.dataset.preview ?? "0";
+    row.addEventListener("pointerenter", () => show(i));
+    row.addEventListener("focusin", () => show(i));
+  });
 </script>
+
+<style>
+  /* Hero ------------------------------------------------------------------ */
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    padding-top: clamp(2rem, 1rem + 4vw, 5rem);
+    position: relative;
+  }
+
+  .hero-text {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    padding-block: var(--s-6);
+  }
+
+  .display span {
+    display: block;
+  }
+
+  .tagline {
+    margin-top: var(--s-6);
+    font-size: var(--step-1);
+    color: var(--ink);
+  }
+
+  .intro {
+    margin-top: var(--s-5);
+    max-width: 30rem;
+  }
+
+  .hero-text > div {
+    margin-top: var(--s-6);
+  }
+
+  .hero-portrait {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    position: relative;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .arch {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+    width: min(100%, 31rem);
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+
+  .arch :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .patch {
+    position: absolute;
+    z-index: 0;
+    left: 4%;
+    top: 12%;
+    width: 22%;
+    aspect-ratio: 1 / 1.6;
+    border-radius: 999px 999px 0 0;
+    background: var(--paper-deep);
+  }
+
+  .orbit {
+    position: absolute;
+    z-index: 2;
+    inset: -4% -6% auto -18%;
+    width: 124%;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 2.4s var(--ease) 0.5s forwards;
+    }
+
+    .orbit circle {
+      opacity: 0;
+      animation: appear 0.4s ease 2.6s forwards;
+    }
+
+    .arch {
+      animation: unveil 1.2s var(--ease) both;
+    }
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes appear {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .now {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-5);
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule);
+  }
+
+  .now dt {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--ink);
+  }
+
+  .now dd {
+    margin: var(--s-1) 0 0;
+    font-size: var(--step--1);
+    color: var(--charcoal);
+    max-width: 24rem;
+  }
+
+  /* Section heads ---------------------------------------------------------- */
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-5);
+    margin-bottom: var(--s-7);
+  }
+
+  /* Selected work ---------------------------------------------------------- */
+  .work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .index {
+    border-top: 1px solid var(--ink);
+  }
+
+  .index-row a {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .index-title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    transition: transform var(--fast) var(--ease), color var(--fast) ease;
+  }
+
+  .index-row a:hover .index-title,
+  .index-row a:focus-visible .index-title {
+    transform: translateX(0.4rem);
+    color: var(--accent-ink);
+  }
+
+  .index-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .years {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .previews {
+    position: sticky;
+    top: 7rem;
+    display: grid;
+  }
+
+  .preview {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .preview[data-active] {
+    opacity: 1;
+  }
+
+  .preview :global(.frame) {
+    aspect-ratio: 4 / 5;
+  }
+
+  .preview-cap {
+    margin-top: var(--s-3);
+    font-size: var(--step--1);
+    color: var(--muted);
+    max-width: 28rem;
+  }
+
+  /* Research --------------------------------------------------------------- */
+  .research-band {
+    background-color: var(--paper-light);
+    background-image:
+      linear-gradient(var(--paper-deep) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-deep) 1px, transparent 1px);
+    background-size: 48px 48px;
+    border-block: 1px solid var(--rule);
+  }
+
+  .research-band.section {
+    padding-top: var(--section);
+  }
+
+  .r-head {
+    grid-column: 1 / span 4;
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+  }
+
+  .r-note {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .questions {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  .questions li {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-3);
+    line-height: 1.18;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .interests {
+    grid-column: 6 / -1;
+    margin-top: var(--s-7);
+  }
+
+  /* Journal ---------------------------------------------------------------- */
+  .journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  .journal-grid.n1 {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+
+  .journal-grid.n2 {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  /* Communication Space band ---------------------------------------------- */
+  .space {
+    background: var(--night);
+    color: var(--night-ink);
+  }
+
+  .space-grid {
+    align-items: stretch;
+  }
+
+  .space-text {
+    grid-column: 1 / span 5;
+    padding-block: var(--section);
+    display: grid;
+    align-content: center;
+    gap: var(--s-5);
+  }
+
+  .space-text h2 {
+    color: #fff;
+  }
+
+  .space-text p {
+    color: var(--night-ink);
+    max-width: 30rem;
+  }
+
+  .space-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-5);
+  }
+
+  .space :global(.link-arrow) {
+    color: #fff;
+    text-decoration-color: var(--night-muted);
+  }
+
+  .space :global(.link-arrow:hover) {
+    color: var(--accent-wash);
+  }
+
+  .space :global(:focus-visible) {
+    outline-color: var(--accent);
+  }
+
+  .space-art {
+    grid-column: 7 / -1;
+    min-height: 24rem;
+    position: relative;
+  }
+
+  .space-art :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Invitation ------------------------------------------------------------- */
+  .invite {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--s-7);
+    align-items: end;
+  }
+
+  .invite-side {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+
+  /* Responsive ------------------------------------------------------------- */
+  @media (max-width: 60rem) {
+    .hero-text {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding-block: 0 var(--s-6);
+    }
+
+    .hero-portrait {
+      grid-column: 4 / -1;
+      grid-row: 2;
+    }
+
+    .now {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .previews {
+      display: none;
+    }
+
+    .r-head,
+    .questions,
+    .interests {
+      grid-column: 1 / -1;
+    }
+
+    .questions {
+      margin-top: var(--s-6);
+    }
+
+    .journal-grid,
+    .journal-grid.n1,
+    .journal-grid.n2 {
+      grid-template-columns: 1fr;
+    }
+
+    .space-text,
+    .space-art {
+      grid-column: 1 / -1;
+    }
+
+    .space-text {
+      padding-bottom: var(--s-6);
+    }
+
+    .space-art {
+      min-height: 16rem;
+      margin-inline: calc(var(--gutter) * -1);
+    }
+
+    .invite {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .hero-portrait {
+      grid-column: 3 / -1;
+    }
+
+    .head {
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+  }
+</style>
