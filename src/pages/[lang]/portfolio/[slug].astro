@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProjectPage from "../../../components/ProjectPage.astro";
+import { projects } from "../../../data/projects";
+import { languages, site } from "../../../data/site";
+
+export function getStaticPaths() {
+  return languages.flatMap((language) =>
+    projects.map((project) => ({
+      params: { lang: language.code, slug: project.slug },
+      props: { project }
+    }))
+  );
+}
+
+const { lang } = Astro.params;
+const { project } = Astro.props;
+const currentIndex = projects.findIndex((item) => item.slug === project.slug);
+const nextProject = currentIndex >= 0 ? projects[(currentIndex + 1) % projects.length] : undefined;
+---
+
+<BaseLayout
+  title={`${project.title} — ${site.name}`}
+  description={project.description}
+  lang={lang}
+>
+  <ProjectPage project={project} lang={lang} nextProject={nextProject} />
+</BaseLayout>

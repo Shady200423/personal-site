@@ -1,0 +1,6 @@
+---
+const { category, lang } = Astro.props;
+const slug = encodeURIComponent(category.toLowerCase());
+---
+
+<a class="category-pill" href={`/${lang}/blog/categories/${slug}/`}>{category}</a>

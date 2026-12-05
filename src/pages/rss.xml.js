@@ -4,7 +4,7 @@ import { site } from "../data/site";
 
 export async function GET() {
   const posts = await getCollection("blog");
-  const siteUrl = import.meta.env.SITE ?? "https://personal-site.vercel.app";
+  const siteUrl = import.meta.env.SITE ?? "https://communication-space.vercel.app";
   return rss({
     title: site.title,
     description: site.description,

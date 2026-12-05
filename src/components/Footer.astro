@@ -3,17 +3,35 @@ import { site } from "../data/site";
 
 const { lang } = Astro.props;
 const year = new Date().getFullYear();
+const navLinks = [
+  { label: lang === "it" ? "Blog" : "Blog", href: `/${lang}/blog/` },
+  { label: lang === "it" ? "Portfolio" : "Portfolio", href: `/${lang}/portfolio/` },
+  { label: lang === "it" ? "Contatti" : "Contact", href: `/${lang}/contact/` },
+  { label: "CV", href: "/cv" }
+];
 ---
 
-<footer class="border-t border-ink-200/60 dark:border-ink-700/60">
-  <div class="container-wide flex flex-col gap-6 py-10 text-sm md:flex-row md:items-center md:justify-between">
-    <p class="text-ink-600 dark:text-ink-300">© {year} {site.name}. All rights reserved.</p>
-    <div class="flex flex-wrap gap-4">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a href={site.social.github}>GitHub</a>
-      <a href={site.social.linkedin}>LinkedIn</a>
-      <a href="/rss.xml">RSS feed</a>
-      <a href={site.ogImage}>OpenGraph image</a>
+<footer class="mt-16 border-t border-ink-200/60 text-ink-500 dark:border-ink-700/60 dark:text-ink-300">
+  <div class="container-wide">
+    <div class="mx-auto flex w-full max-w-3xl flex-col gap-5 py-10 md:flex-row md:items-center md:justify-between">
+      <p class="text-sm text-ink-500 dark:text-ink-400">© {year} Nicola Paonessa</p>
+      <div class="flex flex-col items-start gap-4 md:items-end">
+        <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-600 dark:text-ink-300">
+          {navLinks.map((link) => (
+            <a class="underline underline-offset-4" href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div class="flex items-center gap-4 text-sm text-ink-600 dark:text-ink-300">
+          <a class="underline underline-offset-4" href={site.social.linkedin}>
+            LinkedIn
+          </a>
+          <a class="underline underline-offset-4" href={site.social.instagram}>
+            Instagram
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </footer>

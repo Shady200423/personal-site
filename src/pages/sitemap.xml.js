@@ -18,7 +18,7 @@ const staticPaths = [
 const buildUrl = (site, path) => new URL(path, site).href;
 
 export async function GET() {
-  const site = import.meta.env.SITE ?? "https://personal-site.vercel.app";
+  const site = import.meta.env.SITE ?? "https://communication-space.vercel.app";
   const posts = await getCollection("blog");
 
   const postUrls = posts.map((post) => ({
@@ -37,10 +37,22 @@ export async function GET() {
     }));
   });
 
+  const categoryUrls = languages.flatMap((language) => {
+    const categories = new Set(
+      posts
+        .filter((post) => post.data.lang === language.code)
+        .map((post) => post.data.category.toLowerCase())
+    );
+    return Array.from(categories).map((category) => ({
+      loc: buildUrl(site, `/${language.code}/blog/categories/${encodeURIComponent(category)}/`)
+    }));
+  });
+
   const urls = [
     ...staticPaths.map((path) => ({ loc: buildUrl(site, path) })),
     ...postUrls,
-    ...tagUrls
+    ...tagUrls,
+    ...categoryUrls
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { languages, site } from "../../../../data/site";
+import BlogCard from "../../../../components/BlogCard.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  const paths = [];
+
+  languages.forEach((language) => {
+    const categories = new Set(
+      posts
+        .filter((entry) => entry.data.lang === language.code)
+        .map((entry) => entry.data.category.toLowerCase())
+    );
+
+    categories.forEach((category) => {
+      paths.push({ params: { lang: language.code, category } });
+    });
+  });
+
+  return paths;
+}
+
+const { lang, category } = Astro.params;
+const categoryLabel = decodeURIComponent(category);
+const posts = (await getCollection("blog"))
+  .filter((entry) => entry.data.lang === lang)
+  .filter((entry) => entry.data.category.toLowerCase() === categoryLabel.toLowerCase())
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  title={`${categoryLabel} — ${site.name}`}
+  description={lang === "it" ? `Articoli nella categoria ${categoryLabel}.` : `Articles in ${categoryLabel}.`}
+  lang={lang}
+>
+  <section class="section">
+    <div class="container-wide">
+      <div class="mx-auto max-w-5xl">
+        <h1 class="text-4xl font-display">
+          {lang === "it" ? "Categoria" : "Category"}: {categoryLabel}
+        </h1>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {posts.map((entry) => (
+            <BlogCard entry={entry} lang={lang} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

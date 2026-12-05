@@ -65,6 +65,26 @@
     @apply inline-flex items-center rounded-full border border-ink-300/60 px-3 py-1 text-xs uppercase tracking-wide text-ink-700 dark:border-ink-600/60 dark:text-ink-200;
   }
 
+  .category-pill {
+    @apply inline-flex items-center rounded-full border border-accent-500/60 bg-accent-300/40 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-ink-800 dark:border-accent-500/50 dark:bg-accent-700/20 dark:text-ink-100;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.2em] font-semibold;
+  }
+
+  .badge-green {
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200;
+  }
+
+  .badge-yellow {
+    @apply bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200;
+  }
+
+  .badge-blue {
+    @apply bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200;
+  }
+
   .glass {
     @apply rounded-3xl border border-ink-200/60 bg-white/70 p-8 shadow-soft backdrop-blur dark:border-ink-700/60 dark:bg-ink-800/70;
   }

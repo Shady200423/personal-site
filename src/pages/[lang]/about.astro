@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { content } from "../../data/content";
 import { languages, site } from "../../data/site";
 
 export function getStaticPaths() {
@@ -8,42 +7,164 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
-const t = content[lang].about;
+const copy = {
+  en: {
+    subtitle:
+      "I am a communication student at Università della Svizzera italiana with a strong interest in artificial intelligence, digital media systems and the dynamics of opinion formation.",
+    intro:
+      "My academic interests focus on understanding how emerging technologies, and particularly artificial intelligence, are reshaping the ways people access information, communicate and develop opinions within digital environments. I am especially interested in the broader implications these technologies have for contemporary information ecosystems and public discourse.",
+    section2Title: "Interest in Artificial Intelligence and Communication",
+    section2A:
+      "My interest in artificial intelligence began in late 2023, when conversational systems such as ChatGPT became widely accessible to the public. Experimenting with these tools sparked a curiosity not only about their technical functioning, but also about their broader implications for communication and information flows.",
+    section2B:
+      "At the same time, my studies in communication encouraged a deeper reflection on the relationship between technological systems and the way individuals interpret information, construct knowledge and interact with media environments.",
+    section2C:
+      "The intersection between artificial intelligence and communication quickly became one of my central intellectual interests and continues to shape the direction of my academic work.",
+    section3Title: "Research Interests",
+    section3List: [
+      "Artificial intelligence and communication",
+      "Opinion formation in digital environments",
+      "Human interaction with artificial intelligence systems",
+      "Digital media systems and information dynamics"
+    ],
+    section3Note:
+      "These themes are currently explored through my academic studies, research experiences and independent projects.",
+    section4Title: "Academic Path and Research Experience",
+    section4A:
+      "During my studies at Università della Svizzera italiana I have had the opportunity to participate in several research related projects and academic collaborations.",
+    section4B:
+      "These experiences include research initiatives connected to the MIKE Study on digital media use and communication behaviour among young people, as well as more recent projects such as the JAMES Study and Swiss Fan Worlds and Social Exclusion.",
+    section4C:
+      "Participating in these initiatives has provided valuable exposure to collaborative research environments and to the broader academic research process, strengthening my interest in pursuing research oriented work in the future.",
+    section5Title: "Future Goals",
+    section5A:
+      "Looking ahead, I aim to continue my academic path through graduate studies, pursuing a Master’s degree and potentially a PhD in fields related to communication, digital media and artificial intelligence.",
+    section5B:
+      "More broadly, I am interested in contributing to research that investigates how technological systems influence communication processes, information ecosystems and the formation of opinions in contemporary societies.",
+    section6Title: "Beyond Academia",
+    section6A:
+      "Outside my academic work, I maintain a wide range of interests that often intersect with digital culture and media.",
+    section6B:
+      "I enjoy playing chess, photography and vibe-coding. I am also particularly interested in video games and online communities, which I see as fascinating environments where communication, coordination and digital culture evolve in real time.",
+    section6C:
+      "I also appreciate visual storytelling traditions such as manga and animation, which offer unique perspectives on narrative structure and creative expression.",
+    closing:
+      "This website serves as a space where I document my academic interests, research experiences and written work. It functions as a personal archive of ideas, projects and reflections related to communication, artificial intelligence and digital media.",
+    closing2:
+      "As my academic journey progresses, the site will continue to grow with new research, essays and projects exploring the evolving relationship between technology and communication."
+  },
+  it: {
+    subtitle:
+      "Sono uno studente di comunicazione all’Università della Svizzera italiana con un forte interesse per l’intelligenza artificiale, i sistemi di media digitali e le dinamiche della formazione dell’opinione.",
+    intro:
+      "I miei interessi accademici si concentrano su come le tecnologie emergenti, e in particolare l’intelligenza artificiale, stiano ridefinendo i modi in cui le persone accedono alle informazioni, comunicano e sviluppano opinioni negli ambienti digitali. Mi interessano soprattutto le implicazioni che queste tecnologie hanno per gli ecosistemi informativi contemporanei e per il discorso pubblico.",
+    section2Title: "Interesse per intelligenza artificiale e comunicazione",
+    section2A:
+      "Il mio interesse per l’intelligenza artificiale nasce a fine 2023, quando i sistemi conversazionali come ChatGPT sono diventati ampiamente accessibili al pubblico. Sperimentare questi strumenti ha acceso una curiosità non solo sul loro funzionamento tecnico, ma anche sulle loro implicazioni per la comunicazione e i flussi informativi.",
+    section2B:
+      "Allo stesso tempo, gli studi in comunicazione mi hanno portato a riflettere sul rapporto tra sistemi tecnologici e il modo in cui le persone interpretano le informazioni, costruiscono conoscenza e interagiscono con gli ambienti mediali.",
+    section2C:
+      "L’intersezione tra intelligenza artificiale e comunicazione è diventata rapidamente uno dei miei interessi intellettuali centrali e continua a orientare la direzione del mio lavoro accademico.",
+    section3Title: "Interessi di ricerca",
+    section3List: [
+      "Intelligenza artificiale e comunicazione",
+      "Formazione dell’opinione in ambienti digitali",
+      "Interazione umana con sistemi di intelligenza artificiale",
+      "Sistemi di media digitali e dinamiche dell’informazione"
+    ],
+    section3Note:
+      "Questi temi sono attualmente esplorati attraverso i miei studi, le esperienze di ricerca e i progetti indipendenti.",
+    section4Title: "Percorso accademico ed esperienza di ricerca",
+    section4A:
+      "Durante gli studi all’Università della Svizzera italiana ho avuto l’opportunità di partecipare a diversi progetti di ricerca e collaborazioni accademiche.",
+    section4B:
+      "Queste esperienze includono iniziative legate allo studio MIKE sull’uso dei media digitali e il comportamento comunicativo tra i giovani, oltre a progetti più recenti come lo studio JAMES e Swiss Fan Worlds and Social Exclusion.",
+    section4C:
+      "Partecipare a queste iniziative mi ha offerto un’esposizione concreta a contesti di ricerca collaborativa e al processo accademico più ampio, rafforzando il mio interesse per un percorso orientato alla ricerca.",
+    section5Title: "Obiettivi futuri",
+    section5A:
+      "Guardando al futuro, intendo proseguire il mio percorso con studi graduate, conseguendo un Master e potenzialmente un PhD in ambiti legati alla comunicazione, ai media digitali e all’intelligenza artificiale.",
+    section5B:
+      "Più in generale, sono interessato a contribuire alla ricerca su come i sistemi tecnologici influenzino i processi comunicativi, gli ecosistemi informativi e la formazione delle opinioni nelle società contemporanee.",
+    section6Title: "Oltre l’accademia",
+    section6A:
+      "Fuori dall’ambito accademico mantengo un’ampia gamma di interessi che spesso si intrecciano con la cultura digitale e i media.",
+    section6B:
+      "Mi piace giocare a scacchi, fotografare e fare vibe-coding. Sono anche particolarmente interessato ai videogiochi e alle community online, che vedo come ambienti in cui comunicazione, coordinamento e cultura digitale evolvono in tempo reale.",
+    section6C:
+      "Apprezzo inoltre tradizioni di storytelling visivo come manga e animazione, che offrono prospettive uniche sulla struttura narrativa e sull’espressione creativa.",
+    closing:
+      "Questo sito è uno spazio in cui documento interessi accademici, esperienze di ricerca e lavori scritti. Funziona come archivio personale di idee, progetti e riflessioni su comunicazione, intelligenza artificiale e media digitali.",
+    closing2:
+      "Con l’avanzare del mio percorso, il sito crescerà con nuove ricerche, saggi e progetti sul rapporto tra tecnologia e comunicazione."
+  }
+};
+const t = copy[lang];
 ---
 
 <BaseLayout
   title={`${lang === "it" ? "Chi sono" : "About"} — ${site.name}`}
-  description={content[lang].bio}
+  description={t.subtitle}
   lang={lang}
 >
   <section class="section">
     <div class="container-wide">
-      <div class="mx-auto max-w-3xl space-y-10">
-        <div>
-          <h1 class="text-4xl font-display">{lang === "it" ? "Chi sono" : "About"}</h1>
-          <p class="mt-4 text-lg text-ink-700 dark:text-ink-200">{t.bio}</p>
-        </div>
-        <div class="grid gap-8 md:grid-cols-2">
-          <div class="glass">
-            <h2 class="text-2xl font-display">{lang === "it" ? "Interessi" : "Research interests"}</h2>
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 dark:text-ink-200">
-              {t.interests.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+      <div class="mx-auto max-w-4xl space-y-14">
+        <div class="grid gap-8 md:grid-cols-[180px_1fr] md:items-start">
+          <div class="space-y-4">
+            <div class="h-32 w-32 overflow-hidden rounded-3xl border border-ink-200/60 bg-ink-100 shadow-soft dark:border-ink-700/60 dark:bg-ink-800 md:h-40 md:w-40">
+              <img class="h-full w-full object-cover" src="/images/headshot.jpg" alt="Nicola Paonessa headshot" loading="lazy" />
+            </div>
           </div>
-          <div class="glass">
-            <h2 class="text-2xl font-display">{lang === "it" ? "Percorso" : "Academic path"}</h2>
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 dark:text-ink-200">
-              {t.path.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+          <div>
+            <h1 class="text-4xl font-display">{lang === "it" ? "Chi sono" : "About"}</h1>
+            <p class="mt-4 text-lg text-ink-700 dark:text-ink-200">{t.subtitle}</p>
+            <p class="mt-4 text-ink-700 dark:text-ink-200">{t.intro}</p>
           </div>
         </div>
-        <div class="glass">
-          <h2 class="text-2xl font-display">{lang === "it" ? "Obiettivi" : "Future goals"}</h2>
-          <p class="mt-3 text-ink-700 dark:text-ink-200">{t.goals}</p>
+        <div class="space-y-4">
+          <h2 class="text-2xl font-display">{t.section2Title}</h2>
+          <div class="space-y-3 text-ink-700 dark:text-ink-200">
+            <p>{t.section2A}</p>
+            <p>{t.section2B}</p>
+            <p>{t.section2C}</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-2xl font-display">{t.section3Title}</h2>
+          <div class="space-y-2 text-ink-700 dark:text-ink-200">
+            {t.section3List.map((item) => (
+              <p>{item}</p>
+            ))}
+          </div>
+          <p class="text-ink-700 dark:text-ink-200">{t.section3Note}</p>
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-2xl font-display">{t.section4Title}</h2>
+          <div class="space-y-3 text-ink-700 dark:text-ink-200">
+            <p>{t.section4A}</p>
+            <p>{t.section4B}</p>
+            <p>{t.section4C}</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-2xl font-display">{t.section5Title}</h2>
+          <div class="space-y-3 text-ink-700 dark:text-ink-200">
+            <p>{t.section5A}</p>
+            <p>{t.section5B}</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-2xl font-display">{t.section6Title}</h2>
+          <div class="space-y-3 text-ink-700 dark:text-ink-200">
+            <p>{t.section6A}</p>
+            <p>{t.section6B}</p>
+            <p>{t.section6C}</p>
+          </div>
+        </div>
+        <div class="space-y-3 text-ink-700 dark:text-ink-200">
+          <p>{t.closing}</p>
+          <p>{t.closing2}</p>
         </div>
       </div>
     </div>

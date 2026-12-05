@@ -2,7 +2,6 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { languages, site } from "../../../data/site";
-import SearchBar from "../../../components/SearchBar.astro";
 import BlogCard from "../../../components/BlogCard.astro";
 
 export function getStaticPaths() {
@@ -13,6 +12,12 @@ const { lang } = Astro.params;
 const posts = (await getCollection("blog"))
   .filter((entry) => entry.data.lang === lang)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const categories = Array.from(new Set(posts.map((entry) => entry.data.category))).sort((a, b) =>
+  a.localeCompare(b)
+);
+const tags = Array.from(new Set(posts.flatMap((entry) => entry.data.tags))).sort((a, b) =>
+  a.localeCompare(b)
+);
 ---
 
 <BaseLayout
@@ -29,12 +34,44 @@ const posts = (await getCollection("blog"))
             ? "Scritti su comunicazione, AI e cultura digitale."
             : "Writing on communication, AI, and digital culture."}
         </p>
-        <div class="mt-8">
-          <SearchBar placeholder={lang === "it" ? "Cerca articoli" : "Search articles"} />
+        <div class="mt-8 space-y-4">
+          <label class="text-xs uppercase tracking-[0.2em] text-ink-500 dark:text-ink-300">
+            {lang === "it" ? "Cerca" : "Search"}
+            <input
+              class="mt-3 w-full rounded-full border border-ink-200/70 bg-white/60 px-4 py-3 text-sm text-ink-900 outline-none transition focus:border-ink-500 dark:border-ink-700/70 dark:bg-ink-800/60 dark:text-ink-100"
+              type="search"
+              placeholder={lang === "it" ? "Cerca articoli" : "Search articles"}
+              data-search-input
+            />
+          </label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="space-y-2 text-xs uppercase tracking-[0.2em] text-ink-500 dark:text-ink-300">
+              {lang === "it" ? "Categoria" : "Category"}
+              <select class="filter-select" data-filter="category">
+                <option value="all">{lang === "it" ? "Tutte" : "All"}</option>
+                {categories.map((category) => (
+                  <option value={category}>{category}</option>
+                ))}
+              </select>
+            </label>
+            <label class="space-y-2 text-xs uppercase tracking-[0.2em] text-ink-500 dark:text-ink-300">
+              Tag
+              <select class="filter-select" data-filter="tag">
+                <option value="all">{lang === "it" ? "Tutti" : "All"}</option>
+                {tags.map((tag) => (
+                  <option value={tag}>{tag}</option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
         <div class="mt-8 grid gap-6 md:grid-cols-2">
           {posts.map((entry) => (
-            <div data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(" ")}`}>
+            <div
+              data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(" ")} ${entry.data.category}`}
+              data-category={entry.data.category}
+              data-tags={entry.data.tags.join(",")}
+            >
               <BlogCard entry={entry} lang={lang} />
             </div>
           ))}
@@ -43,3 +80,48 @@ const posts = (await getCollection("blog"))
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .filter-select {
+    width: 100%;
+    border-radius: 999px;
+    border: 1px solid rgba(27, 27, 27, 0.2);
+    padding: 0.4rem 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: transparent;
+    color: inherit;
+  }
+  :global(.dark) .filter-select {
+    border-color: rgba(244, 240, 236, 0.25);
+  }
+</style>
+
+<script>
+  const searchInput = document.querySelector("[data-search-input]");
+  const categorySelect = document.querySelector('[data-filter="category"]');
+  const tagSelect = document.querySelector('[data-filter="tag"]');
+  const cards = Array.from(document.querySelectorAll("[data-search]"));
+
+  const normalize = (value) => value.toLowerCase().trim();
+
+  const applyFilters = () => {
+    const query = normalize(searchInput?.value || "");
+    const category = categorySelect?.value || "all";
+    const tag = tagSelect?.value || "all";
+
+    cards.forEach((card) => {
+      const haystack = normalize(card.dataset.search || "");
+      const matchesQuery = query.length === 0 || haystack.includes(query);
+      const matchesCategory = category === "all" || card.dataset.category === category;
+      const tags = card.dataset.tags?.split(",") || [];
+      const matchesTag = tag === "all" || tags.includes(tag);
+      card.classList.toggle("hidden", !(matchesQuery && matchesCategory && matchesTag));
+    });
+  };
+
+  searchInput?.addEventListener("input", applyFilters);
+  categorySelect?.addEventListener("change", applyFilters);
+  tagSelect?.addEventListener("change", applyFilters);
+</script>

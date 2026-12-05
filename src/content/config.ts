@@ -1,5 +1,12 @@
 import { defineCollection, z } from "astro:content";
 
+const categories = [
+  "AI and Society",
+  "Communication Theory",
+  "Research Notes",
+  "Media Analysis"
+] as const;
+
 const blog = defineCollection({
   type: "content",
   schema: z.object({
@@ -7,7 +14,9 @@ const blog = defineCollection({
     description: z.string(),
     date: z.date(),
     tags: z.array(z.string()),
-    lang: z.enum(["en", "it"])
+    category: z.enum(categories),
+    lang: z.enum(["en", "it"]),
+    coverImage: z.string().optional()
   })
 });
 

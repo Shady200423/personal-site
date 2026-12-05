@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { content } from "../../data/content";
 import { languages, site } from "../../data/site";
 
 export function getStaticPaths() {
@@ -8,53 +7,246 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
-const t = content[lang].research;
+const copy = {
+  en: {
+    subtitle:
+      "Exploring how artificial intelligence and digital media systems influence communication processes, information dynamics and opinion formation.",
+    overview:
+      "Nicola Paonessa is a communication student at Università della Svizzera italiana whose academic interests focus on the relationship between artificial intelligence, digital media systems and opinion formation. His research interests explore how emerging technologies reshape the way information circulates, how individuals interact with digital systems, and how opinions are formed in complex online environments. Through academic coursework and participation in collaborative research projects, he is developing methodological and theoretical tools to study communication processes in contemporary digital societies. Current work focuses particularly on the role of artificial intelligence in mediating access to information and influencing how people interpret and evaluate knowledge in digital contexts.",
+    currentTitle: "Current Research",
+    thesis: {
+      badge: "In Progress",
+      title: "Bachelor Thesis (in development)",
+      workingTitle:
+        "Artificial Intelligence and Opinion Formation: Experimental Comparisons Between AI Systems and Traditional Media Sources",
+      description:
+        "This research project explores how artificial intelligence systems influence opinion formation when compared with traditional media sources. The study will likely involve experimental methods aimed at analysing how individuals interact with AI-generated information and how this interaction affects trust, interpretation and attitude formation. The project is currently in early development and the final experimental design will be defined during the thesis process."
+    },
+    participation: [
+      {
+        title: "JAMES Study – Research Participation",
+        badges: [
+          { label: "In Progress", color: "badge-yellow" },
+          { label: "Research Participation", color: "badge-blue" }
+        ],
+        status: "In progress",
+        description:
+          "The JAMES study examines media usage patterns among adolescents in Switzerland. Participation will involve supporting research activities and contributing to data collection and analysis processes within the project framework."
+      },
+      {
+        title: "Swiss Fan Worlds and Social Exclusion",
+        badges: [
+          { label: "In Progress", color: "badge-yellow" },
+          { label: "Research Participation", color: "badge-blue" }
+        ],
+        status: "In progress",
+        description:
+          "This research project explores online fan communities and their social dynamics, with a particular focus on identity, participation and mechanisms of inclusion or exclusion within digital cultures. Participation will involve supporting ongoing research activities."
+      }
+    ],
+    completedTitle: "Completed Research Participation",
+    completed: {
+      badge: "Completed",
+      title: "MIKE Study (Media, Interaction, Children, Parents) — Research Participation",
+      description: [
+        "Participation in the 2025 edition of the MIKE Study (Media, Interaction, Children, Parents), a large-scale Swiss research project investigating media use among primary school children aged 6 to 13.",
+        "The study is conducted by the Zurich University of Applied Sciences in collaboration with the Università della Svizzera italiana and involves more than 1,000 children and several hundred parents across the different linguistic regions of Switzerland.",
+        "My contribution involved conducting data collection activities in the Italian-speaking region of Switzerland. This included carrying out individual oral interviews with primary school children, supervising questionnaire-based interviews with older students, and supporting the field research process in several schools in the region.",
+        "The work was conducted between September and November 2025 following a dedicated interviewer training."
+      ],
+      linkLabel: "Official Project Page",
+      linkUrl: "https://www.zhaw.ch/en/psychology/research/media-psychology/media-use/mike",
+      certificateLabel: "Download Certificate (PDF)",
+      certificateUrl: "/papers/mike-certificate.pdf"
+    },
+    essaysTitle: "Research Essays",
+    essay: {
+      badge: "Completed",
+      title:
+        "Entropy and Disinformation: Norbert Wiener’s Cybernetics in the Age of Social Platforms",
+      type: "Research Essay",
+      description:
+        "This essay explores how Norbert Wiener’s cybernetic theory can be applied to contemporary information environments shaped by social media platforms. By revisiting concepts such as entropy, feedback systems and information control, the paper reflects on how modern communication systems may amplify informational disorder and contribute to the spread of disinformation in digital ecosystems. The essay connects classical communication theory with current debates surrounding algorithmic platforms and digital media infrastructures.",
+      button: "Download Paper (PDF)"
+    },
+    interestsTitle: "Research Interests",
+    interests: [
+      "Artificial Intelligence and Communication",
+      "Opinion Formation in Digital Environments",
+      "Human Interaction with AI Systems",
+      "Digital Media Systems",
+      "Information Dynamics and Disinformation"
+    ],
+    footer:
+      "This page documents ongoing research interests, academic collaborations and independent research work. As Nicola’s academic path progresses, the page will continue to expand with new projects, papers and research contributions."
+  },
+  it: {
+    subtitle:
+      "Esplorare come l’intelligenza artificiale e i sistemi di media digitali influenzano i processi comunicativi, le dinamiche dell’informazione e la formazione dell’opinione.",
+    overview:
+      "Nicola Paonessa è uno studente di comunicazione all’Università della Svizzera italiana i cui interessi accademici si concentrano sul rapporto tra intelligenza artificiale, sistemi di media digitali e formazione dell’opinione. I suoi interessi di ricerca esplorano come le tecnologie emergenti ridefiniscano la circolazione dell’informazione, l’interazione delle persone con i sistemi digitali e la formazione delle opinioni in ambienti online complessi. Attraverso il percorso accademico e la partecipazione a progetti di ricerca collaborativi, sta sviluppando strumenti metodologici e teorici per studiare i processi comunicativi nelle società digitali contemporanee. Il lavoro attuale si concentra in particolare sul ruolo dell’intelligenza artificiale nel mediare l’accesso alle informazioni e nell’influenzare il modo in cui le persone interpretano e valutano la conoscenza in contesti digitali.",
+    currentTitle: "Ricerca in corso",
+    thesis: {
+      badge: "In corso",
+      title: "Tesi di laurea (in sviluppo)",
+      workingTitle:
+        "Artificial Intelligence and Opinion Formation: Experimental Comparisons Between AI Systems and Traditional Media Sources",
+      description:
+        "Questo progetto di ricerca esplora come i sistemi di intelligenza artificiale influenzino la formazione dell’opinione rispetto alle fonti tradizionali. Lo studio probabilmente includerà metodi sperimentali per analizzare come le persone interagiscono con informazioni generate dall’AI e come questa interazione incida su fiducia, interpretazione e formazione degli atteggiamenti. Il progetto è in fase iniziale e il disegno sperimentale definitivo sarà definito durante il percorso di tesi."
+    },
+    participation: [
+      {
+        title: "JAMES Study – Research Participation",
+        badges: [
+          { label: "In corso", color: "badge-yellow" },
+          { label: "Partecipazione alla ricerca", color: "badge-blue" }
+        ],
+        status: "In corso",
+        description:
+          "Lo studio JAMES analizza i pattern di utilizzo dei media tra gli adolescenti in Svizzera. La partecipazione prevede supporto alle attività di ricerca e contributi ai processi di raccolta e analisi dei dati."
+      },
+      {
+        title: "Swiss Fan Worlds and Social Exclusion",
+        badges: [
+          { label: "In corso", color: "badge-yellow" },
+          { label: "Partecipazione alla ricerca", color: "badge-blue" }
+        ],
+        status: "In corso",
+        description:
+          "Questo progetto esplora le community online di fan e le loro dinamiche sociali, con particolare attenzione a identità, partecipazione e meccanismi di inclusione o esclusione nelle culture digitali. La partecipazione prevede supporto alle attività di ricerca in corso."
+      }
+    ],
+    completedTitle: "Partecipazioni alla ricerca completate",
+    completed: {
+      badge: "Completato",
+      title: "MIKE Study (Media, Interaction, Children, Parents) — Research Participation",
+      description: [
+        "Partecipazione all’edizione 2025 del MIKE Study (Media, Interaction, Children, Parents), un progetto di ricerca svizzero su larga scala che indaga l’uso dei media tra bambini della scuola primaria dai 6 ai 13 anni.",
+        "Lo studio è condotto dalla Zurich University of Applied Sciences in collaborazione con l’Università della Svizzera italiana e coinvolge oltre 1.000 bambini e diverse centinaia di genitori nelle diverse regioni linguistiche della Svizzera.",
+        "Il mio contributo ha riguardato attività di raccolta dati nella Svizzera italiana. Questo ha incluso interviste orali individuali con bambini della scuola primaria, la supervisione di interviste con questionari per studenti più grandi e il supporto alle attività di ricerca sul campo in diverse scuole della regione.",
+        "Il lavoro è stato svolto tra settembre e novembre 2025 dopo una formazione dedicata per gli intervistatori."
+      ],
+      linkLabel: "Pagina ufficiale del progetto",
+      linkUrl: "https://www.zhaw.ch/en/psychology/research/media-psychology/media-use/mike",
+      certificateLabel: "Scarica attestato (PDF)",
+      certificateUrl: "/papers/mike-certificate.pdf"
+    },
+    essaysTitle: "Research Essays",
+    essay: {
+      badge: "Completato",
+      title:
+        "Entropy and Disinformation: Norbert Wiener’s Cybernetics in the Age of Social Platforms",
+      type: "Research Essay",
+      description:
+        "Questo saggio esplora come la teoria cibernetica di Norbert Wiener possa essere applicata agli ambienti informativi contemporanei plasmati dalle piattaforme social. Riprendendo concetti come entropia, sistemi di feedback e controllo dell’informazione, il paper riflette su come i sistemi comunicativi moderni possano amplificare il disordine informativo e contribuire alla disinformazione negli ecosistemi digitali. Il saggio collega la teoria classica della comunicazione ai dibattiti attuali sulle piattaforme algoritmiche e sulle infrastrutture dei media digitali.",
+      button: "Scarica il paper (PDF)"
+    },
+    interestsTitle: "Interessi di ricerca",
+    interests: [
+      "Intelligenza artificiale e comunicazione",
+      "Formazione dell’opinione in ambienti digitali",
+      "Interazione umana con sistemi di AI",
+      "Sistemi di media digitali",
+      "Dinamiche dell’informazione e disinformazione"
+    ],
+    footer:
+      "Questa pagina documenta interessi di ricerca in corso, collaborazioni accademiche e lavoro di ricerca indipendente. Con l’avanzare del percorso di Nicola, la pagina si espanderà con nuovi progetti, paper e contributi di ricerca."
+  }
+};
+
+const t = copy[lang];
 ---
 
 <BaseLayout
   title={`${lang === "it" ? "Ricerca" : "Research"} — ${site.name}`}
-  description={t.thesis}
+  description={t.subtitle}
   lang={lang}
 >
   <section class="section">
     <div class="container-wide">
-      <div class="mx-auto max-w-3xl space-y-10">
+      <div class="mx-auto max-w-5xl space-y-12">
         <div>
           <h1 class="text-4xl font-display">{lang === "it" ? "Ricerca" : "Research"}</h1>
-          <p class="mt-4 text-lg text-ink-700 dark:text-ink-200">{t.thesis}</p>
+          <p class="mt-4 text-lg text-ink-700 dark:text-ink-200">{t.subtitle}</p>
+          <p class="mt-6 text-ink-700 dark:text-ink-200">{t.overview}</p>
         </div>
-        <div class="grid gap-8 md:grid-cols-2">
-          <div class="glass">
-            <h2 class="text-2xl font-display">{lang === "it" ? "Interessi" : "Research interests"}</h2>
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 dark:text-ink-200">
-              {t.interests.map((item) => (
-                <li>{item}</li>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-display">{t.currentTitle}</h2>
+          <div class="grid gap-6 lg:grid-cols-2">
+            <article class="glass space-y-4">
+              <span class="badge badge-yellow">{t.thesis.badge}</span>
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-ink-500 dark:text-ink-300">{lang === "it" ? "Titolo provvisorio" : "Working Title"}</p>
+                <h3 class="mt-2 text-xl font-display">{t.thesis.title}</h3>
+                <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">{t.thesis.workingTitle}</p>
+              </div>
+              <p class="text-ink-700 dark:text-ink-200">{t.thesis.description}</p>
+            </article>
+            <div class="grid gap-6">
+              {t.participation.map((item) => (
+                <article class="glass space-y-3">
+                  <div class="flex flex-wrap gap-2">
+                    {item.badges.map((badge) => (
+                      <span class={`badge ${badge.color}`}>{badge.label}</span>
+                    ))}
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-display">{item.title}</h3>
+                    <p class="mt-1 text-xs uppercase tracking-[0.2em] text-ink-500 dark:text-ink-300">
+                      {lang === "it" ? "Status" : "Status"}: {item.status}
+                    </p>
+                  </div>
+                  <p class="text-ink-700 dark:text-ink-200">{item.description}</p>
+                </article>
               ))}
-            </ul>
-          </div>
-          <div class="glass">
-            <h2 class="text-2xl font-display">{lang === "it" ? "Progetti" : "Current projects"}</h2>
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 dark:text-ink-200">
-              {t.projects.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            </div>
           </div>
         </div>
-        <div class="grid gap-8 md:grid-cols-2">
-          <div class="glass">
-            <h2 class="text-2xl font-display">{lang === "it" ? "Tesi triennale" : "Bachelor thesis"}</h2>
-            <p class="mt-3 text-ink-700 dark:text-ink-200">{t.thesis}</p>
-          </div>
-          <div class="glass">
-            <h2 class="text-2xl font-display">{lang === "it" ? "Saggi" : "Academic essays / university work"}</h2>
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 dark:text-ink-200">
-              {t.essays.map((item) => (
-                <li>{item}</li>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-display">{t.completedTitle}</h2>
+          <article id="mike-study" class="glass space-y-4">
+            <span class="badge badge-green">{t.completed.badge}</span>
+            <h3 class="text-xl font-display">{t.completed.title}</h3>
+            <div class="space-y-3 text-ink-700 dark:text-ink-200">
+              {t.completed.description.map((paragraph) => (
+                <p>{paragraph}</p>
               ))}
-            </ul>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a class="solid-button" href={t.completed.certificateUrl}>
+                {t.completed.certificateLabel}
+              </a>
+              <a class="outline-button" href={t.completed.linkUrl} target="_blank" rel="noreferrer">
+                {t.completed.linkLabel}
+              </a>
+            </div>
+          </article>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-display">{t.essaysTitle}</h2>
+          <article class="glass space-y-4">
+            <span class="badge badge-green">{t.essay.badge}</span>
+            <div>
+              <h3 class="text-xl font-display">{t.essay.title}</h3>
+              <p class="mt-2 text-xs uppercase tracking-[0.2em] text-ink-500 dark:text-ink-300">{t.essay.type}</p>
+            </div>
+            <p class="text-ink-700 dark:text-ink-200">{t.essay.description}</p>
+            <a class="outline-button" href="/papers/Nicola_Paonessa_Paper_Classici_Della_Comunicazione_Norbert_Wiener-3.pdf">
+              {t.essay.button}
+            </a>
+          </article>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-display">{t.interestsTitle}</h2>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {t.interests.map((item) => (
+              <div class="rounded-2xl border border-ink-200/70 px-4 py-3 text-sm text-ink-700 dark:border-ink-700/70 dark:text-ink-200">
+                {item}
+              </div>
+            ))}
           </div>
         </div>
+        <p class="text-sm text-ink-600 dark:text-ink-300">{t.footer}</p>
       </div>
     </div>
   </section>

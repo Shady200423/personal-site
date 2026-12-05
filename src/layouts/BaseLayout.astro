@@ -40,6 +40,7 @@ const alternate = new URL(alternatePath, base);
     <meta property="og:image" content={new URL(image, base)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f7f5f2" />
+    <slot name="head" />
     <script>
       (() => {
         const stored = localStorage.getItem("theme");

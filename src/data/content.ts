@@ -1,106 +1,179 @@
 export const content = {
   en: {
     hero: {
+      label: "COMMUNICATION · AI · RESEARCH",
+      name: "Nicola Paonessa",
       subtitle:
-        "Communication student exploring AI, digital systems and opinion formation.",
+        "Communication student exploring how artificial intelligence influences opinion formation and digital communication systems.",
       buttons: [
         { label: "Read the Blog", href: "/en/blog/" },
         { label: "View Research", href: "/en/research/" }
       ]
     },
-    bio:
-      "I study how people form opinions in digital environments and how AI mediates public discourse. My work blends communication theory, computational methods, and practical experimentation.",
     featured: [
       {
         title: "Research",
-        description:
-          "Questions, methods, and current projects on AI, media systems, and discourse.",
+        description: "Projects, questions, and developing academic focus.",
         href: "/en/research/"
       },
       {
         title: "Portfolio",
-        description:
-          "Selected academic and digital projects, experiments, and prototypes.",
+        description: "Digital, media, and community projects in progress.",
         href: "/en/portfolio/"
       },
       {
         title: "Blog",
-        description:
-          "Short essays on communication, AI, and the human side of technology.",
+        description: "Notes on AI, communication, and opinion formation.",
         href: "/en/blog/"
       }
     ],
+    homepage: {
+      currentWork:
+        "Research assistant on multiple communication research projects at Università della Svizzera italiana.",
+      interests: [
+        "Artificial intelligence and communication",
+        "Opinion formation in digital environments",
+        "Human interaction with algorithmic systems"
+      ],
+      latestWritingLabel: "Latest writing"
+    },
     newsletter: {
       title: "Newsletter",
       description:
-        "Occasional notes on research and tools. Connect a Substack URL to activate.",
+        "Occasional notes on research progress, readings, and new writing.",
       button: "Subscribe"
     },
     about: {
-      bio:
-        "I’m Nicola Paonessa, a communication student interested in how AI and media systems shape collective understanding.",
-      interests: [
-        "Opinion formation in digital environments",
-        "Human–AI interaction and mediated publics",
-        "Qualitative + computational methods"
-      ],
-      path: [
-        "B.A. in Communication — USI",
-        "Research assistantships in media analysis",
-        "Independent projects in AI tooling and discourse mapping"
-      ],
+      introduction:
+        "Nicola Paonessa is a communication student at Università della Svizzera italiana. His interests lie at the intersection of artificial intelligence, communication studies and digital media systems.",
+      origin:
+        "His interest in artificial intelligence began in late 2023 with the widespread adoption of conversational AI systems such as ChatGPT. At the same time, his academic background in communication sparked a deeper curiosity about how these technologies influence the way people access information, form opinions and interact with digital media environments.",
+      direction:
+        "He is particularly interested in understanding how AI systems may affect opinion formation, information credibility and communication dynamics in digital platforms.",
       goals:
-        "Build research that bridges theory and practice, producing tools and insights that help societies navigate AI-driven communication."
+        "He aims to pursue graduate research (Master and potentially a PhD) focusing on the relationship between artificial intelligence and communication processes.",
+      personal: [
+        "Chess",
+        "Photography",
+        "Video games",
+        "Visual storytelling through manga and animation"
+      ]
     },
     research: {
       interests: [
-        "AI as a communication infrastructure",
-        "Platform governance and trust",
-        "Narratives, framing, and sensemaking"
+        "Artificial intelligence and communication",
+        "Opinion formation in digital environments",
+        "Human interaction with AI systems",
+        "Digital media and information dynamics"
       ],
-      projects: [
-        "Mapping conversational patterns in online communities",
-        "Analyzing AI-mediated political discourse",
-        "Designing toolkits for responsible public communication"
+      currentProjects: [
+        {
+          title: "JAMES Project — Università della Svizzera italiana",
+          role: "Research assistant (2026)"
+        },
+        {
+          title: "Swiss Fan Worlds and Social Exclusion — Università della Svizzera italiana",
+          role: "Research assistant (2026)"
+        }
       ],
-      thesis:
-        "Bachelor thesis on how AI summarization influences credibility and polarization.",
-      essays: [
-        "Algorithmic visibility and public spheres",
-        "Communicative action in networked publics",
-        "The rhetoric of AI explanations"
-      ]
+      pastResearch: [
+        {
+          title: "MIKE Study — Università della Svizzera italiana",
+          description:
+            "Research project on digital media use and communication behaviour. Paper forthcoming."
+        }
+      ],
+      questions: [
+        "How does artificial intelligence influence opinion formation?",
+        "How do people perceive AI-generated information compared to traditional media?",
+        "Can AI systems become persuasive agents in digital communication?"
+      ],
+      placeholders:
+        "Additional research projects and publications will be added as they develop."
     },
     portfolio: {
       digital: [
-        "Personal website built with Astro + Tailwind",
-        "Automation scripts for research workflows",
-        "AI experiments on opinion dynamics"
+        {
+          title: "Personal Website",
+          description:
+            "The website you are currently viewing. Built using Astro and deployed with Vercel."
+        },
+        {
+          title: "Vibe Coding Project (Work in progress)",
+          description:
+            "Experimental digital project developed during a university course exploring creative coding approaches."
+        }
       ],
-      academic: [
-        "Course projects and reports in communication studies",
-        "Media framing analyses",
-        "Research briefs on platform trust"
+      media: [
+        {
+          title: "Podcast Production (Work in progress)",
+          description:
+            "An 8–10 minute podcast exploring communication themes."
+        },
+        {
+          title: "Short Documentary (Work in progress)",
+          description:
+            "A 5-minute documentary project developed as part of a media course."
+        }
       ],
-      experiments: [
-        "Prototype dashboards for discourse mapping",
-        "Prompted narrative analysis with LLMs",
-        "Visual essays on algorithmic imaginaries"
+      community: [
+        {
+          title: "ITA Network",
+          description:
+            "Administration of a large Italian Telegram gaming community network."
+        },
+        {
+          title: "Discord Community Leadership",
+          description:
+            "Founder and organizer of a large gaming community (≈500 members) coordinating events and activities across international participants."
+        }
+      ]
+    },
+    writing: {
+      papers: [
+        {
+          title: "Entropy and Disinformation: Wiener’s Cybernetics in the Age of Social Platforms",
+          description:
+            "Full academic paper exploring the relationship between information entropy, communication theory and digital misinformation."
+        }
+      ],
+      essays: [
+        {
+          title: "Usability Analysis of an Educational Platform",
+          description:
+            "Adapted research reflection based on a usability evaluation of an online learning platform."
+        },
+        {
+          title: "Innovation Challenges for Traditional Newspapers",
+          description:
+            "Strategic analysis of traditional media based on a case study of a regional newspaper."
+        }
+      ],
+      mediaAnalysis: [
+        {
+          title: "Podcast Narrative Analysis",
+          description:
+            "Critical reflection on storytelling and communication structures in podcast media."
+        },
+        {
+          title: "Documentary Communication Analysis",
+          description:
+            "Technical and narrative analysis of a documentary production."
+        }
       ]
     },
     resources: [
       {
-        key: "ai",
-        title: "AI Tools",
+        title: "AI Research Tools",
         items: [
           {
             name: "ChatGPT",
-            description: "Conversational research assistant and drafting aid.",
+            description: "Ideation and conversational research assistant.",
             url: "https://chat.openai.com"
           },
           {
             name: "Claude",
-            description: "Long-form reasoning and analysis support.",
+            description: "Long-form reasoning and structured synthesis.",
             url: "https://claude.ai"
           },
           {
@@ -111,8 +184,27 @@ export const content = {
         ]
       },
       {
-        key: "research",
-        title: "Research Tools",
+        title: "Academic Databases",
+        items: [
+          {
+            name: "Semantic Scholar",
+            description: "Academic search with paper insights.",
+            url: "https://www.semanticscholar.org"
+          },
+          {
+            name: "Connected Papers",
+            description: "Visual exploration of literature networks.",
+            url: "https://www.connectedpapers.com"
+          },
+          {
+            name: "OpenAlex",
+            description: "Open index of scholarly works.",
+            url: "https://openalex.org"
+          }
+        ]
+      },
+      {
+        title: "Books and Papers",
         items: [
           {
             name: "Zotero",
@@ -120,56 +212,29 @@ export const content = {
             url: "https://www.zotero.org"
           },
           {
-            name: "Connected Papers",
-            description: "Explore related literature visually.",
-            url: "https://www.connectedpapers.com"
-          },
-          {
-            name: "Semantic Scholar",
-            description: "Academic search with paper insights.",
-            url: "https://www.semanticscholar.org"
+            name: "Google Scholar",
+            description: "Broad academic search coverage.",
+            url: "https://scholar.google.com"
           }
         ]
       },
       {
-        key: "automation",
-        title: "Automation Tools",
+        title: "Digital Tools",
         items: [
-          {
-            name: "n8n",
-            description: "Open-source workflow automation.",
-            url: "https://n8n.io"
-          },
-          {
-            name: "Zapier",
-            description: "No-code integrations for productivity.",
-            url: "https://zapier.com"
-          },
-          {
-            name: "Make",
-            description: "Visual automation for connected tools.",
-            url: "https://www.make.com"
-          }
-        ]
-      },
-      {
-        key: "other",
-        title: "Other Tools",
-        items: [
-          {
-            name: "GitHub",
-            description: "Code hosting and collaboration.",
-            url: "https://github.com"
-          },
-          {
-            name: "VS Code",
-            description: "Primary editor for web and data projects.",
-            url: "https://code.visualstudio.com"
-          },
           {
             name: "Notion",
             description: "Research planning and knowledge base.",
             url: "https://www.notion.so"
+          },
+          {
+            name: "VS Code",
+            description: "Primary editor for web and data work.",
+            url: "https://code.visualstudio.com"
+          },
+          {
+            name: "GitHub",
+            description: "Code hosting and collaboration.",
+            url: "https://github.com"
           }
         ]
       }
@@ -180,12 +245,14 @@ export const content = {
         "Python Programming MOOC — University of Helsinki",
         "Engineering for Developers — DeepLearning, OpenAI"
       ],
-      interests: [
+      researchInterests: [
         "AI",
         "Opinion formation",
         "Digital communication",
         "Automation"
       ],
+      academicProjects:
+        "Collection of essays and research assignments developed during the Bachelor in Communication at Università della Svizzera italiana.",
       projects: [
         "Student Assistant MIKE project — USI",
         "Rugbytots — Assistant Coach",
@@ -195,6 +262,11 @@ export const content = {
         "G Punto — Video Editor",
         "Hotel Spinale — Assistant Chef",
         "Valle del Salto — Waiter"
+      ],
+      teaching: [
+        "DigiCamp — Università della Svizzera italiana",
+        "Guest instructor (2026)",
+        "Three lectures on digital communication tools."
       ],
       skills: [
         "HTML, CSS — Advanced",
@@ -226,106 +298,179 @@ export const content = {
   },
   it: {
     hero: {
+      label: "COMUNICAZIONE · AI · RICERCA",
+      name: "Nicola Paonessa",
       subtitle:
-        "Studente di comunicazione interessato ad AI, sistemi digitali e formazione dell'opinione.",
+        "Studente di comunicazione che esplora come l’intelligenza artificiale influenzi la formazione dell’opinione e i sistemi di comunicazione digitale.",
       buttons: [
         { label: "Leggi il Blog", href: "/it/blog/" },
         { label: "Ricerca", href: "/it/research/" }
       ]
     },
-    bio:
-      "Studio come le persone costruiscono opinioni in ambienti digitali e come l’AI media il discorso pubblico.",
     featured: [
       {
         title: "Ricerca",
-        description:
-          "Domande, metodi e progetti su AI, sistemi mediali e discorso.",
+        description: "Progetti, domande e focus accademico in sviluppo.",
         href: "/it/research/"
       },
       {
         title: "Portfolio",
-        description:
-          "Progetti accademici e digitali, esperimenti e prototipi selezionati.",
+        description: "Progetti digitali, media e community in corso.",
         href: "/it/portfolio/"
       },
       {
         title: "Blog",
-        description:
-          "Saggi brevi su comunicazione, AI e società.",
+        description: "Note su AI, comunicazione e formazione dell’opinione.",
         href: "/it/blog/"
       }
     ],
+    homepage: {
+      currentWork:
+        "Assistente di ricerca su più progetti di comunicazione presso l’Università della Svizzera italiana.",
+      interests: [
+        "Intelligenza artificiale e comunicazione",
+        "Formazione dell’opinione in ambienti digitali",
+        "Interazione umana con sistemi algoritmici"
+      ],
+      latestWritingLabel: "Ultimi scritti"
+    },
     newsletter: {
       title: "Newsletter",
       description:
-        "Aggiornamenti occasionali su ricerca e strumenti. Collega un URL Substack per attivarla.",
+        "Note occasionali su ricerca, letture e nuovi scritti.",
       button: "Iscriviti"
     },
     about: {
-      bio:
-        "Sono Nicola Paonessa, studente di comunicazione interessato al modo in cui l’AI e i media plasmano la comprensione collettiva.",
-      interests: [
-        "Formazione dell’opinione online",
-        "Interazione uomo–AI e publics mediati",
-        "Metodi qualitativi e computazionali"
-      ],
-      path: [
-        "Laurea triennale in Comunicazione — USI",
-        "Collaborazioni di ricerca su analisi mediale",
-        "Progetti indipendenti su strumenti AI"
-      ],
+      introduction:
+        "Nicola Paonessa è uno studente di comunicazione all’Università della Svizzera italiana. I suoi interessi si collocano all’intersezione tra intelligenza artificiale, studi di comunicazione e sistemi di media digitali.",
+      origin:
+        "Il suo interesse per l’intelligenza artificiale nasce a fine 2023 con la diffusione dei sistemi di AI conversazionale come ChatGPT. Parallelamente, la formazione in comunicazione ha alimentato la curiosità su come queste tecnologie influenzino l’accesso alle informazioni, la formazione delle opinioni e le interazioni nei contesti digitali.",
+      direction:
+        "È particolarmente interessato a comprendere come i sistemi di AI possano incidere sulla formazione dell’opinione, sulla credibilità delle informazioni e sulle dinamiche comunicative delle piattaforme digitali.",
       goals:
-        "Sviluppare ricerca che unisce teoria e pratica, con strumenti utili per una comunicazione pubblica responsabile."
+        "Il suo obiettivo è proseguire con la ricerca in ambito graduate (Master e potenzialmente PhD) concentrandosi sul rapporto tra intelligenza artificiale e processi comunicativi.",
+      personal: [
+        "Scacchi",
+        "Fotografia",
+        "Videogiochi",
+        "Storytelling visivo attraverso manga e animazione"
+      ]
     },
     research: {
       interests: [
-        "AI come infrastruttura comunicativa",
-        "Governance delle piattaforme e fiducia",
-        "Narrazioni, framing e sensemaking"
+        "Intelligenza artificiale e comunicazione",
+        "Formazione dell’opinione in ambienti digitali",
+        "Interazione umana con sistemi di AI",
+        "Media digitali e dinamiche dell’informazione"
       ],
-      projects: [
-        "Mappatura di pattern conversazionali nelle community",
-        "Analisi del discorso politico mediato da AI",
-        "Toolkit per comunicazione pubblica responsabile"
+      currentProjects: [
+        {
+          title: "JAMES Project – Università della Svizzera italiana",
+          role: "Assistente di ricerca (2026)"
+        },
+        {
+          title: "Swiss Fan Worlds and Social Exclusion – Università della Svizzera italiana",
+          role: "Assistente di ricerca (2026)"
+        }
       ],
-      thesis:
-        "Tesi triennale su come i sistemi di sintesi AI influenzano credibilità e polarizzazione.",
-      essays: [
-        "Visibilità algoritmica e sfere pubbliche",
-        "Azione comunicativa nei network",
-        "Retoriche delle spiegazioni AI"
-      ]
+      pastResearch: [
+        {
+          title: "MIKE Study – Università della Svizzera italiana",
+          description:
+            "Ricerca su uso dei media digitali e comportamento comunicativo. Paper forthcoming."
+        }
+      ],
+      questions: [
+        "In che modo l’intelligenza artificiale influenza la formazione dell’opinione?",
+        "Come viene percepita l’informazione generata dall’AI rispetto ai media tradizionali?",
+        "I sistemi di AI possono diventare agenti persuasivi nella comunicazione digitale?"
+      ],
+      placeholders:
+        "Altri progetti e pubblicazioni verranno aggiunti man mano che si svilupperanno."
     },
     portfolio: {
       digital: [
-        "Sito personale con Astro + Tailwind",
-        "Script di automazione per workflow di ricerca",
-        "Esperimenti AI su dinamiche dell’opinione"
+        {
+          title: "Sito personale",
+          description:
+            "Il sito che stai visitando. Realizzato con Astro e distribuito con Vercel."
+        },
+        {
+          title: "Vibe Coding Project (Work in progress)",
+          description:
+            "Progetto digitale sperimentale sviluppato durante un corso universitario su approcci di creative coding."
+        }
       ],
-      academic: [
-        "Progetti di corso e report accademici",
-        "Analisi di framing nei media",
-        "Brief di ricerca su fiducia nelle piattaforme"
+      media: [
+        {
+          title: "Produzione podcast (Work in progress)",
+          description:
+            "Podcast di 8–10 minuti su temi di comunicazione."
+        },
+        {
+          title: "Corto documentario (Work in progress)",
+          description:
+            "Progetto documentaristico di 5 minuti sviluppato in un corso media."
+        }
       ],
-      experiments: [
-        "Dashboard prototipali per discourse mapping",
-        "Analisi narrativa con LLM",
-        "Visual essay su immaginari algoritmici"
+      community: [
+        {
+          title: "ITA Network",
+          description:
+            "Amministrazione di una grande community italiana di gaming su Telegram."
+        },
+        {
+          title: "Leadership community Discord",
+          description:
+            "Fondatore e organizzatore di una community gaming (≈500 membri) con eventi e attività internazionali."
+        }
+      ]
+    },
+    writing: {
+      papers: [
+        {
+          title: "Entropy and Disinformation: Wiener’s Cybernetics in the Age of Social Platforms",
+          description:
+            "Paper accademico sul rapporto tra entropia informativa, teoria della comunicazione e disinformazione digitale."
+        }
+      ],
+      essays: [
+        {
+          title: "Usability Analysis of an Educational Platform",
+          description:
+            "Riflessione di ricerca basata su una valutazione di usabilità di una piattaforma educativa online."
+        },
+        {
+          title: "Innovation Challenges for Traditional Newspapers",
+          description:
+            "Analisi strategica dei media tradizionali attraverso un case study locale."
+        }
+      ],
+      mediaAnalysis: [
+        {
+          title: "Podcast Narrative Analysis",
+          description:
+            "Riflessione critica su storytelling e strutture comunicative del podcast."
+        },
+        {
+          title: "Documentary Communication Analysis",
+          description:
+            "Analisi tecnica e narrativa di una produzione documentaria."
+        }
       ]
     },
     resources: [
       {
-        key: "ai",
-        title: "AI Tools",
+        title: "Strumenti AI per la ricerca",
         items: [
           {
             name: "ChatGPT",
-            description: "Assistente conversazionale per ricerca e scrittura.",
+            description: "Ideazione e supporto conversazionale.",
             url: "https://chat.openai.com"
           },
           {
             name: "Claude",
-            description: "Supporto per ragionamento e analisi lunga.",
+            description: "Sintesi ragionata e supporto long-form.",
             url: "https://claude.ai"
           },
           {
@@ -336,8 +481,27 @@ export const content = {
         ]
       },
       {
-        key: "research",
-        title: "Research Tools",
+        title: "Database accademici",
+        items: [
+          {
+            name: "Semantic Scholar",
+            description: "Motore di ricerca accademico.",
+            url: "https://www.semanticscholar.org"
+          },
+          {
+            name: "Connected Papers",
+            description: "Esplorazione visiva delle connessioni.",
+            url: "https://www.connectedpapers.com"
+          },
+          {
+            name: "OpenAlex",
+            description: "Indice aperto di lavori scientifici.",
+            url: "https://openalex.org"
+          }
+        ]
+      },
+      {
+        title: "Libri e paper",
         items: [
           {
             name: "Zotero",
@@ -345,46 +509,19 @@ export const content = {
             url: "https://www.zotero.org"
           },
           {
-            name: "Connected Papers",
-            description: "Esplora letteratura correlata.",
-            url: "https://www.connectedpapers.com"
-          },
-          {
-            name: "Semantic Scholar",
-            description: "Motore di ricerca accademico.",
-            url: "https://www.semanticscholar.org"
+            name: "Google Scholar",
+            description: "Ricerca accademica ampia.",
+            url: "https://scholar.google.com"
           }
         ]
       },
       {
-        key: "automation",
-        title: "Automation Tools",
+        title: "Strumenti digitali",
         items: [
           {
-            name: "n8n",
-            description: "Automazione workflow open-source.",
-            url: "https://n8n.io"
-          },
-          {
-            name: "Zapier",
-            description: "Integrazioni no-code per produttività.",
-            url: "https://zapier.com"
-          },
-          {
-            name: "Make",
-            description: "Automazione visuale per strumenti connessi.",
-            url: "https://www.make.com"
-          }
-        ]
-      },
-      {
-        key: "other",
-        title: "Other Tools",
-        items: [
-          {
-            name: "GitHub",
-            description: "Hosting e collaborazione codice.",
-            url: "https://github.com"
+            name: "Notion",
+            description: "Pianificazione ricerca e knowledge base.",
+            url: "https://www.notion.so"
           },
           {
             name: "VS Code",
@@ -392,25 +529,27 @@ export const content = {
             url: "https://code.visualstudio.com"
           },
           {
-            name: "Notion",
-            description: "Pianificazione ricerca e knowledge base.",
-            url: "https://www.notion.so"
+            name: "GitHub",
+            description: "Hosting e collaborazione codice.",
+            url: "https://github.com"
           }
         ]
       }
     ],
     cv: {
       education: [
-        "Bachelor in Comunicazione — USI",
+        "Bachelor in Communication — USI",
         "Python Programming MOOC — University of Helsinki",
         "Engineering for Developers — DeepLearning, OpenAI"
       ],
-      interests: [
+      researchInterests: [
         "AI",
         "Formazione dell’opinione",
         "Comunicazione digitale",
         "Automazione"
       ],
+      academicProjects:
+        "Collezione di saggi e assignments sviluppati durante il Bachelor in Comunicazione all’Università della Svizzera italiana.",
       projects: [
         "Student Assistant MIKE project — USI",
         "Rugbytots — Assistant Coach",
@@ -420,6 +559,11 @@ export const content = {
         "G Punto — Video Editor",
         "Hotel Spinale — Assistant Chef",
         "Valle del Salto — Waiter"
+      ],
+      teaching: [
+        "DigiCamp — Università della Svizzera italiana",
+        "Guest instructor (2026)",
+        "Tre lezioni su strumenti di comunicazione digitale."
       ],
       skills: [
         "HTML, CSS — Avanzato",
