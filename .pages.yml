@@ -1,0 +1,333 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Open https://app.pagescms.org, sign in with GitHub, pick Shady200423/personal-site, branch "main".
+# Every save is a commit to GitHub; Vercel rebuilds the site automatically.
+# Field names must match the schemas in src/content.config.ts and src/lib/data.ts.
+
+settings:
+  content:
+    # Keep any front-matter keys this file does not declare instead of deleting them on save.
+    merge: true
+
+media:
+  # Cover images: Astro optimises these (AVIF/WebP, responsive sizes).
+  - name: images
+    label: Cover images
+    input: src/assets/media
+    output: /src/assets/media
+    categories: [image]
+  # Images inside article text, and downloadable files such as PDFs: served as-is.
+  - name: uploads
+    label: Uploads (inline images, PDFs)
+    input: public/uploads
+    output: /uploads
+    categories: [image, document]
+
+components:
+  tags:
+    label: Tags
+    description: Short topics, e.g. "Artificial Intelligence". Reuse existing tags so search and filters stay consistent.
+    type: string
+    list: true
+  link:
+    label: Links
+    type: object
+    list: true
+    fields:
+      - { name: label, label: Label, type: string, required: true }
+      - { name: url, label: URL, type: string, required: true, description: "Full address (https://…) or a path on this site (/research/…)." }
+  status:
+    label: Status
+    type: select
+    default: completed
+    options:
+      values:
+        - { value: completed, label: Completed }
+        - { value: ongoing, label: Ongoing }
+        - { value: planned, label: Planned }
+  body:
+    label: Text
+    type: rich-text
+    options:
+      format: markdown
+      media: uploads
+
+content:
+  # ------------------------------------------------------------------ Journal
+  - name: journal
+    label: Journal articles
+    type: collection
+    path: src/content/journal
+    filename:
+      template: "{primary}.md"
+      field: create
+    format: yaml-frontmatter
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: subtitle, label: Subtitle / introduction, type: text, required: true, description: "One or two sentences. Also used as the description for search engines." }
+      - { name: date, label: Publication date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: updated, label: Last updated (optional), type: date, options: { format: yyyy-MM-dd } }
+      - name: category
+        label: Category
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: "{name}"
+          label: "{fields.title}"
+      - { name: tags, component: tags }
+      - { name: cover, label: Cover image (optional), type: image, description: "Shown in black and white. Without one, a generated graphic is used." }
+      - { name: coverAlt, label: Cover description (alt text), type: string, description: "Describe the image for people who cannot see it." }
+      - { name: featured, label: Feature at the top of the journal, type: boolean, default: false }
+      - { name: comments, label: Allow comments, type: boolean, default: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - { name: body, component: body }
+
+  # ----------------------------------------------------------------- Research
+  - name: research
+    label: Research
+    type: collection
+    path: src/content/research
+    filename:
+      template: "{primary}.md"
+      field: create
+    format: yaml-frontmatter
+    view:
+      fields: [title, type, status, date]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options:
+          values:
+            - { value: thesis, label: Thesis }
+            - { value: paper, label: Paper }
+            - { value: essay, label: Research essay }
+            - { value: note, label: Research note }
+            - { value: assignment, label: Coursework }
+            - { value: review, label: Literature review }
+            - { value: experiment, label: Experiment }
+            - { value: reading, label: Reading note }
+      - { name: status, component: status }
+      - { name: date, label: Date, type: date, required: true, description: "Completion date, or last update for ongoing work.", options: { format: yyyy-MM-dd } }
+      - { name: abstract, label: Abstract, type: text, required: true }
+      - { name: context, label: Context, type: string, description: "Course, programme or institution, e.g. Bachelor in Communication, USI." }
+      - { name: language, label: Language of the full text, type: string, default: English }
+      - { name: pdf, label: PDF (optional), type: file, options: { media: uploads, extensions: [pdf] } }
+      - { name: tags, component: tags }
+      - { name: links, component: link }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - { name: body, component: body }
+
+  # ----------------------------------------------------------------- Projects
+  - name: projects
+    label: Work / Projects
+    type: collection
+    path: src/content/projects
+    filename:
+      template: "{primary}.md"
+      field: create
+    format: yaml-frontmatter
+    view:
+      fields: [title, status, start, featured, order]
+      primary: title
+      sort: [order, start, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Summary, type: text, required: true, description: "One or two sentences shown on cards and in search." }
+      - { name: kind, label: Type of work, type: string, required: true, description: "e.g. Web development, Field research, Teaching." }
+      - { name: organisation, label: Organisation, type: string }
+      - { name: role, label: My role, type: string, required: true }
+      - { name: status, component: status }
+      - { name: start, label: Start, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: end, label: End (leave empty if ongoing), type: date, options: { format: yyyy-MM-dd } }
+      - { name: responsibilities, label: Responsibilities, type: string, list: true }
+      - { name: methods, label: Methods & tools, type: string, list: true }
+      - { name: outcomes, label: Outcomes (only documented results), type: string, list: true }
+      - { name: tags, component: tags }
+      - { name: cover, label: Cover image, type: image }
+      - { name: coverAlt, label: Cover description (alt text), type: string }
+      - name: gallery
+        label: Gallery
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.alt}" } }
+        fields:
+          - { name: image, label: Image, type: image, required: true }
+          - { name: alt, label: Description (alt text), type: string, required: true }
+          - { name: caption, label: Caption, type: string }
+      - { name: links, component: link }
+      - { name: featured, label: Featured on the homepage and Work page, type: boolean, default: false }
+      - { name: order, label: Order (lower comes first), type: number, default: 100 }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - { name: body, component: body, label: Case study }
+
+  # --------------------------------------------------------------- Categories
+  - name: categories
+    label: Journal categories
+    type: collection
+    path: src/content/categories
+    filename: "{primary}.yml"
+    format: yaml
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: description, label: Description, type: text }
+
+  # ------------------------------------------------------------ Single pages
+  - name: about
+    label: About page
+    type: file
+    path: src/content/pages/about.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description for search engines, type: text, required: true }
+      - { name: lede, label: Opening paragraph, type: text }
+      - { name: interests, label: Interests, type: string, list: true }
+      - name: now
+        label: Now (also shown on the homepage)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string, required: true, description: "e.g. Studying, Building, Working" }
+          - { name: text, label: Text, type: text, required: true }
+      - { name: body, component: body, label: Story }
+
+  - name: home
+    label: Homepage
+    type: file
+    path: src/data/home.json
+    format: json
+    fields:
+      - { name: intro, label: Introduction, type: text, required: true }
+      - { name: statement, label: Communication Space statement, type: text, required: true }
+      - name: featured
+        label: Selected work (in order)
+        type: reference
+        options:
+          collection: projects
+          value: "{name}"
+          label: "{fields.title}"
+          multiple: true
+      - name: invitation
+        label: Closing invitation
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - { name: label, label: Button label, type: string, required: true }
+
+  - name: research-page
+    label: Research interests
+    type: file
+    path: src/data/research.json
+    format: json
+    fields:
+      - { name: intro, label: Introduction, type: text, required: true }
+      - name: interests
+        label: Research interests
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+        fields:
+          - { name: title, label: Interest, type: string, required: true }
+          - { name: note, label: Note, type: text, required: true }
+      - { name: questions, label: Questions I'm working through, type: text, list: true }
+
+  - name: cv
+    label: CV (education, experience, skills)
+    type: file
+    path: src/data/cv.json
+    format: json
+    fields:
+      - { name: summary, label: Summary, type: text, required: true }
+      - name: education
+        label: Education
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.period} — {fields.title}" } }
+        fields: &entry
+          - { name: period, label: Period, type: string, required: true, description: "e.g. 02/2024 – present" }
+          - { name: title, label: Title / role, type: string, required: true }
+          - { name: organisation, label: Organisation and place, type: string, required: true }
+          - name: group
+            label: Section
+            type: select
+            default: core
+            options:
+              values:
+                - { value: core, label: "Experience (communication, research, technology)" }
+                - { value: other, label: Other work }
+          - name: project
+            label: Linked project (optional)
+            type: reference
+            options:
+              collection: projects
+              value: "{name}"
+              label: "{fields.title}"
+          - { name: details, label: Details, type: text, list: true }
+      - name: experience
+        label: Experience
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.period} — {fields.title}" } }
+        fields: *entry
+      - { name: courses, label: Additional courses, type: string, list: true }
+      - name: activities
+        label: Additional activities
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.period} — {fields.title}" } }
+        fields:
+          - { name: period, label: Period, type: string, required: true }
+          - { name: title, label: Role, type: string, required: true }
+          - { name: organisation, label: Organisation, type: string, required: true }
+      - name: skills
+        label: Skills
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.group}" } }
+        fields:
+          - { name: group, label: Group, type: string, required: true }
+          - name: items
+            label: Skills
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Skill, type: string, required: true }
+              - name: level
+                label: Level
+                type: select
+                options: { values: [Advanced, Intermediate, Basic] }
+      - name: languages
+        label: Languages
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Language, type: string, required: true }
+          - { name: level, label: Level, type: string, required: true }
+      - { name: interests, label: Personal interests, type: string, list: true }
+
+  - name: site
+    label: Site settings & contact
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Site name, type: string, required: true }
+      - { name: tagline, label: Tagline, type: string, required: true }
+      - { name: editorialName, label: Journal name, type: string, required: true }
+      - { name: description, label: Default description for search engines, type: text, required: true }
+      - { name: url, label: Site address, type: string, required: true }
+      - { name: location, label: Location, type: string }
+      - { name: email, label: Contact email, type: string, required: true }
+      - { name: profiles, label: Profiles, component: link }
+      - { name: cvPdf, label: Public CV PDF (optional), type: file, description: "Upload only a version without phone number, address or birth date.", options: { media: uploads, extensions: [pdf] } }
+      - { name: ogImage, label: Social sharing image, type: string, description: "Path of the default image shown when the site is shared, e.g. /og-image.jpg." }
