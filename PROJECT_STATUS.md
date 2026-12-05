@@ -37,7 +37,7 @@ Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`
 
 ## Deployment
 See the latest entry below; update it after each deploy.
-- 5 Dec 2026: pushed to `main`. Vercel status — see "Outstanding".
+- 5 Dec 2026: pushed `0eff241` to `main`. **Not deployed**: no Vercel deployment was triggered (GitHub shows no deployments or checks for this repo, and `/explore/` on communication-space.vercel.app still returns 404 three minutes after the push). The current production site is the old version, previously deployed from the CLI. Local production build verified.
 
 ## Outstanding / next
 - **Vercel ↔ GitHub**: the local Vercel CLI is not logged in, so deployment could not be triggered from here. Confirm the Vercel project `communication-space` is connected to `Shady200423/personal-site` (Settings → Git) so pushes deploy automatically; otherwise run `vercel login` then `vercel --prod`.
