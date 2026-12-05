@@ -6,78 +6,58 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:lang(en|it)/blog/entropy-information-misinformation",
+      "source": "/:lang(en|it)/blog/entropy-information-misinformation/",
       "destination": "/journal/entropy-and-disinformation/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)/blog/entropia-informazione-disinformazione",
+      "source": "/:lang(en|it)/blog/entropia-informazione-disinformazione/",
       "destination": "/journal/entropy-and-disinformation/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)/blog/categories/:path*",
+      "source": "/:lang(en|it)/blog/:path(.*)",
       "destination": "/journal/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)/blog/tags/:path*",
-      "destination": "/journal/",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(en|it)/blog/:path*",
-      "destination": "/journal/",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(en|it)/blog",
-      "destination": "/journal/",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(en|it)/portfolio/project-omnia",
+      "source": "/:lang(en|it)/portfolio/project-omnia/",
       "destination": "/work/project-omnia/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)/portfolio/communication-space",
+      "source": "/:lang(en|it)/portfolio/communication-space/",
       "destination": "/work/communication-space/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)/portfolio/:path*",
+      "source": "/:lang(en|it)/portfolio/:path(.*)",
       "destination": "/work/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)/portfolio",
-      "destination": "/work/",
-      "permanent": true
-    },
-    {
-      "source": "/portfolio",
-      "destination": "/work/",
-      "permanent": true
-    },
-    {
-      "source": "/blog",
-      "destination": "/journal/",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(en|it)/resources",
+      "source": "/:lang(en|it)/resources/",
       "destination": "/research/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)/:page(about|research|contact|cv)",
+      "source": "/:lang(en|it)/:page(about|research|contact|cv)/",
       "destination": "/:page/",
       "permanent": true
     },
     {
-      "source": "/:lang(en|it)",
+      "source": "/:lang(en|it)/",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/journal/",
       "permanent": true
     },
     {
@@ -86,7 +66,7 @@
       "permanent": true
     },
     {
-      "source": "/papers/:file*",
+      "source": "/papers/:file(.*)",
       "destination": "/research/",
       "permanent": false
     }

@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 5 December 2026_
+_Last updated: 6 December 2026_
 
 ## Current state
 Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`. English-only Astro 7 site with Home, About, Work (+9 case studies), Research (+2 entries), Journal (+2 articles, categories, tags), Explore (global search), CV, Contact, 404, RSS, sitemap. Pages CMS configured in `.pages.yml`.
@@ -37,10 +37,10 @@ Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`
 
 ## Deployment
 See the latest entry below; update it after each deploy.
+- 6 Dec 2026: Nicola connected the Vercel project to the repo. Production deployment `dpl_GumjNvVGoDwPKikfHNHn3RRer3CU` (commit `af9eebb`) built from GitHub and is live. Verified on production: all 14 page types 200, RSS/sitemap/robots/OG/favicon/PDF 200, custom 404, security and immutable cache headers, fonts and AVIF images load, Explore with URL filters works, no console errors, `/papers/mike-certificate.pdf` no longer served. Found and fixed: legacy `/en/` and `/it/` redirects returned 404 (sources lacked the trailing slash); hero orbit line crossed the face and intro text.
 - 5 Dec 2026: pushed `0eff241` to `main`. **Not deployed**: no Vercel deployment was triggered (GitHub shows no deployments or checks for this repo, and `/explore/` on communication-space.vercel.app still returns 404 three minutes after the push). The current production site is the old version, previously deployed from the CLI. Local production build verified.
 
 ## Outstanding / next
-- **Vercel ↔ GitHub**: the local Vercel CLI is not logged in, so deployment could not be triggered from here. Confirm the Vercel project `communication-space` is connected to `Shady200423/personal-site` (Settings → Git) so pushes deploy automatically; otherwise run `vercel login` then `vercel --prod`.
 - **Pages CMS**: needs a one-time sign-in by Nicola at app.pagescms.org (GitHub OAuth) to install the app on the repo; then test an edit end-to-end in the UI.
 - **Content to review** (written from the CV; Nicola should check tone and details): About story, project case studies, "Why Communication Space" note, research interest notes.
 - **Not included** (not in the CV): "Swiss Fan Worlds and Social Exclusion", "ITA Network", "The Cost of Making It", Vibe Coding project, older coursework titles. Add via CMS if wanted.

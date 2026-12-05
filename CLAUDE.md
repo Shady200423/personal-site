@@ -27,6 +27,7 @@ Personal site of Nicola Paonessa (communication student, USI Lugano): profession
 - Scoped Astro styles do not reach child components: style a child's root via `:global(.class)` from the parent.
 - Keep JS minimal: small inline `<script>` modules per page; no frameworks without a concrete need.
 - Copy: plain, first-person, sentence case, no invented facts/metrics; distinguish completed/ongoing/planned.
+- `vercel.json` redirects: with `trailingSlash: true` Vercel matches sources *with* the trailing slash (`/en/about/`), so write sources that way and use `:path(.*)` for catch-alls.
 - Never publish phone numbers, home address, birth date, or third-party contact details (the MIKE certificate lives in git-ignored `private/` for this reason).
 
 ## Design principles (details in DESIGN_SYSTEM.md)
