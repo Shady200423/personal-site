@@ -1,113 +1,21 @@
-# Nicola Paonessa — Academic Website
+# Nicola Paonessa — personal website & Communication Space
 
-Minimal, fast, static-first personal website built with Astro + TailwindCSS.
+Personal site, portfolio, research archive and journal of Nicola Paonessa. Built with Astro, edited with Pages CMS, deployed on Vercel.
 
-## File structure
-
-```
-/public
-  /images
-    headshot.jpg
-    og-default.svg
-    og-image.png
-    profile.svg
-  /icons
-    arrow.svg
-  robots.txt
-/src
-  /components
-    BlogCard.astro
-    Footer.astro
-    Giscus.astro
-    LanguageSwitcher.astro
-    Navbar.astro
-    SearchBar.astro
-    TagList.astro
-    ThemeToggle.astro
-  /content
-    /blog
-      esempio-articolo.md
-      example-article.md
-    config.ts
-  /data
-    content.ts
-    site.ts
-  /layouts
-    BaseLayout.astro
-    BlogPostLayout.astro
-  /pages
-    /[lang]
-      /blog
-        /tags
-          [tag].astro
-        [...slug].astro
-        index.astro
-      about.astro
-      contact.astro
-      cv.astro
-      index.astro
-      portfolio.astro
-      research.astro
-      resources.astro
-    404.astro
-    index.astro
-    rss.xml.js
-    sitemap.xml.js
-  /styles
-    global.css
-astro.config.mjs
-postcss.config.cjs
-tailwind.config.mjs
-package.json
-```
-
-## Install
-
+## Develop
 ```bash
 npm install
+npm run dev          # http://localhost:4321
+npm test             # astro check + build + internal link check
 ```
+Node ≥ 22.23 (Astro 7).
 
-## Run locally
+## Edit content
+Use [Pages CMS](https://app.pagescms.org): sign in with GitHub, open `Shady200423/personal-site`, branch `main`. Collections: Journal articles, Research, Work / Projects, Journal categories, and single pages (About, Homepage, Research interests, CV, Site settings). Every save commits to GitHub and Vercel redeploys.
 
-```bash
-npm run dev
-```
+Files can also be edited directly: Markdown in `src/content/`, JSON in `src/data/`. Cover images go in `src/assets/media/`, inline images and PDFs in `public/uploads/`.
 
-## Deploy on Vercel
-
-1. Push this repo to GitHub.
-2. Create a new Vercel project and import the repo.
-3. Framework preset: Astro.
-4. Build command: `npm run build`
-5. Output directory: `dist`
-
-Vercel Analytics is already wired via `@vercel/analytics`.
-
-## Publish a new blog post
-
-1. Add a Markdown file to `src/content/blog/`.
-2. Use frontmatter:
-
-```md
----
-title: "Example article"
-description: "Example description"
-date: 2026-01-01
-tags: ["AI", "Communication"]
-lang: "en"
----
-```
-
-Posts automatically appear on `/en/blog/` or `/it/blog/` based on `lang`.
-
-## Required configuration edits
-
-- Update canonical site URL in:
-  - `astro.config.mjs` (`site`)
-  - `src/pages/rss.xml.js` (`site`)
-  - `src/pages/sitemap.xml.js` (`SITE` fallback)
-  - `public/robots.txt` (sitemap URL)
-- Update email and socials in `src/data/site.ts`.
-- If you want a dedicated “Blog Comments” category, rename the GitHub Discussions category “General” or create it manually, then update `src/components/Giscus.astro`.
-- Substack URL (optional) in `src/data/site.ts` (`newsletter.substackUrl`).
-```
+## Docs
+- `CLAUDE.md` — project rules and architecture
+- `DESIGN_SYSTEM.md` — visual identity
+- `PROJECT_STATUS.md` — progress, decisions, open issues
