@@ -10,6 +10,9 @@ tags: [Disinformation, Surveillance capitalism, Social media, Political communic
 links:
   - label: Related essay — Entropy and disinformation
     url: /research/entropy-and-disinformation-wiener/
+cover: /src/assets/media/research-misinformation.jpg
+coverAlt: "The first two pages of the paper on misinformation and surveillance capitalism, printed, with a highlighter and a phone on a green desk blotter"
+coverCaption: "The paper's first two pages, printed. Mockup built from the published PDF."
 ---
 
 ## 1. Introduction

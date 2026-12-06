@@ -1,7 +1,10 @@
 ---
 import { render } from "astro:content";
+import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArrowLink from "../../components/ArrowLink.astro";
+import Cover from "../../components/Cover.astro";
+import { resolveImage } from "../../lib/images";
 import { site } from "../../lib/data";
 import { getResearch, researchTypeLabel, statusLabel, formatDate, slugify, isoDate, type ResearchItem } from "../../lib/content";
 
@@ -24,8 +27,16 @@ const related = all
   .filter((r) => r.id !== item.id && r.data.tags.some((t) => data.tags.includes(t)))
   .slice(0, 3);
 
+// Link preview: the cover cropped to 1200 x 630. Falls back to the site image.
+const coverImage = resolveImage(data.cover);
+const ogImage =
+  coverImage && typeof coverImage !== "string"
+    ? (await getImage({ src: coverImage, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 })).src
+    : undefined;
+
 const jsonLd = {
   "@type": "ScholarlyArticle",
+  ...(ogImage && { image: new URL(ogImage, Astro.site).href }),
   headline: data.title,
   abstract: data.abstract,
   datePublished: isoDate(data.date),
@@ -35,7 +46,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={data.title} description={data.abstract} type="article" published={data.date} jsonLd={jsonLd} bodyClass="t-research">
+<BaseLayout title={data.title} description={data.abstract} type="article" published={data.date} image={ogImage} jsonLd={jsonLd} bodyClass="t-research">
   <article class="wrap paper">
     <header class="p-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/research/">Research</a> <span aria-hidden="true">/</span> {researchTypeLabel(data.type)}</nav>
@@ -47,6 +58,15 @@ const jsonLd = {
         {data.context && <div class="wide"><dt>Context</dt><dd>{data.context}</dd></div>}
       </dl>
     </header>
+
+    {
+      data.cover && (
+        <figure class="r-figure">
+          <Cover class="r-cover" src={data.cover} alt={data.coverAlt} seed={item.id} tone="dark" eager sizes="(min-width: 60rem) 56rem, 100vw" widths={[600, 900, 1300, 1800]} />
+          {data.coverCaption && <figcaption class="meta">{data.coverCaption}</figcaption>}
+        </figure>
+      )
+    }
 
     <section class="abstract" aria-labelledby="abs">
       <h2 id="abs">Abstract</h2>
@@ -157,6 +177,17 @@ const jsonLd = {
     margin: 0;
     font-size: var(--step--1);
     color: var(--ink);
+  }
+
+  .r-figure {
+    margin: var(--s-7) 0 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .r-figure :global(.r-cover) {
+    aspect-ratio: 16 / 9;
+    width: 100%;
   }
 
   .abstract {

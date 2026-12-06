@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal — a signal turning into noise, drawn in pencil on graph paper</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="stills.css">
+<link rel="stylesheet" href="journal.css">
+<style>
+  /* Illustration for the article on Wiener's cybernetics: a clean wave that dissolves into
+     noise as it runs across the page, drawn in pencil on graph paper. */
+  .graph { position: absolute; width: 1600px; height: 1130px;
+    background:
+      linear-gradient(rgba(95, 140, 150, 0.35) 1.5px, transparent 1.5px) 0 0 / 100% 100px,
+      linear-gradient(90deg, rgba(95, 140, 150, 0.35) 1.5px, transparent 1.5px) 0 0 / 100px 100%,
+      linear-gradient(rgba(95, 140, 150, 0.16) 1px, transparent 1px) 0 0 / 100% 20px,
+      linear-gradient(90deg, rgba(95, 140, 150, 0.16) 1px, transparent 1px) 0 0 / 20px 100%,
+      linear-gradient(170deg, #fbfaf5, #f2efe6); }
+  .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .graph text { font-family: "Bradley Hand", cursive; fill: #3b3733; }
+  .eraser { position: absolute; width: 170px; height: 70px; border-radius: 8px; background: linear-gradient(180deg, #f6f1ea, #e3dbcf); box-shadow: 10px 12px 14px rgba(60, 45, 30, 0.3); }
+  .eraser::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 60px; border-radius: 8px 0 0 8px; background: linear-gradient(180deg, #5b5b5b, #2f2f2f); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="hand" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div class="stage">
+  <div class="linen"></div>
+
+  <div class="graph sheet" style="left: 480px; top: 150px; transform: rotate(-2deg)">
+    <svg viewBox="0 0 1600 1130">
+      <g filter="url(#hand)" fill="none" stroke="#3b3733" stroke-linecap="round" stroke-linejoin="round">
+        <path id="wave" stroke-width="4.5" opacity=".85"/>
+        <path d="M120 900 H1500" stroke-width="2.5" opacity=".5"/>
+        <path d="M120 900 V200" stroke-width="2.5" opacity=".5"/>
+        <path d="M1480 890 l20 10 l-20 10" stroke-width="2.5" opacity=".5"/>
+      </g>
+      <text x="170" y="270" font-size="44">signal</text>
+      <text x="1330" y="255" font-size="44">noise</text>
+      <text x="1250" y="970" font-size="34" opacity=".75">time</text>
+    </svg>
+  </div>
+
+  <div class="pencil" style="left: 1840px; top: 1150px; width: 700px; transform: rotate(-24deg); --c: #2c2a27; --d: #111; --l: #333"><div class="sh"></div><div class="bd"></div><div class="end"></div><div class="wd"></div><div class="ld"></div></div>
+  <div class="eraser" style="left: 2140px; top: 420px; transform: rotate(14deg)"></div>
+
+  <div class="daylight" style="--m1: 6%"></div>
+  <div class="warm"></div>
+  <div class="grade"></div>
+</div>
+<script>
+  // Wave from x 150 to 1450 around y 560: a clean sine on the left; from the middle on, its
+  // amplitude wobbles and random jitter grows until the line is mostly noise.
+  let seed = 3;
+  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280) * 2 - 1;
+  let d = "";
+  for (let x = 150; x <= 1450; x += 4) {
+    const t = (x - 150) / 1300;
+    const n = Math.max(0, t - 0.32) / 0.68;
+    const y = Math.min(820, Math.max(330, 560 - Math.sin((x - 150) / 62) * 170 * (1 - 0.55 * n) + rnd() * 200 * n * n + rnd() * 3));
+    d += (d ? " L" : "M") + x + " " + y.toFixed(1);
+  }
+  document.getElementById("wave").setAttribute("d", d);
+</script>
+</body>
+</html>

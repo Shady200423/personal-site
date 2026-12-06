@@ -10,6 +10,9 @@ tags: [Audiovisual, Podcast, Documentary, Science communication, Storytelling]
 links:
   - label: The documentary and podcast project
     url: /work/documentary-and-podcast/
+cover: /src/assets/media/research-black-holes.jpg
+coverAlt: "The first two pages of the Italian essay on a podcast and a documentary, printed, next to a pair of headphones on a green desk blotter"
+coverCaption: "The essay's first two pages, printed. Mockup built from the published PDF."
 ---
 
 This essay is the first part of the year-long [documentary and podcast project](/work/documentary-and-podcast/). Before producing our own pieces, each of us analysed an existing podcast and an existing documentary. I chose two products about the same subject, black holes, because they take opposite approaches: a documentary aimed at a general audience, and a podcast built around an interview with a researcher in the field.

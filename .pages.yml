@@ -82,6 +82,7 @@ content:
       - { name: tags, component: tags }
       - { name: cover, label: Cover image (optional), type: image, description: "Shown in black and white. Without one, a generated graphic is used." }
       - { name: coverAlt, label: Cover description (alt text), type: string, description: "Describe the image for people who cannot see it." }
+      - { name: coverCaption, label: Cover caption (optional), type: string, description: "Shown under the cover on the article page. Say what the image is when it is not a photo: a mockup or an illustration." }
       - { name: featured, label: Feature at the top of the journal, type: boolean, default: false }
       - { name: comments, label: Allow comments, type: boolean, default: true }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
@@ -122,6 +123,9 @@ content:
       - { name: abstract, label: Abstract, type: text, required: true }
       - { name: context, label: Context, type: string, description: "Course, programme or institution, e.g. Bachelor in Communication, USI." }
       - { name: pdf, label: PDF (optional), type: file, options: { media: uploads, extensions: [pdf] } }
+      - { name: cover, label: Cover image (optional), type: image, description: "16:9, at least 1600px wide. Shown in black and white under the title, as the archive thumbnail and as the link preview. Without one, a generated graphic is used." }
+      - { name: coverAlt, label: Cover description (alt text), type: string, description: "Describe the image for people who cannot see it." }
+      - { name: coverCaption, label: Cover caption (optional), type: string, description: "Say what the image is, e.g. the paper's first pages, printed." }
       - { name: tags, component: tags }
       - { name: links, component: link }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }

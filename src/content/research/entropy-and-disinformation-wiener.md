@@ -10,6 +10,9 @@ tags: [Communication theory, Cybernetics, Disinformation, Social media, Artifici
 links:
   - label: Read the journal article based on this essay
     url: /journal/entropy-and-disinformation/
+cover: /src/assets/media/research-entropy-wiener.jpg
+coverAlt: "The first two pages of the essay on entropy and disinformation, in Italian, printed, with a fountain pen on a green desk blotter"
+coverCaption: "The essay's first two pages, printed. Mockup built from the published PDF."
 ---
 
 The essay revisits the work of Norbert Wiener, the founder of cybernetics, and applies three of his concepts — entropy, feedback and control — to today's platform-based information environment.

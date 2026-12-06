@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research — the thesis: a newspaper and a chat on a phone, the two kinds of source it compares</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="stills.css">
+<link rel="stylesheet" href="research.css">
+<style>
+  /* Illustration for a thesis in progress: there is no paper to show yet. A folded newspaper (no
+     name, no readable text) and a phone with a chat (bubbles without words) stand for the two
+     kinds of source the study compares. */
+  .news { position: absolute; width: 1180px; height: 1300px; padding: 54px 60px; background: linear-gradient(170deg, #eeebe3, #e3dfd4); color: #1c1a17;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 18px 22px 30px rgba(8, 16, 12, 0.45), 3px 4px 5px rgba(8, 16, 12, 0.4); }
+  .news::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 46px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(60, 50, 40, 0.14)); }
+  .news .mast { height: 90px; border-bottom: 3px solid #1c1a17; display: flex; gap: 16px; align-items: center; justify-content: center; }
+  /* blurred past reading: a masthead shape, not a real paper */
+  .news .mast span { font: 600 84px/1 Serif; letter-spacing: -0.01em; filter: blur(13px); opacity: 0.9; }
+  .news .date { height: 26px; border-bottom: 1px solid #1c1a17; margin-top: 8px; background: linear-gradient(90deg, transparent 0 8%, #9a958b 8% 22%, transparent 22% 78%, #9a958b 78% 92%, transparent 92%) center / 100% 6px no-repeat; }
+  .news .head { margin-top: 34px; }
+  .news .head i { display: block; height: 42px; background: #26231f; border-radius: 6px; margin-bottom: 16px; }
+  .news .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 34px; margin-top: 30px; }
+  .news .photo { height: 360px; background:
+      radial-gradient(circle, #3a3631 1.4px, transparent 1.6px) 0 0 / 7px 7px,
+      linear-gradient(160deg, #b9b3a7, #8b857a); margin-bottom: 20px; }
+  .news .txt { height: 840px; background: repeating-linear-gradient(transparent 0 14px, #a9a497 14px 20px, transparent 20px 30px); }
+  .news .txt.short { height: 460px; }
+  .news .sub { height: 26px; width: 80%; background: #3a3631; border-radius: 4px; margin: 0 0 18px; }
+
+  .chatphone { position: absolute; width: 400px; height: 830px; }
+  .chatphone .sh { position: absolute; inset: 8px; border-radius: 64px; background: rgba(5, 12, 8, 0.55); transform: translate(24px, 28px); filter: blur(22px); }
+  .chatphone .frame { position: absolute; inset: 0; border-radius: 64px; padding: 6px; background: linear-gradient(135deg, #e3e4e6, #9fa2a6 25%, #d3d5d8 50%, #85888c 80%, #c2c4c7); }
+  .chatphone .glass { position: relative; width: 100%; height: 100%; border-radius: 58px; background: #050505; padding: 14px; }
+  .chatphone .scr { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #f7f6f2; padding: 90px 26px 26px; display: flex; flex-direction: column; gap: 18px; }
+  .chatphone .isl { position: absolute; left: 50%; top: 14px; width: 110px; height: 32px; margin-left: -55px; border-radius: 16px; background: #000; }
+  .chatphone .b { border-radius: 26px; padding: 18px 20px; display: grid; gap: 10px; max-width: 78%; }
+  .chatphone .b i { display: block; height: 10px; border-radius: 5px; }
+  .chatphone .me { align-self: flex-end; background: #2b2a33; border-bottom-right-radius: 8px; }
+  .chatphone .me i { background: rgba(255, 255, 255, 0.55); }
+  .chatphone .ai { align-self: flex-start; background: #e4e2dc; border-bottom-left-radius: 8px; }
+  .chatphone .ai i { background: #a9a59c; }
+  .chatphone .input { margin-top: auto; height: 64px; border-radius: 32px; border: 2px solid #d6d3cc; }
+  .chatphone .sheen { position: absolute; inset: 0; border-radius: 58px; pointer-events: none; background: linear-gradient(128deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04) 34%, rgba(255,255,255,0) 34.3%); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="blotter"></div>
+
+  <div class="news" style="left: 560px; top: 90px; transform: rotate(-4deg)">
+    <div class="mast"><span>Xxxxxx Xxxxxxxx</span></div>
+    <div class="date"></div>
+    <div class="head"><i style="width: 94%"></i><i style="width: 70%"></i></div>
+    <div class="cols">
+      <div><div class="photo"></div><div class="txt short"></div></div>
+      <div><div class="sub"></div><div class="txt"></div></div>
+      <div><div class="sub" style="width: 60%"></div><div class="txt"></div></div>
+    </div>
+  </div>
+
+  <div class="chatphone" style="left: 1640px; top: 330px; transform: rotate(8deg)">
+    <div class="sh"></div>
+    <div class="frame"><div class="glass"><div class="scr">
+      <div class="b me"><i style="width: 210px"></i><i style="width: 140px"></i></div>
+      <div class="b ai"><i style="width: 250px"></i><i style="width: 240px"></i><i style="width: 250px"></i><i style="width: 160px"></i></div>
+      <div class="b me"><i style="width: 120px"></i></div>
+      <div class="b ai"><i style="width: 245px"></i><i style="width: 230px"></i><i style="width: 120px"></i></div>
+      <div class="input"></div>
+      <div class="isl"></div>
+    </div><div class="sheen"></div></div></div>
+  </div>
+
+  <div class="pencil" style="left: 470px; top: 1240px; width: 680px; transform: rotate(-10deg); --c: #2c2a27; --d: #111; --l: #333"><div class="sh"></div><div class="bd"></div><div class="end"></div><div class="wd"></div><div class="ld"></div></div>
+
+  <div class="daylight" style="--m1: 5%"></div>
+  <div class="warm"></div>
+  <div class="grade"></div>
+</div>
+</body>
+</html>

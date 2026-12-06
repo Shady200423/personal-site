@@ -1,9 +1,11 @@
 ---
 import { render } from "astro:content";
+import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import Cover from "../../components/Cover.astro";
 import Comments from "../../components/Comments.astro";
+import { resolveImage } from "../../lib/images";
 import { site } from "../../lib/data";
 import { getArticles, getCategories, formatDate, isoDate, readingTime, slugify, type Article } from "../../lib/content";
 
@@ -33,9 +35,17 @@ const related = all
   .slice(0, 3)
   .map((x) => x.a);
 
+// Link preview: the cover cropped to 1200 x 630. Falls back to the site image.
+const coverImage = resolveImage(data.cover);
+const ogImage =
+  coverImage && typeof coverImage !== "string"
+    ? (await getImage({ src: coverImage, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 })).src
+    : undefined;
+
 const jsonLd = {
   "@type": "BlogPosting",
   headline: data.title,
+  ...(ogImage && { image: new URL(ogImage, Astro.site).href }),
   description: data.subtitle,
   datePublished: data.date.toISOString(),
   dateModified: (data.updated ?? data.date).toISOString(),
@@ -54,6 +64,7 @@ const jsonLd = {
   type="article"
   published={data.date}
   modified={data.updated}
+  image={ogImage}
   jsonLd={jsonLd}
   editorial
 >
@@ -73,16 +84,19 @@ const jsonLd = {
     </header>
 
     <div class="wrap">
-      <Cover
-        class="s-cover"
-        src={data.cover}
-        alt={data.coverAlt}
-        seed={article.id}
-        tone="dark"
-        eager
-        sizes="100vw"
-        widths={[700, 1100, 1600, 2000]}
-      />
+      <figure class="s-figure">
+        <Cover
+          class="s-cover"
+          src={data.cover}
+          alt={data.coverAlt}
+          seed={article.id}
+          tone="dark"
+          eager
+          sizes="100vw"
+          widths={[700, 1100, 1600, 2000]}
+        />
+        {data.coverCaption && <figcaption class="meta">{data.coverCaption}</figcaption>}
+      </figure>
     </div>
 
     <div class="wrap s-body">
@@ -156,6 +170,12 @@ const jsonLd = {
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--s-2) var(--s-5);
+  }
+
+  .s-figure {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
   }
 
   :global(.s-cover) {

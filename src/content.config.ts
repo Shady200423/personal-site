@@ -28,6 +28,8 @@ const journal = defineCollection({
     tags,
     cover: optionalString,
     coverAlt: z.string().default(""),
+    // Shown under the cover on the article page: says what the image is (a mockup, an illustration).
+    coverCaption: optionalString,
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     comments: z.boolean().default(true)
@@ -45,6 +47,10 @@ const research = defineCollection({
     abstract: z.string(),
     context: optionalString,
     pdf: optionalString,
+    // 16:9 image shown under the title and as the archive thumbnail; without one, a generated plate.
+    cover: optionalString,
+    coverAlt: z.string().default(""),
+    coverCaption: optionalString,
     tags,
     links: z.array(link).default([]),
     draft: z.boolean().default(false)

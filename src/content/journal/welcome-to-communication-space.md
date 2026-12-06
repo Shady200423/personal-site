@@ -4,6 +4,9 @@ subtitle: A short note on what this journal is for and what you will find in it.
 date: 2026-12-05
 category: reflections
 tags: [Communication Space, Writing]
+cover: /src/assets/media/journal-welcome.jpg
+coverAlt: "The Journal page of this site on a phone, next to an open notebook, a pencil and a cup of coffee"
+coverCaption: "Mockup built from a screenshot of the Journal."
 ---
 
 Communication Space is the part of this website where I write. It sits next to my projects and my academic work, but it has a different job: it is where ideas get worked out before they are finished.

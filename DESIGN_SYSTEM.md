@@ -58,6 +58,11 @@ Where a project's cover appears, and the shape it is cut to: the project hero (2
 
 **Still lifes for projects without photos** (same pipeline, `scenes/*-hero.html`, `*-portrait.html`): straight-down flat lays or one-point interiors, lit from one side, with the shared grade (vignette and grain). Three kinds, and `coverCaption` always says which: a **chart of official figures**, set in Newsreader and Instrument Sans on a printed sheet, with the source line on the sheet (MIKE, JAMES); **real material in an illustrated setting** (DigiCamp's title slide on a projection screen); **illustrations** of generic objects (podcast kit, storyboard sketches, blank answer sheets, layout sketches). Never invent people, events, logos, real posts or data. Props are shared in `stills.css` (birch desk, paper, clipboard, pencils) and `common.css`/`common.js` (browser chrome, phone). The periwinkle accent appears only as a short rule under chart titles.
 
+**Research and Journal images** (same pipeline):
+- Research uses one family: the paper's real first two pages, printed (rendered from its published PDF), on a dark green leather blotter, plus one object that belongs to that paper. Props live in `research.css`. Work in progress with no paper gets an illustration in the same setting.
+- Journal uses lighter warm linen (`journal.css`) and either an illustration of the article's idea or a mockup from a real screenshot.
+- Both stay black and white on the site. Research shows its cover at 16:9 under the title and as a 16:10 archive thumbnail. Journal keeps 21:9 on the article page, and 4:3 or 16:10 on cards.
+
 ## Motion
 - One entrance per page: `.rise` with `--i` stagger (90ms). Home adds the orbit line draw (2.4s) and arch unveil.
 - Hover: underline growth, image scale 1.03–1.04 over 1.2s, arrow nudge 3–4px.

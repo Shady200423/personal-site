@@ -5,6 +5,9 @@ date: 2025-04-15
 category: communication-theory
 tags: [Communication theory, Disinformation, Cybernetics]
 featured: true
+cover: /src/assets/media/journal-entropy.jpg
+coverAlt: "A pencil line on graph paper: a clean wave labelled signal turns into jagged noise as it runs to the right"
+coverCaption: "Illustration: a signal turning into noise, drawn for this article."
 ---
 
 How can a theory developed in the 1940s help us understand disinformation on today's social media platforms?

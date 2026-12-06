@@ -5,12 +5,17 @@
 //   node scripts/mockups/render.mjs mike-hero    render only the named scene(s)
 //   node scripts/mockups/render.mjs --preview    write the images to .cache/ instead of src/assets/media/
 //
+// Needs Google Chrome (macOS path in capture.mjs, or CHROME_PATH) and poppler's pdftoppm for the
+// research pages, which are rendered from the PDFs published in public/uploads/papers/.
+//
 // Two kinds of scene live here:
 // - mockups of a web project: every screen is a real screenshot of the live site, captured here
 //   through the Chrome DevTools Protocol; the surroundings (desk, books, light) are HTML/CSS;
 // - still lifes for projects with no photos: data images that quote an official report, slides
-//   from the module itself, and illustrative objects. Their captions say which is which.
+//   from the module itself, and illustrative objects. Their captions say which is which;
+// - research: the real first pages of each paper, printed and laid on a desk.
 import { mkdirSync, existsSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { capture } from "./capture.mjs";
@@ -69,7 +74,28 @@ const groups = [
       { name: "podcast-portrait", width: 1600, height: 2000, out: "documentary-podcast-portrait.jpg" },
       { name: "nutella-hero", width: 2560, height: 1440, out: "nutella-peanut-hero.jpg" },
       { name: "alice-hero", width: 2560, height: 1440, out: "alice-project-hero.jpg" },
-      { name: "uems-hero", width: 2560, height: 1440, out: "uems-hero.jpg" }
+      { name: "eu-made-simple-hero", width: 2560, height: 1440, out: "eu-made-simple-hero.jpg" }
+    ]
+  },
+  {
+    // Research: pages 1 and 2 of each published paper
+    pages: ["ai-media-democracy-polis-taiwan", "misinformation-disinformation-surveillance-capitalism", "entropy-and-disinformation-wiener", "black-holes-podcast-and-documentary"]
+      .flatMap((slug) => [1, 2].map((page) => ({ name: `paper-${slug}-${page}`, pdf: `public/uploads/papers/${slug}.pdf`, page }))),
+    shots: [],
+    scenes: [
+      { name: "research-polis", width: 2560, height: 1440, out: "research-polis-taiwan.jpg" },
+      { name: "research-misinformation", width: 2560, height: 1440, out: "research-misinformation.jpg" },
+      { name: "research-entropy", width: 2560, height: 1440, out: "research-entropy-wiener.jpg" },
+      { name: "research-black-holes", width: 2560, height: 1440, out: "research-black-holes.jpg" },
+      { name: "research-thesis", width: 2560, height: 1440, out: "research-thesis.jpg" }
+    ]
+  },
+  {
+    // Journal
+    shots: [{ name: "cs-journal-430", url: `${own}journal/`, width: 430, height: 796, dpr: 3, mobile: true }],
+    scenes: [
+      { name: "journal-entropy", width: 2560, height: 1440, out: "journal-entropy.jpg" },
+      { name: "journal-welcome", width: 2560, height: 1440, out: "journal-welcome.jpg" }
     ]
   }
 ];
@@ -79,8 +105,12 @@ const only = args.filter((a) => !a.startsWith("--"));
 mkdirSync(cache, { recursive: true });
 
 const wanted = groups.map((g) => ({ ...g, scenes: g.scenes.filter((s) => !only.length || only.includes(s.name)) })).filter((g) => g.scenes.length);
-const shots = wanted.flatMap((g) => g.shots).filter((s) => !args.includes("--cached") || !existsSync(`${cache}${s.name}.png`));
+const fresh = (name) => !args.includes("--cached") || !existsSync(`${cache}${name}.png`);
+const shots = [...new Map(wanted.flatMap((g) => g.shots).map((s) => [s.name, s])).values()].filter((s) => fresh(s.name));
 if (shots.length) await capture(shots.map((s) => ({ ...s, out: `${cache}${s.name}.png` })));
+for (const p of wanted.flatMap((g) => g.pages ?? []).filter((p) => fresh(p.name))) {
+  execFileSync("pdftoppm", ["-f", String(p.page), "-l", String(p.page), "-r", "150", "-png", "-singlefile", `${root}${p.pdf}`, `${cache}${p.name}`]);
+}
 
 // Each scene is drawn at its final size and rendered at 2x, then downsampled for clean edges.
 const todo = wanted.flatMap((g) => g.scenes);

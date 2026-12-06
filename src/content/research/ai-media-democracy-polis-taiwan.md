@@ -7,6 +7,9 @@ abstract: "The integration of artificial intelligence (AI) into media ecosystems
 pdf: /uploads/papers/ai-media-democracy-polis-taiwan.pdf
 context: "Course: Media and Global Challenges, Bachelor in Communication, USI – Università della Svizzera italiana"
 tags: [Artificial Intelligence, Democracy, Deliberation, Digital society, Platforms]
+cover: /src/assets/media/research-polis-taiwan.jpg
+coverAlt: "The first two pages of the paper on Pol.is in Taiwan, printed, on a green desk blotter next to a cup of coffee and a pencil"
+coverCaption: "The paper's first two pages, printed. Mockup built from the published PDF."
 ---
 
 ## 2. Introduction

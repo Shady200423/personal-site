@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/work/uems-social-media/",
+      "destination": "/work/eu-made-simple/",
+      "permanent": true
+    },
+    {
       "source": "/:lang(en|it)/blog/entropy-information-misinformation/",
       "destination": "/journal/entropy-and-disinformation/",
       "permanent": true

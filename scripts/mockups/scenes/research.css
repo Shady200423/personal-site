@@ -1,0 +1,49 @@
+/* Research family: printed pages of the real papers on a dark green leather desk blotter,
+   lit by a window on the left. Each paper gets one prop of its own. */
+.stage { width: 2560px; height: 1440px; }
+.blotter {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 1500px 1100px at 900px 600px, rgba(255, 246, 225, 0.16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .7 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003' numOctaves='3' seed='14' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .42 0 0 0 0 .35 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    linear-gradient(110deg, #3b5747, #2f4a3c 50%, #243c30);
+}
+/* A printed A4 page holding a real page of the paper */
+.pg { position: absolute; width: 840px; height: 1188px; }
+.pg > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: contrast(1.04); }
+.pg.sheet { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 18px 22px 30px rgba(8, 16, 12, 0.45), 3px 4px 5px rgba(8, 16, 12, 0.4); }
+
+/* Coffee cup on its saucer, from above */
+.cup { position: absolute; width: 360px; height: 360px; }
+.cup .sh { position: absolute; inset: 10px; border-radius: 50%; background: rgba(5, 12, 8, 0.55); transform: translate(26px, 30px); filter: blur(20px); }
+.cup .saucer { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #ffffff, #efede8 45%, #cfccc5 72%, #b9b6ae 80%, #e9e7e2 86%, #c2bfb8 100%); }
+.cup .handle { position: absolute; left: 262px; top: 150px; width: 110px; height: 56px; border-radius: 28px; background: linear-gradient(180deg, #fff, #dcd9d2 60%, #b4b1aa); box-shadow: 8px 10px 10px rgba(5, 12, 8, 0.35); transform: rotate(-12deg); }
+.cup .rim { position: absolute; inset: 66px; border-radius: 50%; background: radial-gradient(circle at 40% 36%, #ffffff, #e8e6e1 60%, #c9c6bf); box-shadow: 10px 14px 18px rgba(5, 12, 8, 0.35); }
+.cup .coffee { position: absolute; inset: 86px; border-radius: 50%; background: radial-gradient(circle at 42% 40%, #6b4630, #3a2216 55%, #24140c 100%); box-shadow: inset 0 0 0 5px rgba(150, 105, 70, 0.55), inset 0 6px 10px rgba(0, 0, 0, 0.5); }
+.cup .coffee::after { content: ""; position: absolute; left: 30%; top: 26%; width: 28%; height: 12%; border-radius: 50%; background: rgba(255, 245, 230, 0.35); filter: blur(5px); }
+
+/* Fountain pen, pointing left */
+.fpen { position: absolute; width: 760px; height: 50px; transform-origin: 0 50%; }
+.fpen .sh { position: absolute; inset: 0; border-radius: 25px; background: rgba(5, 12, 8, 0.55); transform: translate(22px, 26px); filter: blur(12px); }
+.fpen .barrel { position: absolute; left: 90px; top: 0; width: 670px; height: 50px; border-radius: 10px 25px 25px 10px; background: linear-gradient(180deg, #050505, #2b2b2d 18%, #6d6e72 30%, #1d1d1f 48%, #0e0e0f 75%, #020202); }
+.fpen .ring { position: absolute; left: 380px; top: 0; width: 22px; height: 50px; background: linear-gradient(180deg, #5c4b28, #e9d8a6 30%, #b49a5e 55%, #4d3e20); }
+.fpen .clip { position: absolute; left: 470px; top: 14px; width: 260px; height: 14px; border-radius: 7px; background: linear-gradient(180deg, #6b5a33, #f0e2b3 40%, #a88f55 70%, #5c4b28); box-shadow: 4px 6px 6px rgba(0, 0, 0, 0.35); }
+.fpen .grip { position: absolute; left: 40px; top: 6px; width: 70px; height: 38px; border-radius: 4px 0 0 4px; background: linear-gradient(180deg, #1b1a19, #4a4846 40%, #1b1a19); }
+.fpen .nib { position: absolute; left: 0; top: 13px; width: 50px; height: 24px; clip-path: polygon(0 50%, 100% 0, 100% 100%, 0 70%); background: linear-gradient(180deg, #7a6a45, #f1e5c0 45%, #9c8756); }
+
+/* Highlighter, pointing left */
+.hl { position: absolute; height: 58px; transform-origin: 0 50%; }
+.hl .sh { position: absolute; inset: 0; border-radius: 16px; background: rgba(5, 12, 8, 0.5); transform: translate(14px, 18px); filter: blur(10px); }
+.hl .body { position: absolute; left: 0; right: 150px; top: 0; bottom: 0; border-radius: 12px 6px 6px 12px; background: linear-gradient(180deg, #8f8a85, #e9e6e1 30%, #ffffff 42%, #d6d2cc 70%, #8a857f); }
+.hl .cap { position: absolute; right: 0; width: 160px; top: -3px; bottom: -3px; border-radius: 6px 18px 18px 6px; background: linear-gradient(180deg, #a8860a, #f6d23a 30%, #ffe680 45%, #e3b915 70%, #9a7a08); }
+.hl .cap::after { content: ""; position: absolute; left: 30px; right: 40px; top: 6px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.35); }
+.hl .tip { position: absolute; left: -30px; top: 12px; width: 34px; height: 34px; background: #f6d23a; clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 80%); }
+
+/* Phone lying face up, screen off */
+.off { position: absolute; width: 360px; height: 744px; }
+.off .sh { position: absolute; inset: 8px; border-radius: 60px; background: rgba(5, 12, 8, 0.55); transform: translate(22px, 26px); filter: blur(22px); }
+.off .frame { position: absolute; inset: 0; border-radius: 60px; padding: 5px; background: linear-gradient(135deg, #e3e4e6, #9fa2a6 25%, #d3d5d8 50%, #85888c 80%, #c2c4c7); }
+.off .glass { position: relative; width: 100%; height: 100%; border-radius: 55px; overflow: hidden;
+  background: linear-gradient(122deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 38.4%), radial-gradient(ellipse at 30% 20%, #141518, #030304 70%); }
+.off .isl { position: absolute; left: 50%; top: 18px; width: 100px; height: 30px; margin-left: -50px; border-radius: 15px; background: #000; }

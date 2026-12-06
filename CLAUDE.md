@@ -19,7 +19,7 @@ Personal site of Nicola Paonessa (communication student, USI Lugano): profession
 - `src/lib/` — `content.ts` (queries, formatting), `data.ts` (JSON schemas), `taxonomy.ts` (fixed vocabularies), `images.ts` (resolves CMS image paths), `search-index.ts` (Explore index).
 - `src/components/` — `Cover` (optimised image or generated `Plate` artwork), `Plate`, `ArticleCard`, `ProjectTile`, `PageIntro`, `Header`, `Footer`, `Comments`, `Icon`, `ArrowLink`, `JournalNav`.
 - `src/scripts/explore.ts` — client search (no deps), state in URL params.
-- `scripts/` — `cv-pdf.mjs` (CV PDF), `og-image.mjs`, `check-links.mjs`, `mockups/` (project covers: `render.mjs` captures live sites through the Chrome DevTools Protocol and renders `scenes/*.html` — device mockups, data charts, still lifes — to `src/assets/media`).
+- `scripts/` — `cv-pdf.mjs` (CV PDF), `og-image.mjs`, `check-links.mjs`, `mockups/` (cover images for projects, research and journal: `render.mjs` captures live sites through the Chrome DevTools Protocol, rasterises paper pages with `pdftoppm`, and renders `scenes/*.html` — device mockups, data charts, printed papers, still lifes — to `src/assets/media`).
 - Images: covers in `src/assets/media` (front matter `/src/assets/media/x.jpg`, optimised by Astro); inline images/PDFs in `public/uploads` (`/uploads/...`, served as is).
 
 ## Conventions
@@ -32,7 +32,7 @@ Personal site of Nicola Paonessa (communication student, USI Lugano): profession
 - Never publish phone numbers, home address, birth date, or third-party contact details (the MIKE certificate lives in git-ignored `private/` for this reason). Redact third parties' personal data (e.g. interviewees) by rebuilding a document from clean text, never by drawing boxes over a PDF.
 - The CV PDF (`public/uploads/nicola-paonessa-cv.pdf`) is generated from `src/data/cv.json`: after changing the CV, run `npm run cv:pdf` and commit it.
 - Mockups of a web project show only real screenshots of the live site. To refresh them after that site changes: `npm run mockups` (needs Chrome on macOS and network; `--cached` reuses screenshots, scene names render only those), check the images, commit the changed `src/assets/media/*.jpg`. A new image needs its own scene and an entry in `render.mjs`.
-- Covers that are not photos say so in `coverCaption`: mockup, illustration, or chart with its source. Charts quote official figures exactly; never draw invented data, people, events, logos or posts. A real photo always beats a generated scene.
+- Covers that are not photos (projects, research, journal) say so in `coverCaption`: mockup, illustration, or chart with its source. Charts quote official figures exactly; never draw invented data, people, events, logos or posts. A real photo always beats a generated scene.
 
 ## Design principles (details in DESIGN_SYSTEM.md)
 Editorial + academic minimalism: warm paper, black serif display (Newsreader), sans UI (Instrument Sans), periwinkle accent used sparingly, B&W photography, hairline rules, asymmetric 12-col grid. One orchestrated motion moment per page; respect `prefers-reduced-motion`.
