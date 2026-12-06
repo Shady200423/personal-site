@@ -3,7 +3,7 @@
 _Last updated: 6 December 2026_
 
 ## Current state
-Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`. English-only Astro 7 site with Home, About, Work (+9 case studies), Research (+4 entries), Journal (+2 articles, categories, tags), Explore (global search), CV, Contact, 404, RSS, sitemap. Pages CMS configured in `.pages.yml`.
+Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`. English-only Astro 7 site with Home, About, Work (+10 case studies), Research (+5 entries), Journal (+2 articles, categories, tags), Explore (global search), CV, Contact, 404, RSS, sitemap. Pages CMS configured in `.pages.yml`.
 
 ## Completed (Dec 2026 redesign)
 - Audit: old site was Astro 4 + Tailwind with a bilingual `[lang]` structure, ~600 lines of hard-coded copy in `src/data/content.ts`, an unused custom sitemap, a 9 MB PNG served as `headshot.jpg`.
@@ -16,10 +16,13 @@ Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`
 
 ## 6 Dec 2026 — follow-up
 - Research: removed the "language" field everywhere (site is English only: schema, CMS, research page, entries, journal mention).
-- Research: added two course papers from Nicola's .docx files — "Misinformation and disinformation in the age of surveillance capitalism" and "Artificial intelligence, media and democracy: a case study of Pol.is in Taiwan". Pages carry the original abstract and full text with references, plus a typeset PDF (Newsreader, A4, printed with headless Chrome). At Nicola's request the "Declaration on the Use of AI Assistance" is left out of both the web text and the PDFs. **Date set to 6 Dec 2026 (the day the files were shared) and context to "Course paper, USI": Nicola should set the real submission date and course name.**
+- Research: added two course papers from Nicola's .docx files — "Misinformation and disinformation in the age of surveillance capitalism" and "Artificial intelligence, media and democracy: a case study of Pol.is in Taiwan". Pages carry the original abstract and full text with references, plus a typeset PDF (Newsreader, A4, printed with headless Chrome). At Nicola's request the "Declaration on the Use of AI Assistance" is left out of both the web text and the PDFs. Both written for Media and Global Challenges (Bachelor in Communication), dated 8 June 2026 (confirmed by Nicola); the PDFs carry the course and date under the byline.
 - About: new two-print composition of the existing portrait (no new photo exists; none was generated).
 - Explore: the "No results" block showed under every result list (`display: grid` overrode `hidden`); added a global `[hidden] { display: none !important }`. This also caused a 0.31 layout shift on desktop; the status line now reserves its height.
 - Lighthouse 12 on production (PageSpeed API quota was exhausted): Home, About, a research page and Explore score 100 for accessibility, best practices and SEO; performance 96–100 except Home on mobile (81–100 between runs, from the intro animation) and Explore on desktop (84, the layout shift fixed above). LCP 1.8–2.6 s on mobile, 0.4 s on desktop.
+- Research: added "Black holes in sound and image" (Feb 2026), Nicola's analysis of a podcast and a documentary, part 1 of the documentary and podcast project. English summary only, no PDF: the original is in Italian and contains the two interviewees' names, ages and habits. The documentary and podcast themselves cannot be published (contractual reasons); the project page now says so and links the essay. **Day unknown: date set to 1 Feb 2026 (the essay says February 2026).**
+- Work: added "Nutella Peanut — a launch campaign for the Italian market" (ongoing, course Pubblicità, group of five), written from the group's slide deck. Classmates' names, the deck and the brand imagery are not published; the page states it is a student exercise not commissioned by Ferrero. **Start date 1 Sep 2026 is an assumption (autumn semester): Nicola should confirm.**
+- Tooling: installed poppler (Homebrew) to read and render PDFs.
 - OG image: name now in Newsreader and tagline in Instrument Sans, drawn as vector paths from static font instances in `scripts/fonts/` (fontkitten).
 
 ## Architectural decisions
