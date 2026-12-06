@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero — laptop on an oak desk in arched-window light</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* 2560 x 1440. Camera about 10 degrees above the desk with a long lens (perspective 9000px).
+     Desk surface at y = 1010; the laptop (scaled 0.8) has its hinge 200px behind the picture plane.
+     Keep the laptop inside x 380–2180 and y 180–1260: the site crops this to 21:9 and 4:3. */
+  .stage { width: 2560px; height: 1440px; perspective: 9000px; perspective-origin: 1280px -577px; }
+
+  /* Back wall: warm plaster in soft shade, lit by an arched window off to the left. */
+  .wall {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1000px 760px at 2150px 420px, rgba(255, 232, 196, 0.38), transparent 70%),
+      linear-gradient(180deg, #a3957f 0%, #b8ab95 40%, #c3b6a1 70%, #bdb09a 100%);
+  }
+  .wall::after {
+    content: ""; position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .56 0 0 0 0 .48 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+  .gobo { position: absolute; left: 1800px; top: -10px; width: 860px; height: 860px; mix-blend-mode: screen; }
+
+  .world { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; transform-style: preserve-3d; }
+
+  /* Light oak desk, grain running left to right. */
+  .desk {
+    width: 4200px; height: 4300px; left: -820px; top: -1140px;
+    transform-origin: 50% 50%;
+    transform: translateZ(-90px) rotateX(90deg);
+    background:
+      linear-gradient(180deg, rgba(70, 48, 24, 0.55) 0%, rgba(70, 48, 24, 0.0) 7%),
+      linear-gradient(90deg, rgba(255, 238, 205, 0.28), rgba(255, 238, 205, 0) 45%, rgba(60, 40, 20, 0.16)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1150' height='1100'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0011 .028' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .9 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 1150px 1100px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2100' height='2150'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0005 .007' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .33 0 0 0 0 .16 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 2100px 2150px,
+      linear-gradient(#dcc6a1, #d3ba92);
+  }
+
+  .desk .joint { position: absolute; left: 0; right: 0; height: 3px; background: rgba(90, 60, 30, 0.28); box-shadow: 0 2px 0 rgba(255, 240, 215, 0.25); }
+  .desk .spill { position: absolute; left: 2950px; top: 120px; width: 1000px; height: 900px; background: radial-gradient(ellipse 50% 50% at 50% 40%, rgba(255, 236, 200, 0.5), transparent 70%); filter: blur(30px); }
+  .desk .sh { position: absolute; }
+  .near { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(transparent, #000 75%); mask-image: linear-gradient(transparent, #000 75%); }
+  .laptop { left: 1290px; top: 1010px; transform: translateZ(-200px) scale3d(0.8, 0.8, 0.8); }
+  .shadow { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+  /* Lid */
+  .lid {
+    width: 1420px; height: 952px; border-radius: 26px 26px 6px 6px;
+    transform-origin: 0 952px; transform: translate3d(-710px, -970px, 0) rotateX(12deg);
+    background: linear-gradient(90deg, #c9cbce, #e8e9eb 30%, #d4d6d9 70%, #b9bbbe);
+    padding: 4px;
+  }
+  .bezel { position: relative; width: 100%; height: 100%; border-radius: 22px 22px 4px 4px; background: linear-gradient(180deg, #121214, #0b0b0c); overflow: hidden; }
+  .screen { position: absolute; left: 26px; top: 28px; width: 1360px; height: 850px; border-radius: 8px 8px 0 0; --u: 0.9444; }
+  .cam { position: absolute; left: 50%; top: 11px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #3a3d48, #101114 70%); }
+  .glass { position: absolute; inset: 0; pointer-events: none; border-radius: 22px 22px 4px 4px;
+    background:
+      linear-gradient(112deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0) 30.2%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 40%); }
+  .chin { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(#0c0c0d, #151517); }
+
+  /* Base */
+  .base-top {
+    width: 1420px; height: 990px; border-radius: 0 0 30px 30px;
+    transform: translate3d(-710px, -18px, 0) rotateX(90deg);
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.06)),
+      linear-gradient(180deg, #b7b9bd, #d7d9dc 18%, #e3e4e6 100%);
+  }
+  .well { position: absolute; left: 150px; right: 150px; top: 42px; height: 470px; border-radius: 10px; background: #1b1c1f; padding: 10px; display: grid; gap: 8px; grid-template-rows: 0.55fr repeat(5, 1fr); }
+  .row { display: grid; gap: 8px; }
+  .row i { border-radius: 7px; background: linear-gradient(180deg, #2b2c30, #222326); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+  .pad { position: absolute; left: 50%; width: 600px; margin-left: -300px; top: 560px; height: 380px; border-radius: 16px; background: linear-gradient(180deg, #cfd1d4, #dadcdf); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.06); }
+  .grille { position: absolute; top: 42px; width: 96px; height: 470px; background-image: radial-gradient(circle, rgba(0, 0, 0, 0.35) 1.6px, transparent 2px); background-size: 9px 9px; opacity: 0.55; }
+  .base-front {
+    width: 1420px; height: 18px; border-radius: 0 0 14px 14px;
+    transform: translate3d(-710px, -18px, 990px);
+    background: linear-gradient(180deg, #f1f2f3, #a9abae 70%, #7d7f82);
+  }
+  .notch { position: absolute; left: 50%; top: 0; width: 200px; height: 7px; margin-left: -100px; border-radius: 0 0 10px 10px; background: linear-gradient(#8a8c8f, #b9bbbe); }
+
+  /* Books, behind on the left: three cloth hardbacks stacked, spines to camera. */
+  .books { left: 560px; top: 1010px; transform: translateZ(-1050px) rotateY(7deg); }
+  .book .top { transform-origin: 0 0; }
+  .soft { filter: blur(2.6px); }
+  .spine { display: flex; align-items: center; justify-content: space-between; padding: 0 40px; font-family: Serif; letter-spacing: 0.16em; text-transform: uppercase; }
+  .spine b { font-weight: 500; }
+  .book .top { background-image: linear-gradient(90deg, rgba(255,255,255,.08), rgba(0,0,0,.12)) !important; background-blend-mode: soft-light; }
+  .pages { background: repeating-linear-gradient(180deg, #efe6d3 0 2px, #e2d6be 2px 3px); }
+
+  /* Notebook and pen, front right, slightly out of focus. */
+  .note { left: 2260px; top: 1010px; transform: translateZ(260px) rotateY(-14deg) scale3d(0.85, 0.85, 0.85); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="wall"></div>
+  <!-- Light through an arched window, falling on the wall -->
+  <svg class="gobo" viewBox="0 0 860 860">
+    <defs>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+      <radialGradient id="lg" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#fff1d4"/><stop offset="1" stop-color="#e9c99a"/></radialGradient>
+    </defs>
+    <g filter="url(#soft)" transform="translate(150 40) skewX(-12) rotate(-2)" fill="url(#lg)" opacity="0.5">
+      <!-- arched head, split by the mullion -->
+      <path d="M40 300 A 230 230 0 0 1 258 72 L258 300 Z"/>
+      <path d="M282 72 A 230 230 0 0 1 500 300 L282 300 Z"/>
+      <!-- four panes below the transom -->
+      <rect x="40" y="324" width="218" height="220"/>
+      <rect x="282" y="324" width="218" height="220"/>
+      <rect x="40" y="568" width="218" height="240"/>
+      <rect x="282" y="568" width="218" height="240"/>
+    </g>
+  </svg>
+
+  <div class="world">
+    <div class="face desk">
+      <!-- Painted on the desk so they never fight the 3D sorting. Desk-local u = x + 820, v = z + 2240. -->
+      <div class="joint" style="top: 1180px"></div>
+      <div class="joint" style="top: 2380px"></div>
+      <div class="joint" style="top: 3500px"></div>
+      <div class="spill"></div>
+      <div class="sh" style="left: 980px; top: 860px; width: 860px; height: 680px; border-radius: 50%; background: rgba(40, 24, 10, 0.42); filter: blur(28px)"></div>
+      <div class="sh" style="left: 1560px; top: 1880px; width: 1460px; height: 1080px; border-radius: 45%; background: rgba(30, 18, 8, 0.5); filter: blur(50px)"></div>
+      <div class="sh" style="left: 1700px; top: 1560px; width: 1200px; height: 520px; background: rgba(30, 18, 8, 0.32); filter: blur(40px); transform: skewX(-30deg)"></div>
+      <div class="sh" style="left: 1532px; top: 2032px; width: 1156px; height: 806px; border-radius: 26px; background: rgba(22, 13, 5, 0.6); filter: blur(10px)"></div>
+      <div class="sh" style="left: 1540px; top: 2818px; width: 1140px; height: 34px; border-radius: 17px; background: rgba(15, 8, 2, 0.7); filter: blur(5px)"></div>
+      <div class="sh" style="left: 1520px; top: 2800px; width: 1200px; height: 90px; border-radius: 45px; background: rgba(25, 14, 5, 0.35); filter: blur(16px)"></div>
+      <div class="sh" style="left: 2840px; top: 2140px; width: 560px; height: 760px; border-radius: 40%; background: rgba(30, 18, 8, 0.4); filter: blur(30px); transform: rotate(14deg)"></div>
+    </div>
+
+    <!-- Books -->
+    <div class="abs p3 books">
+      <!-- bottom: oxblood cloth -->
+      <div class="abs p3 book" style="transform: translate3d(0, 0, 0)">
+        <div class="face top soft" style="width: 640px; height: 430px; background: #7c1d1a; transform: translate3d(-320px, -64px, -215px) rotateX(90deg)"></div>
+        <div class="face spine soft" style="width: 640px; height: 64px; background: linear-gradient(180deg, #8d2420, #6c1714); color: #d9b878; font-size: 22px; transform: translate3d(-320px, -64px, 215px)"><span>Media &amp; Memory</span><b>II</b></div>
+        <div class="face pages soft" style="width: 430px; height: 58px; transform: translate3d(318px, -61px, 215px) rotateY(90deg)"></div>
+      </div>
+      <!-- middle: oatmeal linen -->
+      <div class="abs p3 book" style="transform: translate3d(18px, -64px, 8px) rotateY(-2deg)">
+        <div class="face top soft" style="width: 600px; height: 410px; background: #c6b797; transform: translate3d(-300px, -46px, -205px) rotateX(90deg)"></div>
+        <div class="face spine soft" style="width: 600px; height: 46px; background: linear-gradient(180deg, #cdbf9f, #b4a584); color: #2c2620; font-size: 18px; transform: translate3d(-300px, -46px, 205px)"><span>A History of the Printed Word</span><b>·</b></div>
+        <div class="face pages soft" style="width: 410px; height: 42px; transform: translate3d(298px, -44px, 205px) rotateY(90deg)"></div>
+      </div>
+      <!-- top: slate -->
+      <div class="abs p3 book" style="transform: translate3d(-14px, -110px, -4px) rotateY(2.5deg)">
+        <div class="face top soft" style="width: 560px; height: 390px; background: #33403f; transform: translate3d(-280px, -56px, -195px) rotateX(90deg)"></div>
+        <div class="face spine soft" style="width: 560px; height: 56px; background: linear-gradient(180deg, #3b4948, #283231); color: #cdbb93; font-size: 20px; transform: translate3d(-280px, -56px, 195px)"><span>Archives</span><b>1840–1990</b></div>
+        <div class="face pages soft" style="width: 390px; height: 52px; transform: translate3d(278px, -54px, 195px) rotateY(90deg)"></div>
+      </div>
+    </div>
+
+    <!-- Laptop -->
+    <div class="abs p3 laptop">
+
+      <div class="face base-top">
+        <div class="grille" style="left: 34px"></div>
+        <div class="grille" style="right: 34px"></div>
+        <div class="well">
+          <div class="row" style="grid-template-columns: repeat(14, 1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="row" style="grid-template-columns: repeat(13, 1fr) 1.5fr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="row" style="grid-template-columns: 1.5fr repeat(13, 1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="row" style="grid-template-columns: 1.8fr repeat(11, 1fr) 1.8fr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="row" style="grid-template-columns: 2.3fr repeat(10, 1fr) 2.3fr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="row" style="grid-template-columns: repeat(3, 1fr) 1.3fr 5.6fr 1.3fr repeat(3, 1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="pad"></div>
+      </div>
+      <div class="face base-front"><div class="notch"></div></div>
+
+      <div class="face lid">
+        <div class="bezel">
+          <div class="screen browser">
+            <div class="toolbar">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="url"><svg viewBox="0 0 11 13"><path d="M2.5 5.5V4a3 3 0 0 1 6 0v1.5" fill="none" stroke="#6b665e" stroke-width="1.4"/><rect x="0.5" y="5.5" width="10" height="7" rx="1.6" fill="#6b665e"/></svg>icahistory.org</div>
+              <div></div>
+            </div>
+            <img src="../.cache/home-laptop.png" alt="">
+          </div>
+          <div class="cam"></div>
+          <div class="chin"></div>
+          <div class="glass"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notebook and pen -->
+    <div class="abs p3 note">
+      <div class="face soft" style="width: 520px; height: 720px; border-radius: 6px 14px 14px 6px; transform: translate3d(-260px, -16px, -360px) rotateX(90deg); background: linear-gradient(90deg, #2c2a27, #383531 50%, #2e2c29); box-shadow: inset 6px 0 0 rgba(0,0,0,0.25)">
+        <div style="position: absolute; top: 0; bottom: 0; right: 54px; width: 16px; background: #141312"></div>
+      </div>
+      <div class="face pages soft" style="width: 512px; height: 16px; transform: translate3d(-256px, -16px, 360px)"></div>
+      <div class="face pages soft" style="width: 720px; height: 16px; transform: translate3d(-258px, -16px, 360px) rotateY(90deg)"></div>
+      <!-- fountain pen lying across -->
+      <div class="face" style="width: 420px; height: 30px; transform: translate3d(-180px, -17px, 70px) rotateX(90deg) rotateZ(-28deg); background: rgba(10, 6, 2, 0.45); filter: blur(6px)"></div>
+      <div class="face soft" style="width: 440px; height: 30px; border-radius: 15px 5px 5px 15px; transform-origin: 0 50%; transform: translate3d(-200px, -48px, 150px) rotateY(28deg); background: linear-gradient(180deg, #b0413a, #8f2a24 30%, #5a1915 70%, #2f0d0b)">
+        <div style="position: absolute; right: 120px; top: 0; bottom: 0; width: 14px; background: linear-gradient(180deg, #8a7a55, #e7d7a8 40%, #8a7a55)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="near"></div>
+  <div class="warm"></div>
+  <div class="grade"></div>
+</div>
+</body>
+</html>

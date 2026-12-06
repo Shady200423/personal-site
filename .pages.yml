@@ -154,8 +154,9 @@ content:
       - { name: methods, label: Methods & tools, type: string, list: true }
       - { name: outcomes, label: Outcomes (only documented results), type: string, list: true }
       - { name: tags, component: tags }
-      - { name: cover, label: Cover image, type: image }
+      - { name: cover, label: Cover image, type: image, description: "Landscape, ideally 16:9 and at least 1600px wide. Shown in black and white; the site crops it to 21:9 and 4:3, so keep the subject in the middle. Also used as the link preview (1200 x 630) when the page is shared." }
       - { name: coverAlt, label: Cover description (alt text), type: string }
+      - { name: coverPortrait, label: Cover, portrait version (optional), type: image, description: "4:5, at least 1200px wide. Used for the homepage preview of featured projects; without it the cover is cropped." }
       - name: gallery
         label: Gallery
         type: object

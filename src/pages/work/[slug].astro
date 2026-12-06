@@ -1,10 +1,12 @@
 ---
 import { render } from "astro:content";
+import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArrowLink from "../../components/ArrowLink.astro";
 import Cover from "../../components/Cover.astro";
 import ProjectTile from "../../components/ProjectTile.astro";
 import { getProjects, formatPeriod, statusLabel, slugify, type Project } from "../../lib/content";
+import { resolveImage } from "../../lib/images";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -30,17 +32,25 @@ const facts = [
   { label: "Type", value: data.kind }
 ].filter((f) => f.value);
 
+// Link preview: the cover cropped to 1200 x 630, in colour. Falls back to the site image.
+const coverImage = resolveImage(data.cover);
+const ogImage =
+  coverImage && typeof coverImage !== "string"
+    ? (await getImage({ src: coverImage, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 })).src
+    : undefined;
+
 const jsonLd = {
   "@type": "CreativeWork",
   name: data.title,
   description: data.summary,
   dateCreated: data.start.toISOString().slice(0, 10),
   creator: { "@id": `${new URL("/", Astro.site).href}#person` },
-  keywords: data.tags.join(", ")
+  keywords: data.tags.join(", "),
+  ...(ogImage && { image: new URL(ogImage, Astro.site).href })
 };
 ---
 
-<BaseLayout title={data.title} description={data.summary} jsonLd={jsonLd}>
+<BaseLayout title={data.title} description={data.summary} image={ogImage} jsonLd={jsonLd}>
   <article>
     <header class="wrap p-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a></nav>
@@ -298,6 +308,12 @@ const jsonLd = {
 
     :global(.p-cover) {
       aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .gallery {
+      grid-template-columns: 1fr;
     }
   }
 </style>

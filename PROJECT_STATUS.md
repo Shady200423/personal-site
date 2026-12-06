@@ -26,6 +26,8 @@ Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`
 - Now: kept as the existing "Now" list on About/Home (Pages CMS → About → Now) rather than a separate page, to keep the site small.
 - Tooling: installed poppler (Homebrew) to read and render PDFs.
 - Address: the site moved from communication-space.vercel.app to **nicola-paonessa.vercel.app** (name in the URL, consistent with the brand). Old host 308-redirects every path to the new one (host rule at the top of `vercel.json` redirects). `site.json` `url`, `astro.config` `site`, `robots.txt`, link checker and CV PDF updated.
+- ICA project images: hero 2560 × 1440 (laptop on an oak desk), 4:5 portrait for the homepage preview (phone flat lay with typed media-history index cards), and two gallery images (three inner pages; screen close-up), all under 200 KB. Every screen is a real screenshot of icahistory.org taken by `npm run mockups`; the scenes are HTML/CSS rendered in headless Chrome (no AI-generated or stock imagery, nothing paid). New optional project field `coverPortrait` (schema, Pages CMS, homepage preview). Project pages now use their cover, cropped to 1200 × 630, as the link preview and JSON-LD image.
+- Found while capturing: on icahistory.org at 393px (iPhone 15/16) the page is 414px wide — the letter-spaced "International Communication Association" label and the hero subtitle run off the right edge. Not fixed here (different repo).
 - OG image: name now in Newsreader and tagline in Instrument Sans, drawn as vector paths from static font instances in `scripts/fonts/` (fontkitten).
 
 ## Architectural decisions

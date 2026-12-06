@@ -8,3 +8,6 @@ private/
 .playwright-cli
 output/
 .claude/settings.local.json
+
+# Mockup render cache (fresh screenshots of live sites)
+scripts/mockups/.cache/

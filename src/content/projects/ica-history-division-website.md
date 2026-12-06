@@ -26,6 +26,16 @@ order: 1
 links:
   - label: icahistory.org
     url: https://icahistory.org
+cover: /src/assets/media/ica-history-hero.jpg
+coverAlt: The homepage of icahistory.org on a laptop, on an oak desk lit by an arched window
+coverPortrait: /src/assets/media/ica-history-portrait.jpg
+gallery:
+  - image: /src/assets/media/ica-history-pages.jpg
+    alt: The Management teams, Awards and Conference pages of icahistory.org in three browser windows
+    caption: "Three inner pages: the management teams, the awards and the 2027 conference in Glasgow. Mockup built from screenshots of the live site (December 2026)."
+  - image: /src/assets/media/ica-history-detail.jpg
+    alt: Close-up of the icahistory.org homepage headline on a laptop screen
+    caption: "The homepage, with the division's name over an image of a library. Mockup built from a screenshot of the live site."
 ---
 
 The Communication History Division is the part of the International Communication Association devoted to the history of media and communication. Like many academic groups, it needed a website that a rotating team of researchers could keep up to date without depending on one technical person.

@@ -110,7 +110,7 @@ const year = (d?: Date) => (d ? d.getUTCFullYear() : "now");
         {
           selected.map((p, i) => (
             <div class="preview" data-preview={i} data-active={i === 0 ? "" : undefined}>
-              <Cover src={p.data.cover} alt="" seed={p.id} sizes="(min-width: 60rem) 40vw, 1px" />
+              <Cover src={p.data.coverPortrait ?? p.data.cover} alt="" seed={p.id} sizes="(min-width: 60rem) 40vw, 1px" />
               <p class="preview-cap">{p.data.summary}</p>
             </div>
           ))

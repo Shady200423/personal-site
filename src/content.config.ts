@@ -68,6 +68,8 @@ const projects = defineCollection({
     tags,
     cover: optionalString,
     coverAlt: z.string().default(""),
+    // Optional 4:5 version of the cover for the homepage preview; without it the cover is cropped.
+    coverPortrait: optionalString,
     gallery: z.array(z.object({ image: z.string(), alt: z.string().default(""), caption: optionalString })).default([]),
     links: z.array(link).default([]),
     featured: z.boolean().default(false),
