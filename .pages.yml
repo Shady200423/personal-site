@@ -156,6 +156,7 @@ content:
       - { name: tags, component: tags }
       - { name: cover, label: Cover image, type: image, description: "Landscape, ideally 16:9 and at least 1600px wide. Shown in black and white; the site crops it to 21:9 and 4:3, so keep the subject in the middle. Also used as the link preview (1200 x 630) when the page is shared." }
       - { name: coverAlt, label: Cover description (alt text), type: string }
+      - { name: coverColour, label: Show the cover in colour on the project page, type: boolean, default: false, description: "Off: black and white, like every photo on the site. Turn on for screenshots or mockups where colour carries the work." }
       - { name: coverPortrait, label: Cover, portrait version (optional), type: image, description: "4:5, at least 1200px wide. Used for the homepage preview of featured projects; without it the cover is cropped." }
       - name: gallery
         label: Gallery
