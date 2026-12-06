@@ -18,12 +18,23 @@ const recent = cv.experience.filter((e) => e.group === "core").slice(0, 5);
     <ArrowLink href="/cv/">View CV</ArrowLink>
     <Fragment slot="art">
       <figure class="collage">
-        <div class="frame tall">
+        <div class="frame print">
           <Picture
             src={portrait}
             alt="Portrait of Nicola Paonessa"
             formats={["avif", "webp"]}
-            widths={[360, 600, 900]}
+            widths={[360, 600, 900, 1200]}
+            sizes="(min-width: 48rem) 30vw, 80vw"
+            class="photo"
+            loading="eager"
+          />
+        </div>
+        <div class="frame detail" aria-hidden="true">
+          <Picture
+            src={portrait}
+            alt=""
+            formats={["avif", "webp"]}
+            widths={[600, 900, 1200]}
             sizes="(min-width: 48rem) 30vw, 80vw"
             class="photo"
             loading="eager"
@@ -93,18 +104,51 @@ const recent = cv.experience.filter((e) => e.group === "core").slice(0, 5);
     margin-left: auto;
   }
 
-  .tall {
+  /* Two prints of the same photograph, cropped differently: a close
+     head-and-shoulders print and a small detail of the eyes. The homepage
+     shows the full frame in an arch, so About gets its own composition. */
+  .print {
     aspect-ratio: 4 / 5;
-    transform: rotate(1.5deg);
+    width: 88%;
+    margin-left: auto;
+    transform: rotate(-1.5deg);
     box-shadow: 0 0 0 10px var(--paper-light);
+  }
+
+  .print :global(img) {
+    transform: scale(1.32);
+    transform-origin: 49% 30%;
+  }
+
+  .detail {
+    position: absolute;
+    left: 0;
+    bottom: -9%;
+    width: 50%;
+    aspect-ratio: 2 / 1;
+    transform: rotate(3deg);
+    box-shadow: 0 0 0 8px var(--paper-light), 0 12px 30px -18px rgb(0 0 0 / 0.45);
+  }
+
+  .detail :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  /* Eyes sit at ~38% of the source height; with a 2:1 cover crop and this
+     scale, an origin near the top edge centres them in the strip. */
+  .detail :global(img) {
+    transform: scale(2.6);
+    transform-origin: 48% 1%;
   }
 
   .scribble {
     position: absolute;
-    left: -30%;
-    bottom: -12%;
-    width: 70%;
+    left: -34%;
+    bottom: 22%;
+    width: 62%;
     color: var(--ink);
+    pointer-events: none;
   }
 
   .story-grid {
@@ -224,6 +268,11 @@ const recent = cv.experience.filter((e) => e.group === "core").slice(0, 5);
 
     .scribble {
       display: none;
+    }
+
+    .detail {
+      bottom: 4%;
+      width: 46%;
     }
   }
 </style>

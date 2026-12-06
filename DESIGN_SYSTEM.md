@@ -50,7 +50,7 @@ Rules: accent appears at most once or twice per screen; never as large text colo
 - **Navigation**: sticky header with blur, underline indicator for the current section, Explore separated by a rule with a search icon; full-screen menu under 56rem (Esc closes, focus returns).
 
 ## Images
-Photographs are shown in black and white (`.photo`: grayscale, +6% contrast). Portrait uses an arch mask on the homepage and a tilted framed print on About. Always give `alt`; decorative plates are `aria-hidden`. Upload covers ≥1600px wide; Astro generates sizes.
+Photographs are shown in black and white (`.photo`: grayscale, +6% contrast). Portrait uses an arch mask on the homepage; About shows two prints of the same photo — a close head-and-shoulders crop and a small eye-level strip — so the pages don't repeat the same image. Always give `alt`; decorative plates are `aria-hidden`. Upload covers ≥1600px wide; Astro generates sizes.
 
 ## Motion
 - One entrance per page: `.rise` with `--i` stagger (90ms). Home adds the orbit line draw (2.4s) and arch unveil.

@@ -44,7 +44,6 @@ const research = defineCollection({
     date,
     abstract: z.string(),
     context: optionalString,
-    language: z.string().default("English"),
     pdf: optionalString,
     tags,
     links: z.array(link).default([]),

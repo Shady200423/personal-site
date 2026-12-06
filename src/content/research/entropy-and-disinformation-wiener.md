@@ -5,7 +5,6 @@ status: completed
 date: 2025-04-15
 abstract: Following Norbert Wiener, entropy — a measure of disorder and uncertainty — tends to grow in complex systems that lack adequate control mechanisms. The essay argues that disinformation on social networks and the opacity of AI systems accelerate informational entropy, which makes the cybernetic case for feedback and regulation newly relevant.
 context: "Course: Classics of Communication (Classici della Comunicazione), USI – Università della Svizzera italiana"
-language: Italian
 pdf: /uploads/papers/entropy-and-disinformation-wiener.pdf
 tags: [Communication theory, Cybernetics, Disinformation, Social media, Artificial Intelligence]
 links:
@@ -23,4 +22,4 @@ Cybernetics studies how complex systems regulate themselves through feedback. Wi
 
 The essay does not claim that cybernetics explains disinformation on its own. It argues that a theoretical framework from the 1940s still offers a useful vocabulary for describing what happens when information flows become hard to regulate.
 
-The full text (11 pages, in Italian) is available as a PDF.
+The full text (11 pages) is available as a PDF.

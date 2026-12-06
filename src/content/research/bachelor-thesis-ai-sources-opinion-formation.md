@@ -5,7 +5,6 @@ status: ongoing
 date: 2026-12-05
 abstract: An experimental bachelor thesis comparing information sources based on generative artificial intelligence with traditional sources, to understand whether — and how — they influence the formation of opinions differently.
 context: Bachelor in Communication, USI – Università della Svizzera italiana
-language: Italian
 tags: [Artificial Intelligence, Public opinion, Media trust, Human–AI interaction]
 ---
 

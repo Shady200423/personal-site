@@ -23,6 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "axe-core": "^4.14.1",
+    "fontkitten": "^1.0.3",
     "typescript": "^6.0.3"
   },
   "engines": {

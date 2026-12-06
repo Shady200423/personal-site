@@ -29,7 +29,6 @@ const jsonLd = {
   headline: data.title,
   abstract: data.abstract,
   datePublished: isoDate(data.date),
-  inLanguage: data.language,
   author: { "@id": `${new URL("/", Astro.site).href}#person` },
   keywords: data.tags.join(", "),
   ...(data.pdf ? { encoding: { "@type": "MediaObject", contentUrl: new URL(data.pdf, Astro.site).href, encodingFormat: "application/pdf" } } : {})
@@ -45,7 +44,6 @@ const jsonLd = {
         <div><dt>Type</dt><dd>{researchTypeLabel(data.type)}</dd></div>
         <div><dt>Status</dt><dd><span class="status" data-status={data.status}>{statusLabel(data.status)}</span></dd></div>
         <div><dt>{data.status === "completed" ? "Date" : "Last updated"}</dt><dd><time datetime={isoDate(data.date)}>{formatDate(data.date)}</time></dd></div>
-        <div><dt>Language</dt><dd>{data.language}</dd></div>
         {data.context && <div class="wide"><dt>Context</dt><dd>{data.context}</dd></div>}
       </dl>
     </header>
@@ -135,7 +133,7 @@ const jsonLd = {
 
   .meta-table {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--ink);
     background: color-mix(in srgb, var(--paper) 85%, transparent);

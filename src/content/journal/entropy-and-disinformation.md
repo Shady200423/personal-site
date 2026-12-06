@@ -43,4 +43,4 @@ By connecting classical communication theory with contemporary digital infrastru
 
 ## Read the full paper
 
-This article is a brief overview of the ideas discussed in the research essay. The full paper explores the relationship between entropy, cybernetics and disinformation in greater depth. It is written in Italian and available in the [research archive](/research/entropy-and-disinformation-wiener/), with a [PDF download](/uploads/papers/entropy-and-disinformation-wiener.pdf).
+This article is a brief overview of the ideas discussed in the research essay. The full paper explores the relationship between entropy, cybernetics and disinformation in greater depth. It is available in the [research archive](/research/entropy-and-disinformation-wiener/), with a [PDF download](/uploads/papers/entropy-and-disinformation-wiener.pdf).

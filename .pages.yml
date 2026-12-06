@@ -121,7 +121,6 @@ content:
       - { name: date, label: Date, type: date, required: true, description: "Completion date, or last update for ongoing work.", options: { format: yyyy-MM-dd } }
       - { name: abstract, label: Abstract, type: text, required: true }
       - { name: context, label: Context, type: string, description: "Course, programme or institution, e.g. Bachelor in Communication, USI." }
-      - { name: language, label: Language of the full text, type: string, default: English }
       - { name: pdf, label: PDF (optional), type: file, options: { media: uploads, extensions: [pdf] } }
       - { name: tags, component: tags }
       - { name: links, component: link }
