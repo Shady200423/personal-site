@@ -311,7 +311,7 @@ const datalist = [...new Set([...tags.map((t) => t[1]), ...research.interests.ma
     color: var(--muted);
     padding-bottom: var(--s-3);
     border-bottom: 1px solid var(--ink);
-    min-height: 2em;
+    min-height: calc(1lh + var(--s-3));
   }
 
   .results :global(.result) {
