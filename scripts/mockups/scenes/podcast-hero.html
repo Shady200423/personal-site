@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Podcast — an illustrative kit (microphone, headphones, interface, notebook) seen from above</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="stills.css">
+<style>
+  /* 2560 x 1440 (16:9), straight down onto a grey felt desk mat. Illustrative: generic gear. */
+  .stage { width: 2560px; height: 1440px; }
+  .felt {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1500px 1000px at 1100px 560px, rgba(255, 240, 220, 0.22), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .18 0 0 0 .55 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .26 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+      linear-gradient(120deg, #a9a49c, #9c978f 55%, #8d8880);
+  }
+  .note { position: absolute; width: 760px; height: 980px; border-radius: 6px 14px 14px 6px; padding: 110px 70px 0 90px;
+    background:
+      repeating-linear-gradient(transparent 0 57px, rgba(110, 130, 160, 0.35) 57px 59px) 0 90px / 100% 59px no-repeat,
+      linear-gradient(170deg, #f8f4ea, #efe8d8);
+    background-size: 100% calc(100% - 140px), 100% 100%; background-position: 0 90px, 0 0;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 22px 28px 36px rgba(30, 24, 18, 0.35), 5px 7px 8px rgba(30, 24, 18, 0.3); }
+  .note .band { position: absolute; top: 0; bottom: 0; right: 60px; width: 26px; background: linear-gradient(90deg, #111, #3a3a3d 40%, #111); box-shadow: 4px 0 6px rgba(0,0,0,.35); }
+  .props { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="felt"></div>
+
+  <div class="note" style="left: 340px; top: 520px; transform: rotate(-9deg)"><div class="scribble" data-w="560" data-lines="13" data-gap="59"></div><div class="band"></div></div>
+  <div class="pencil" style="left: 1010px; top: 1290px; width: 640px; transform: rotate(-16deg); --c: #2c2a27; --d: #111; --l: #222"><div class="sh"></div><div class="bd"></div><div class="end"></div><div class="wd"></div><div class="ld"></div></div>
+
+  <svg class="props" viewBox="0 0 2560 1440">
+    <!-- cables first, under the gear -->
+    <svg class="cables" viewBox="0 0 2560 1440" overflow="visible">
+      <path d="M1815 822 C 1960 800, 2040 900, 2010 700 S 1980 520, 1950 470"/>
+      <path d="M1372 516 C 1440 650, 1600 580, 1650 440 S 1700 330, 1740 322"/>
+      <path d="M2300 360 C 2420 420, 2500 520, 2620 560"/>
+    </svg>
+    <g filter="url(#drop)">
+      <use href="#interface" transform="translate(1700 150) rotate(6)"/>
+      <use href="#headphones" transform="translate(780 500) rotate(-14) scale(.92)"/>
+      <use href="#mic" transform="translate(1160 960) rotate(-12) scale(1.05)"/>
+    </g>
+  </svg>
+
+  <div class="warm"></div>
+  <div class="grade"></div>
+</div>
+<script src="podcast-props.js"></script>
+</body>
+</html>

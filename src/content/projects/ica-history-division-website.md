@@ -30,6 +30,7 @@ cover: /src/assets/media/ica-history-hero.jpg
 coverAlt: The homepage of icahistory.org on a laptop, on an oak desk lit by an arched window
 coverPortrait: /src/assets/media/ica-history-portrait.jpg
 coverColour: true
+coverCaption: "Mockup built from screenshots of the live site (December 2026)."
 gallery:
   - image: /src/assets/media/ica-history-pages.jpg
     alt: The Management teams, Awards and Conference pages of icahistory.org in three browser windows

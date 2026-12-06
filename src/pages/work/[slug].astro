@@ -60,17 +60,20 @@ const jsonLd = {
     </header>
 
     <div class="wrap">
-      <Cover
-        class="p-cover"
-        src={data.cover}
-        alt={data.coverAlt}
-        seed={project.id}
-        tone="dark"
-        bw={!data.coverColour}
-        eager
-        sizes="100vw"
-        widths={[700, 1100, 1600, 2000]}
-      />
+      <figure class="p-figure">
+        <Cover
+          class="p-cover"
+          src={data.cover}
+          alt={data.coverAlt}
+          seed={project.id}
+          tone="dark"
+          bw={!data.coverColour}
+          eager
+          sizes="100vw"
+          widths={[700, 1100, 1600, 2000]}
+        />
+        {data.coverCaption && <figcaption class="meta">{data.coverCaption}</figcaption>}
+      </figure>
     </div>
 
     <div class="wrap p-body">
@@ -198,6 +201,12 @@ const jsonLd = {
 
   .p-head h1 {
     max-width: 18ch;
+  }
+
+  .p-figure {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
   }
 
   :global(.p-cover) {

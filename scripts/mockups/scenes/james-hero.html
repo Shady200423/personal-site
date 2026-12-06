@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JAMES — the 2026 report's AI-use figures printed on a sheet, on a school table</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="stills.css">
+<style>
+  /* 2560 x 1440 (16:9), straight down onto a grey laminate school table.
+     Figures: JAMES-Studie 2026 (ZHAW): young people (12-19, n = 1088) who use AI applications
+     regularly, i.e. at least several times a week: to look for information 22 % (2024) -> 66 %
+     (2026); for entertainment 5 % -> 21 %. */
+  .stage { width: 2560px; height: 1440px; }
+  .table {
+    position: absolute; inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .32 0 0 0 0 .32 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .42 0 0 0 0 .42 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+      linear-gradient(90deg, #c6c9c4, #babdb8 55%, #adb0ab);
+  }
+  .daylight { --m1: 8%; }
+
+  .slope { position: absolute; inset: 0; padding: 78px 92px 64px; font-family: Sans; }
+  .slope .ink { height: 100%; display: flex; flex-direction: column; opacity: 0.92; }
+  .slope h1 { font: 400 78px/1.02 Serif; letter-spacing: -0.02em; margin: 0; }
+  .slope .sub { font-size: 27px; margin-top: 18px; color: #4b4740; }
+  .slope .rule { height: 3px; width: 80px; background: #8f8ff0; margin-top: 28px; }
+  .slope svg { flex: 1; margin-top: 10px; overflow: visible; }
+  .slope .src { font-size: 20px; line-height: 1.5; color: #5d584f; }
+  .slope text { font-family: Sans; fill: #1c1a17; }
+  .slope .num { font-family: Serif; font-size: 56px; letter-spacing: -0.01em; }
+
+  /* Ballpoint pen */
+  .bic { position: absolute; height: 30px; transform-origin: 0 50%; }
+  .bic .sh { position: absolute; inset: 0 0 0 20px; border-radius: 15px; background: rgba(30, 30, 30, 0.4); transform: translate(10px, 13px); filter: blur(7px); }
+  .bic .tube { position: absolute; left: 70px; right: 40px; top: 0; bottom: 0; border-radius: 4px;
+    background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.75) 30%, rgba(255,255,255,.25) 55%, rgba(200,205,210,.4) 80%, rgba(120,125,130,.5)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .bic .refill { position: absolute; left: 90px; right: 80px; top: 12px; height: 6px; border-radius: 3px; background: #1d3f8f; opacity: .85; }
+  .bic .cap { position: absolute; right: 0; width: 120px; top: 0; bottom: 0; border-radius: 4px 14px 14px 4px; background: linear-gradient(180deg, #0f2a66, #2c5ac4 40%, #163a8a 75%, #0b1f4c); }
+  .bic .capclip { position: absolute; right: 20px; width: 150px; top: -4px; height: 12px; border-radius: 6px; background: linear-gradient(180deg, #2c5ac4, #0f2a66); box-shadow: 4px 6px 5px rgba(0,0,0,.3); }
+  .bic .cone { position: absolute; left: 14px; width: 60px; top: 0; bottom: 0; clip-path: polygon(0 42%, 100% 6%, 100% 94%, 0 58%); background: linear-gradient(180deg, rgba(220,225,230,.6), rgba(255,255,255,.9) 40%, rgba(170,175,180,.7)); }
+  .bic .tip { position: absolute; left: 0; width: 18px; top: 11px; height: 8px; border-radius: 4px 0 0 4px; background: linear-gradient(180deg, #888, #eee, #777); }
+
+  /* Phone lying face up with its screen off */
+  .off { position: absolute; width: 360px; height: 744px; }
+  .off .sh { position: absolute; inset: 8px; border-radius: 60px; background: rgba(20, 22, 24, 0.45); transform: translate(18px, 22px); filter: blur(20px); }
+  .off .frame { position: absolute; inset: 0; border-radius: 60px; padding: 5px; background: linear-gradient(135deg, #e3e4e6, #9fa2a6 25%, #d3d5d8 50%, #85888c 80%, #c2c4c7); }
+  .off .glass { position: relative; width: 100%; height: 100%; border-radius: 55px; overflow: hidden;
+    background: linear-gradient(122deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 38.4%), radial-gradient(ellipse at 30% 20%, #141518, #030304 70%); }
+  .off { filter: contrast(1.15); }
+  .off .isl { position: absolute; left: 50%; top: 18px; width: 100px; height: 30px; margin-left: -50px; border-radius: 15px; background: #000; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="table"></div>
+
+  <!-- A second, blank sheet underneath, for depth -->
+  <div class="sheet" style="left: 640px; top: 230px; width: 1420px; height: 1004px; transform: rotate(4deg)"></div>
+
+  <div class="sheet" style="left: 560px; top: 200px; width: 1420px; height: 1004px; transform: rotate(-1.5deg)">
+    <div class="slope"><div class="ink">
+      <h1>Young people who use AI apps regularly</h1>
+      <div class="sub">12- to 19-year-olds in Switzerland, at least several times a week (%)</div>
+      <div class="rule"></div>
+      <svg viewBox="0 0 1236 520" preserveAspectRatio="xMinYMid meet">
+        <!-- y = 470 - v * 6 : 0 % at 470, 70 % at 50 -->
+        <line x1="210" y1="470" x2="210" y2="60" stroke="#1c1a17" stroke-opacity=".25" stroke-width="2"/>
+        <line x1="760" y1="470" x2="760" y2="60" stroke="#1c1a17" stroke-opacity=".25" stroke-width="2"/>
+        <text x="210" y="510" text-anchor="middle" font-size="28" font-weight="600">2024</text>
+        <text x="760" y="510" text-anchor="middle" font-size="28" font-weight="600">2026</text>
+
+        <line x1="210" y1="338" x2="760" y2="74" stroke="#1c1a17" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="210" cy="338" r="13" fill="#1c1a17"/><circle cx="760" cy="74" r="13" fill="#1c1a17"/>
+        <text class="num" x="180" y="357" text-anchor="end">22%</text>
+        <text class="num" x="796" y="94">66%</text>
+        <text x="938" y="86" font-size="27">to look things up</text>
+
+        <line x1="210" y1="440" x2="760" y2="344" stroke="#1c1a17" stroke-width="7" stroke-linecap="round" stroke-opacity=".55"/>
+        <circle cx="210" cy="440" r="13" fill="#1c1a17" fill-opacity=".55"/><circle cx="760" cy="344" r="13" fill="#1c1a17" fill-opacity=".55"/>
+        <text class="num" x="180" y="459" text-anchor="end" fill-opacity=".6">5%</text>
+        <text class="num" x="796" y="364" fill-opacity=".6">21%</text>
+        <text x="938" y="356" font-size="27" fill-opacity=".7">for entertainment</text>
+      </svg>
+      <div class="src">Source: JAMES study 2026, ZHAW Media Psychology. Survey of 1,088 young people aged 12 to 19 in Switzerland.</div>
+    </div></div>
+  </div>
+
+  <div class="bic" style="left: 1900px; top: 1130px; width: 640px; transform: rotate(-28deg)"><div class="sh"></div><div class="tube"></div><div class="refill"></div><div class="cone"></div><div class="tip"></div><div class="cap"></div><div class="capclip"></div></div>
+  <!-- A phone, screen off -->
+  <div class="off" style="left: 150px; top: 520px; transform: rotate(14deg)"><div class="sh"></div><div class="frame"><div class="glass"><div class="isl"></div></div></div></div>
+
+  <div class="daylight"></div>
+  <div class="cool"></div>
+  <div class="grade"></div>
+</div>
+</body>
+</html>

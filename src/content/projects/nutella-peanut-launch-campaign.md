@@ -14,6 +14,10 @@ methods:
   - Social and community activation
 tags: [Advertising, Campaign strategy, Creative concept, Social media, Brand strategy]
 order: 3
+cover: /src/assets/media/nutella-peanut-hero.jpg
+coverAlt: "Pencil storyboard sketches of the spot's five scenes and its 9:16 cuts, headed “Inventa meno. Inventa meglio.”, on a wooden desk"
+coverColour: true
+coverCaption: "Illustration of the spot's scenes, redrawn for this page from the creative concept. It is not the group's own storyboard and carries no brand marks."
 ---
 
 This was a group project for the course Pubblicità (Advertising) at USI. Our brief was to plan the Italian launch of Nutella Peanut, a new variant that combines the hazelnut spread with roasted peanuts. It is a student exercise: the campaign was not commissioned by Ferrero and the group has no affiliation with the brand.

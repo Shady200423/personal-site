@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Communication Space — homepage, Journal and Explore on three phones, seen from above</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* 1600 x 1200 (4:3), straight down onto a sheet of warm paper. Same light as the hero:
+     sun through blinds from the top right, shadows down and to the left. */
+  .stage { width: 1600px; height: 1200px; }
+  .paper {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1100px 800px at 1150px 300px, rgba(255, 246, 228, 0.5), transparent 70%),
+      linear-gradient(160deg, #ded7cb, #d3cbbd 60%, #c8bfaf);
+  }
+  .paper::after {
+    content: ""; position: absolute; inset: 0; opacity: 0.4; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .015' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .56 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+  .slot { position: absolute; width: 564px; height: 1166px; transform-origin: 0 0; }
+  .slot .sh1 { position: absolute; inset: 10px; border-radius: 92px; background: rgba(40, 28, 14, 0.42); transform: translate(-34px, 38px); filter: blur(30px); }
+  .slot .sh2 { position: absolute; inset: 4px; border-radius: 92px; background: rgba(30, 20, 8, 0.5); transform: translate(-8px, 10px); filter: blur(7px); }
+  .slot .iphone { left: 0; top: 0; }
+  .blinds { position: absolute; inset: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="paper"></div>
+
+  <div class="slot" style="left: 110px; top: 150px; transform: rotate(-3deg) scale(0.78)"><div class="sh1"></div><div class="sh2"></div><div class="iphone" data-src="../.cache/cs-home-430.png" data-url="nicola-paonessa.vercel.app"></div></div>
+  <div class="slot" style="left: 590px; top: 80px; transform: rotate(1.5deg) scale(0.78)"><div class="sh1"></div><div class="sh2"></div><div class="iphone" data-src="../.cache/cs-journal-430.png" data-url="nicola-paonessa.vercel.app" data-time="10:31"></div></div>
+  <div class="slot" style="left: 1060px; top: 200px; transform: rotate(-1deg) scale(0.78)"><div class="sh1"></div><div class="sh2"></div><div class="iphone" data-src="../.cache/cs-explore-430.png" data-url="nicola-paonessa.vercel.app" data-time="10:33"></div></div>
+
+  <!-- Blinds: shade between the slats, warm light in them -->
+  <svg class="blinds" viewBox="0 0 1600 1200">
+    <defs>
+      <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="edge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="80"/></filter>
+      <pattern id="slats" width="1600" height="86" patternUnits="userSpaceOnUse"><rect width="1600" height="52" fill="#fff"/></pattern>
+      <mask id="frame"><rect x="250" y="-400" width="1700" height="1500" fill="#fff" filter="url(#edge)" transform="rotate(-24 1100 400)"/></mask>
+      <g id="light"><rect x="-800" y="-800" width="3200" height="2800" fill="url(#slats)" filter="url(#soft)" transform="rotate(-24 800 600)"/></g>
+    </defs>
+    <g mask="url(#frame)">
+      <use href="#light" fill="#fff" opacity="0.32" style="mix-blend-mode: screen"/>
+    </g>
+  </svg>
+
+  <div class="warm"></div>
+  <div class="grade"></div>
+</div>
+<script src="common.js"></script>
+</body>
+</html>

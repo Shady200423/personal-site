@@ -72,6 +72,8 @@ const projects = defineCollection({
     coverPortrait: optionalString,
     // Covers are black and white like every photo on the site; true shows this project's cover in colour on its page.
     coverColour: z.boolean().default(false),
+    // Shown under the cover on the project page: says what the image is (a mockup, an illustration, a chart and its source).
+    coverCaption: optionalString,
     gallery: z.array(z.object({ image: z.string(), alt: z.string().default(""), caption: optionalString })).default([]),
     links: z.array(link).default([]),
     featured: z.boolean().default(false),

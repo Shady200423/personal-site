@@ -21,6 +21,11 @@ outcomes:
 tags: [Artificial Intelligence, Teaching, Prompt engineering, Strategic communication]
 featured: true
 order: 2
+cover: /src/assets/media/digicamp-hero.jpg
+coverAlt: "The module's title slide, “AI e Comunicazione: Dalla strategia al prompt”, DigiCamp, projected in an empty, darkened lecture room"
+coverPortrait: /src/assets/media/digicamp-portrait.jpg
+coverColour: true
+coverCaption: "Mockup: the module's real title slide, projected in an illustrated lecture room. There are no photos of the lessons."
 ---
 
 DigiCamp is a USI initiative on digital skills. Between January and May 2026 I conceived, designed and taught a module called **AI and Communication: From Strategy to Prompt**.

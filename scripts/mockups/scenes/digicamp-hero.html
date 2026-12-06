@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DigiCamp — the module's title slide projected in an empty, darkened lecture room</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="digicamp-room.css">
+<style>
+  /* 2560 x 1440 (16:9), from the back of the room. One-point perspective, vanishing point
+     at 1280 x 700. The only light is the projector. Keep the screen inside x 460-2100. */
+  .stage { width: 2560px; height: 1440px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="shell" viewBox="0 0 2560 1440">
+    <defs>
+      <radialGradient id="spill" cx="1280" cy="610" r="1300" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#5a4d7c"/><stop offset="0.45" stop-color="#2a2535"/><stop offset="1" stop-color="#121117"/>
+      </radialGradient>
+      <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a0e"/><stop offset="1" stop-color="#1b1922"/></linearGradient>
+      <linearGradient id="lw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0c10"/><stop offset="1" stop-color="#211d2a"/></linearGradient>
+      <linearGradient id="rw" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0d0c10"/><stop offset="1" stop-color="#211d2a"/></linearGradient>
+    </defs>
+    <!-- front wall, ceiling, side walls -->
+    <rect x="0" y="0" width="2560" height="1440" fill="url(#spill)"/>
+    <polygon points="0,0 2560,0 2180,130 380,130" fill="url(#ceil)"/>
+    <polygon points="0,0 380,130 380,1100 0,1440" fill="url(#lw)"/>
+    <polygon points="2560,0 2180,130 2180,1100 2560,1440" fill="url(#rw)"/>
+    <!-- closed blinds on the left wall -->
+    <g opacity="0.5" stroke="#2c2836" stroke-width="3">
+      <line x1="40" y1="190" x2="270" y2="250"/><line x1="40" y1="230" x2="270" y2="286"/><line x1="40" y1="270" x2="270" y2="322"/>
+      <line x1="40" y1="310" x2="270" y2="358"/><line x1="40" y1="350" x2="270" y2="394"/><line x1="40" y1="390" x2="270" y2="430"/>
+      <line x1="40" y1="430" x2="270" y2="466"/><line x1="40" y1="470" x2="270" y2="502"/><line x1="40" y1="510" x2="270" y2="538"/>
+      <line x1="40" y1="550" x2="270" y2="574"/><line x1="40" y1="590" x2="270" y2="610"/><line x1="40" y1="630" x2="270" y2="646"/>
+    </g>
+    <!-- ceiling light panels, switched off -->
+    <g fill="#1d1b23"><polygon points="900,22 1660,22 1630,56 930,56"/><polygon points="420,58 760,58 790,84 470,84" opacity=".7"/><polygon points="1800,58 2140,58 2090,84 1770,84" opacity=".7"/></g>
+  </svg>
+
+  <!-- Projection screen with the real title slide -->
+  <div class="case" style="left: 608px; top: 196px; width: 1344px"></div>
+  <div class="screen" style="left: 628px; top: 220px; width: 1304px; height: 742px">
+    <img class="glow" src="../assets/digicamp-slide-01.jpg" alt="">
+    <div class="surface"><img src="../assets/digicamp-slide-01.jpg" alt=""><div class="hot"></div></div>
+  </div>
+
+  <!-- Projector on the ceiling and its beam -->
+  <svg class="beam" viewBox="0 0 2560 1440">
+    <defs>
+      <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="1280" y1="96" x2="1280" y2="700"><stop offset="0" stop-color="#e9e0ff" stop-opacity=".55"/><stop offset="1" stop-color="#cbbcff" stop-opacity="0"/></linearGradient>
+      <filter id="dust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .02" numOctaves="3" seed="6"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.45"/></filter>
+      <filter id="b"><feGaussianBlur stdDeviation="10"/></filter>
+      <clipPath id="cone"><polygon points="1280,104 628,220 628,962 1932,962 1932,220"/></clipPath>
+    </defs>
+    <g clip-path="url(#cone)" filter="url(#b)">
+      <polygon points="1280,104 628,220 628,962 1932,962 1932,220" fill="url(#bg)" opacity=".5"/>
+      <rect x="0" y="0" width="2560" height="1440" filter="url(#dust)" opacity=".10"/>
+    </g>
+  </svg>
+  <div class="projector" style="left: 1150px; top: 60px"><i class="pole"></i><i class="box"></i><i class="led"></i></div>
+
+  <!-- Lectern at the front left, laptop lid turned towards the speaker's side -->
+  <div class="lectern" style="left: 2000px; top: 800px; transform: scale(0.72); transform-origin: 0 0"><i class="lid"></i><i class="top"></i><i class="front"></i></div>
+
+  <!-- Rows of desks and chairs stepping down towards the screen -->
+  <div class="rows" data-horizon="640" data-cx="1280" data-spread="1750" data-bottom="1440" data-ys="1000,1036,1082,1142,1222,1330,1480"></div>
+
+  <div class="dark"></div>
+  <div class="grade"></div>
+</div>
+<script src="digicamp-room.js"></script>
+</body>
+</html>

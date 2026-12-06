@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DigiCamp — portrait: the title slide over rows of empty seats</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="digicamp-room.css">
+<style>
+  /* 1600 x 2000 (4:5) for the homepage preview: same room, seen from a higher seat, so more
+     rows of desks show below the screen. */
+  .stage { width: 1600px; height: 2000px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="shell" viewBox="0 0 1600 2000">
+    <defs>
+      <radialGradient id="spill" cx="800" cy="720" r="1200" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#5a4d7c"/><stop offset="0.45" stop-color="#2a2535"/><stop offset="1" stop-color="#121117"/>
+      </radialGradient>
+      <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a0e"/><stop offset="1" stop-color="#1b1922"/></linearGradient>
+      <linearGradient id="lw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0c10"/><stop offset="1" stop-color="#211d2a"/></linearGradient>
+      <linearGradient id="rw" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0d0c10"/><stop offset="1" stop-color="#211d2a"/></linearGradient>
+    </defs>
+    <rect x="0" y="0" width="1600" height="2000" fill="url(#spill)"/>
+    <polygon points="0,0 1600,0 1470,250 130,250" fill="url(#ceil)"/>
+    <polygon points="0,0 130,250 130,1250 0,1500" fill="url(#lw)"/>
+    <polygon points="1600,0 1470,250 1470,1250 1600,1500" fill="url(#rw)"/>
+    <g fill="#1d1b23"><polygon points="520,120 1080,120 1050,170 550,170"/></g>
+  </svg>
+
+  <div class="case" style="left: 180px; top: 336px; width: 1240px"></div>
+  <div class="screen" style="left: 200px; top: 360px; width: 1200px; height: 683px">
+    <img class="glow" src="../assets/digicamp-slide-01.jpg" alt="">
+    <div class="surface"><img src="../assets/digicamp-slide-01.jpg" alt=""><div class="hot"></div></div>
+  </div>
+
+  <svg class="beam" viewBox="0 0 1600 2000">
+    <defs>
+      <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="800" y1="230" x2="800" y2="800"><stop offset="0" stop-color="#e9e0ff" stop-opacity=".55"/><stop offset="1" stop-color="#cbbcff" stop-opacity="0"/></linearGradient>
+      <filter id="dust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .02" numOctaves="3" seed="6"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.45"/></filter>
+      <filter id="b"><feGaussianBlur stdDeviation="10"/></filter>
+      <clipPath id="cone"><polygon points="800,236 200,360 200,1043 1400,1043 1400,360"/></clipPath>
+    </defs>
+    <g clip-path="url(#cone)" filter="url(#b)">
+      <polygon points="800,236 200,360 200,1043 1400,1043 1400,360" fill="url(#bg)" opacity=".5"/>
+      <rect x="0" y="0" width="1600" height="2000" filter="url(#dust)" opacity=".10"/>
+    </g>
+  </svg>
+  <div class="projector" style="left: 670px; top: 190px"><i class="pole"></i><i class="box"></i><i class="led"></i></div>
+
+  <div class="rows" data-horizon="820" data-cx="800" data-spread="2100" data-bottom="2000" data-ys="1110,1150,1200,1262,1340,1440,1570,1740,1960"></div>
+
+  <div class="dark"></div>
+  <div class="grade"></div>
+</div>
+<script src="digicamp-room.js"></script>
+</body>
+</html>

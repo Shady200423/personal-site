@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MIKE — the study's phone-ownership figures on a clipboard, on a school desk</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="stills.css">
+<link rel="stylesheet" href="mike-chart.css">
+<style>
+  /* 2560 x 1440 (16:9), straight down onto a school desk. Keep the chart inside x 460-2100. */
+  .stage { width: 2560px; height: 1440px; }
+  .daylight { --m1: 6%; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="birch"></div>
+
+  <div class="clipboard" style="left: 560px; top: 170px; width: 1400px; height: 1110px; transform: rotate(-2.5deg)">
+    <div class="sheet" style="left: 60px; top: 86px; width: 1280px; height: 980px">
+      <div class="chart" style="font-size: 25px"></div>
+    </div>
+    <div class="clip"><div class="plate"></div><div class="lever"></div><div class="rivet" style="left: 70px"></div><div class="rivet" style="right: 70px"></div></div>
+  </div>
+
+  <!-- Coloured pencils, at hand for the drawing tasks -->
+  <div class="pencil" style="left: 1960px; top: 880px; width: 700px; transform: rotate(-58deg); --c: #c23a2e; --d: #7c1f16; --l: #a32a20"><div class="sh"></div><div class="bd"></div><div class="end"></div><div class="wd"></div><div class="ld"></div></div>
+  <div class="pencil" style="left: 2030px; top: 960px; width: 700px; transform: rotate(-52deg); --c: #e2b42a; --d: #9a7410; --l: #c99a10"><div class="sh"></div><div class="bd"></div><div class="end"></div><div class="wd"></div><div class="ld"></div></div>
+  <div class="pencil" style="left: 2100px; top: 1040px; width: 700px; transform: rotate(-47deg); --c: #2f5ea6; --d: #183660; --l: #23488a"><div class="sh"></div><div class="bd"></div><div class="end"></div><div class="wd"></div><div class="ld"></div></div>
+  <div class="pencil" style="left: 340px; top: 1180px; width: 760px; transform: rotate(8deg); --c: #2c2a27; --d: #111; --l: #222"><div class="sh"></div><div class="bd"></div><div class="end"></div><div class="wd"></div><div class="ld"></div></div>
+
+  <div class="daylight"></div>
+  <div class="cool"></div>
+  <div class="grade"></div>
+</div>
+<script src="mike-chart.js"></script>
+</body>
+</html>

@@ -23,6 +23,11 @@ order: 3
 links:
   - label: About the MIKE study (ZHAW)
     url: https://www.zhaw.ch/psychologie/mike
+cover: /src/assets/media/mike-study-hero.jpg
+coverAlt: "Bar chart on a clipboard: children in Switzerland who own a mobile phone, 20% at 6 to 7, 34% at 8 to 9, 60% at 10 to 11 and 79% at 12 to 13 years old, from the MIKE study 2021"
+coverPortrait: /src/assets/media/mike-study-portrait.jpg
+coverColour: true
+coverCaption: "Figures from the 2021 report of the MIKE study (ZHAW; 1,047 children aged 6 to 13), redrawn for this page. They are not data from my own fieldwork."
 ---
 
 MIKE — *Medien, Interaktion, Kinder, Eltern* — is a Swiss study of how children between six and twelve use media. I worked on the Italian-speaking part of the field work as a student assistant at USI.

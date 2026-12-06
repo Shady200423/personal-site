@@ -158,6 +158,7 @@ content:
       - { name: coverAlt, label: Cover description (alt text), type: string }
       - { name: coverColour, label: Show the cover in colour on the project page, type: boolean, default: false, description: "Off: black and white, like every photo on the site. Turn on for screenshots or mockups where colour carries the work." }
       - { name: coverPortrait, label: Cover, portrait version (optional), type: image, description: "4:5, at least 1200px wide. Used for the homepage preview of featured projects; without it the cover is cropped." }
+      - { name: coverCaption, label: Cover caption (optional), type: string, description: "Shown under the cover on the project page. Say what the image is when it is not a photo of the work: a mockup, an illustration, or a chart and its source." }
       - name: gallery
         label: Gallery
         type: object

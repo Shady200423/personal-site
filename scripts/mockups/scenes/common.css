@@ -24,3 +24,21 @@ html, body { margin: 0; background: #000; }
 .url { display: flex; align-items: center; gap: calc(8px * var(--u)); height: calc(30px * var(--u)); padding: 0 calc(90px * var(--u)); border-radius: calc(8px * var(--u)); background: #e9e5de; font: 500 calc(14px * var(--u)) Sans; color: #3a3631; letter-spacing: 0.01em; }
 .url svg { width: calc(11px * var(--u)); height: calc(13px * var(--u)); }
 .browser > img { display: block; width: 100%; flex: 1; object-fit: cover; object-position: top; }
+
+/* Phone, built by common.js from <div class="iphone" data-src="…" data-url="…">. 564 x 1166 at
+   scale 1; size it with transform. The page image is a 430 x 796 capture at DPR 3. */
+.iphone { position: absolute; width: 564px; height: 1166px; transform-origin: 0 0; }
+.iphone .ph-body { position: absolute; inset: 0; border-radius: 92px; padding: 6px;
+  background: linear-gradient(135deg, #e9e7e3, #a8a6a2 22%, #d6d4cf 50%, #8d8b87 78%, #c8c6c1); }
+.iphone .ph-glass { position: relative; width: 100%; height: 100%; border-radius: 86px; background: #050505; padding: 18px; }
+.iphone .ph-screen { position: relative; width: 516px; height: 1118px; border-radius: 70px; overflow: hidden; background: #fbfaf7; display: flex; flex-direction: column; }
+.iphone .ph-status { flex: none; height: 65px; display: flex; align-items: center; justify-content: space-between; padding: 6px 52px 0 64px; font: 600 25px Sans; color: #1a1816; background: var(--ph-top, #fdfcf9); }
+.iphone .ph-status svg { height: 18px; }
+.iphone .ph-island { position: absolute; left: 50%; top: 13px; width: 151px; height: 44px; margin-left: -75px; border-radius: 22px; background: #000; }
+.iphone .ph-page { flex: none; width: 516px; height: 955px; display: block; }
+.iphone .ph-bar { flex: none; height: 98px; background: #f4f2ee; border-top: 1px solid #e3dfd8; display: flex; flex-direction: column; align-items: center; padding-top: 12px; }
+.iphone .ph-url { height: 46px; padding: 0 60px; border-radius: 14px; background: #e6e2da; display: flex; align-items: center; gap: 10px; font: 500 21px Sans; color: #34302b; }
+.iphone .ph-home { width: 161px; height: 6px; border-radius: 3px; background: #1a1816; margin-top: 22px; }
+.iphone .ph-sheen { position: absolute; inset: 0; border-radius: 86px; pointer-events: none;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 34%, rgba(255, 255, 255, 0) 34.3%); }
+.iphone .ph-btn { position: absolute; width: 8px; border-radius: 3px; background: linear-gradient(90deg, #8d8b87, #d6d4cf); }

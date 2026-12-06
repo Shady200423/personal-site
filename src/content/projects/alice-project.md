@@ -17,6 +17,10 @@ methods:
   - Data organisation
 tags: [Field research, Media research]
 order: 5
+cover: /src/assets/media/alice-project-hero.jpg
+coverAlt: "Blank answer sheets with rating scales and a row of sharpened pencils on a school desk"
+coverColour: true
+coverCaption: "Illustration: blank sheets, not the ALICE questionnaire."
 ---
 
 Between April and September 2026 I supported the ALICE research team at USI in the field. My work consisted of administering structured questionnaires in schools, collecting the data during research sessions and carrying out a first organisation of it for the team.

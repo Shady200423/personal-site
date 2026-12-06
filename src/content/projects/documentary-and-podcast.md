@@ -20,6 +20,11 @@ links:
     url: /research/black-holes-podcast-and-documentary/
 featured: true
 order: 6
+cover: /src/assets/media/documentary-podcast-hero.jpg
+coverAlt: "A microphone, closed headphones, a two-channel audio interface and a notebook on a grey felt desk mat, seen from above"
+coverPortrait: /src/assets/media/documentary-podcast-portrait.jpg
+coverColour: true
+coverCaption: "Illustration of a podcast kit, not the equipment we used for the project."
 ---
 
 This was a year-long university project at USI, from September 2025 to June 2026, in which I was the group leader. The group produced two pieces: a short documentary of about five minutes and a podcast episode of eight to ten minutes.

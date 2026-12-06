@@ -1,0 +1,14 @@
+/* The MIKE chart as printed on the sheet. Sized in em: set font-size on .chart.
+   Figures: MIKE-Studie 2021, ZHAW, Abbildung 17 "Gerätebesitz nach Alter" (N = 1047). */
+.chart { position: absolute; inset: 0; padding: 3.2em 3.4em 2.6em; font-family: Sans; }
+.chart .ink { height: 100%; display: flex; flex-direction: column; }
+.chart h1 { font: 400 3.1em/1.02 Serif; letter-spacing: -0.02em; margin: 0; }
+.chart .sub { font-size: 1.05em; margin-top: 0.7em; color: #4b4740; }
+.chart .rule { height: 3px; width: 3.2em; background: #8f8ff0; margin-top: 1.1em; }
+.chart .plot { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6em; align-items: end; margin-top: 1.4em; border-bottom: 2px solid #1c1a17; position: relative; }
+.chart .col { display: flex; flex-direction: column; align-items: stretch; height: 100%; justify-content: flex-end; position: relative; }
+.chart .val { font: 400 2.2em/1 Serif; margin-bottom: 0.25em; letter-spacing: -0.01em; }
+.chart .bar { background: #1c1a17; }
+.chart .ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6em; margin-top: 0.6em; font-size: 1.05em; }
+.chart .ages span { font-weight: 600; }
+.chart .src { margin-top: 1.6em; font-size: 0.78em; line-height: 1.5; color: #5d584f; }
