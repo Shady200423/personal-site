@@ -16,7 +16,7 @@ Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`
 
 ## 6 Dec 2026 — follow-up
 - Research: removed the "language" field everywhere (site is English only: schema, CMS, research page, entries, journal mention).
-- Research: added two course papers from Nicola's .docx files — "Misinformation and disinformation in the age of surveillance capitalism" and "Artificial intelligence, media and democracy: a case study of Pol.is in Taiwan". Pages carry the abstract and a summary of each section, no full text or PDF yet (see Outstanding). **Date set to 6 Dec 2026 (the day the files were shared) and context to "Course paper, USI": Nicola should set the real submission date and course name.**
+- Research: added two course papers from Nicola's .docx files — "Misinformation and disinformation in the age of surveillance capitalism" and "Artificial intelligence, media and democracy: a case study of Pol.is in Taiwan". Pages carry the original abstract and full text with references, plus a typeset PDF (Newsreader, A4, printed with headless Chrome). At Nicola's request the "Declaration on the Use of AI Assistance" is left out of both the web text and the PDFs. **Date set to 6 Dec 2026 (the day the files were shared) and context to "Course paper, USI": Nicola should set the real submission date and course name.**
 - About: new two-print composition of the existing portrait (no new photo exists; none was generated).
 - Explore: the "No results" block showed under every result list (`display: grid` overrode `hidden`); added a global `[hidden] { display: none !important }`. This also caused a 0.31 layout shift on desktop; the status line now reserves its height.
 - Lighthouse 12 on production (PageSpeed API quota was exhausted): Home, About, a research page and Explore score 100 for accessibility, best practices and SEO; performance 96–100 except Home on mobile (81–100 between runs, from the intro animation) and Explore on desktop (84, the layout shift fixed above). LCP 1.8–2.6 s on mobile, 0.4 s on desktop.
@@ -54,6 +54,5 @@ See the latest entry below; update it after each deploy.
 - **Content to review** (written from the CV; Nicola should check tone and details): About story, project case studies, "Why Communication Space" note, research interest notes.
 - **Not included** (not in the CV): "Swiss Fan Worlds and Social Exclusion", "ITA Network", "The Cost of Making It", Vibe Coding project, older coursework titles. Add via CMS if wanted.
 - **Public CV PDF**: none yet — the existing CV contains phone, address and birth date. Upload a redacted PDF to `cvPdf` in Site settings to show a download button.
-- **Papers' full text**: both .docx papers end with an AI-use declaration that mentions a specific learning disability. Publish the full text or a PDF only if Nicola decides to; the summary pages work without it.
 - **Photography**: only the portrait and the Project Omnia artwork are real images. Add project photos through the CMS covers/gallery.
 - Vercel Analytics requires Web Analytics to be enabled in the Vercel dashboard.
