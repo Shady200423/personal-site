@@ -25,6 +25,7 @@ Complete redesign and rebuild delivered on `main` of `Shady200423/personal-site`
 - CV: public PDF at `/uploads/nicola-paonessa-cv.pdf` (2 pages A4), generated from `src/data/cv.json` + `site.json` by `npm run cv:pdf` (headless Chrome). Contains only the public email, site URL and LinkedIn. **Not rebuilt automatically**: after editing the CV in Pages CMS, run `npm run cv:pdf` locally and commit, or the PDF falls behind the web page.
 - Now: kept as the existing "Now" list on About/Home (Pages CMS → About → Now) rather than a separate page, to keep the site small.
 - Tooling: installed poppler (Homebrew) to read and render PDFs.
+- Address: the site moved from communication-space.vercel.app to **nicola-paonessa.vercel.app** (name in the URL, consistent with the brand). Old host 308-redirects every path to the new one (host rule at the top of `vercel.json` redirects). `site.json` `url`, `astro.config` `site`, `robots.txt`, link checker and CV PDF updated.
 - OG image: name now in Newsreader and tagline in Instrument Sans, drawn as vector paths from static font instances in `scripts/fonts/` (fontkitten).
 
 ## Architectural decisions
@@ -59,6 +60,6 @@ See the latest entry below; update it after each deploy.
 - **Pages CMS**: needs a one-time sign-in by Nicola at app.pagescms.org (GitHub OAuth) to install the app on the repo; then test an edit end-to-end in the UI.
 - **Content to review** (written from the CV; Nicola should check tone and details): About story, project case studies, "Why Communication Space" note, research interest notes.
 - **Not included** (not in the CV): "Swiss Fan Worlds and Social Exclusion", "ITA Network", "The Cost of Making It", Vibe Coding project, older coursework titles. Add via CMS if wanted.
-- **Domain**: nicolapaonessa.com is available (Vercel price 6 Dec 2026: $11.90/year; nicolapaonessa.ch $17.99/year). Not bought — Nicola's decision. After purchase: add it in Vercel → Domains, update `url` in `site.json`, `astro.config` `site`, and regenerate the OG image/CV.
+- **Domain**: nicolapaonessa.com is available (Vercel price 6 Dec 2026: $11.90/year; nicolapaonessa.ch $17.99/year). Not bought — Nicola's decision. After purchase: add it in Vercel → Domains, redirect nicola-paonessa.vercel.app to it, update `url` in `site.json`, `astro.config` `site`, `robots.txt`, `scripts/check-links.mjs`, the host rule in `vercel.json`, and run `npm run cv:pdf`.
 - **Photography**: only the portrait and the Project Omnia artwork are real images. Add project photos through the CMS covers/gallery.
 - Vercel Analytics requires Web Analytics to be enabled in the Vercel dashboard.

@@ -27,7 +27,7 @@ for (const page of pages) {
     for (const raw of url.split(",").map((s) => s.trim().split(" ")[0])) {
       if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("data:")) continue;
       if (/^https?:\/\//.test(raw)) {
-        if (!raw.includes("communication-space.vercel.app")) external.add(raw);
+        if (!raw.includes("nicola-paonessa.vercel.app")) external.add(raw);
         continue;
       }
       if (!raw.startsWith("/")) continue; // relative query links like ?tag=

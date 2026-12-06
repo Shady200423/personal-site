@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: process.env.SITE ?? "https://communication-space.vercel.app",
+  site: process.env.SITE ?? "https://nicola-paonessa.vercel.app",
   trailingSlash: "always",
   prefetch: { prefetchAll: false, defaultStrategy: "hover" },
   integrations: [

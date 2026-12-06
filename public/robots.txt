@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://communication-space.vercel.app/sitemap-index.xml
+Sitemap: https://nicola-paonessa.vercel.app/sitemap-index.xml

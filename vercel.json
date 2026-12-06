@@ -6,6 +6,12 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "communication-space.vercel.app" }],
+      "destination": "https://nicola-paonessa.vercel.app/:path",
+      "permanent": true
+    },
+    {
       "source": "/:lang(en|it)/blog/entropy-information-misinformation/",
       "destination": "/journal/entropy-and-disinformation/",
       "permanent": true
