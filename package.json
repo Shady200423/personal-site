@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs",
     "test": "astro check && astro build && node scripts/check-links.mjs",
     "astro": "astro"
   },

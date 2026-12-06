@@ -4,6 +4,7 @@ type: essay
 status: completed
 date: 2026-02-01
 abstract: "A critical analysis of two audiovisual products on the same subject, black holes, told in two formats: the episode “Dr. Brenna Mockler — When Black Holes Get Hungry” of The Astrophysics Podcast and the episode “A Sky Full of Ghosts” of Cosmos: A Spacetime Odyssey. Through a personal viewing and listening diary, an analysis of narrative style, voice, editing and ethics, and interviews with two other communication students, the essay compares how each format builds attention, credibility and its pact of truthfulness with the audience."
+pdf: /uploads/papers/black-holes-podcast-and-documentary.pdf
 context: "Part 1 of the documentary and podcast project, Bachelor in Communication, USI – Università della Svizzera italiana"
 tags: [Audiovisual, Podcast, Documentary, Science communication, Storytelling]
 links:
@@ -32,3 +33,5 @@ The interviews confirmed some shared reactions: high trust in the podcast's gues
 ## What I took from it
 
 Audio relies on the listener's imagination and participation; audiovisual guides perception and emotion more directly. The exercise did not change my media habits radically, but it gave me words for dynamics I had noticed intuitively. It also left me with a question I would like to research: how short-form video and endless scrolling have changed attention and the way people choose what to watch.
+
+The full text is available as a PDF in the original Italian. To protect the two interviewees' privacy, their names are replaced with “A” and “B” and their personal details are removed; the rest of the text is unchanged.

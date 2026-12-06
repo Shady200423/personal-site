@@ -4,8 +4,9 @@ summary: "A group course project at USI: the launch strategy and creative concep
 kind: Advertising campaign
 organisation: USI – Università della Svizzera italiana
 role: Member of a five-person group
-status: ongoing
+status: completed
 start: 2026-09-01
+end: 2026-12-01
 methods:
   - 4C context analysis
   - Brand extension theory
@@ -15,7 +16,7 @@ tags: [Advertising, Campaign strategy, Creative concept, Social media, Brand str
 order: 3
 ---
 
-This is a group project for the course Pubblicità (Advertising) at USI, still in progress. Our brief is to plan the Italian launch of Nutella Peanut, a new variant that combines the hazelnut spread with roasted peanuts. It is a student exercise: the campaign was not commissioned by Ferrero and the group has no affiliation with the brand.
+This was a group project for the course Pubblicità (Advertising) at USI. Our brief was to plan the Italian launch of Nutella Peanut, a new variant that combines the hazelnut spread with roasted peanuts. It is a student exercise: the campaign was not commissioned by Ferrero and the group has no affiliation with the brand.
 
 ## Research
 
@@ -30,7 +31,7 @@ We mapped the context with the 4C model: category, culture, consumer and company
 
 ## Creative concept
 
-The concept, *Inventa meno. Inventa meglio.* ("Invent less, invent better"), plays on the idea that innovation must be complicated. The spot follows five scenes: decades of rejected formulas in a laboratory; a colleague eating peanuts on a break; a quick mix of Nutella and peanuts; managers tasting it in silence before a measured verdict; and a closing pack shot with the claim. It is planned as a 30-second TV master with 9:16 cuts for social media.
+The concept, *Inventa meno. Inventa meglio.* ("Invent less, invent better"), plays on the idea that innovation must be complicated. The spot follows five scenes: decades of rejected formulas in a laboratory; a colleague eating peanuts on a break; a quick mix of Nutella and peanuts; managers tasting it in silence before a measured verdict; and a closing pack shot with the claim. We planned it as a 30-second TV master with 9:16 cuts for social media.
 
 ## Engagement
 

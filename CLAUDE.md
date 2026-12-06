@@ -28,7 +28,8 @@ Personal site of Nicola Paonessa (communication student, USI Lugano): profession
 - Keep JS minimal: small inline `<script>` modules per page; no frameworks without a concrete need.
 - Copy: plain, first-person, sentence case, no invented facts/metrics; distinguish completed/ongoing/planned.
 - `vercel.json` redirects: with `trailingSlash: true` Vercel matches sources *with* the trailing slash (`/en/about/`), so write sources that way and use `:path(.*)` for catch-alls.
-- Never publish phone numbers, home address, birth date, or third-party contact details (the MIKE certificate lives in git-ignored `private/` for this reason).
+- Never publish phone numbers, home address, birth date, or third-party contact details (the MIKE certificate lives in git-ignored `private/` for this reason). Redact third parties' personal data (e.g. interviewees) by rebuilding a document from clean text, never by drawing boxes over a PDF.
+- The CV PDF (`public/uploads/nicola-paonessa-cv.pdf`) is generated from `src/data/cv.json`: after changing the CV, run `npm run cv:pdf` and commit it.
 
 ## Design principles (details in DESIGN_SYSTEM.md)
 Editorial + academic minimalism: warm paper, black serif display (Newsreader), sans UI (Instrument Sans), periwinkle accent used sparingly, B&W photography, hairline rules, asymmetric 12-col grid. One orchestrated motion moment per page; respect `prefers-reduced-motion`.
