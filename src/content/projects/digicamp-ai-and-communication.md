@@ -1,5 +1,5 @@
 ---
-title: "DigiCamp USI — AI and Communication: From Strategy to Prompt"
+title: "DigiCamp USI — IA e Comunicazione: dal prompt alla strategia"
 summary: A theoretical and practical module I designed and taught on bringing generative AI into strategic communication workflows.
 kind: Teaching & AI education
 organisation: DigiCamp USI – Università della Svizzera italiana
@@ -28,7 +28,7 @@ coverColour: true
 coverCaption: "Mockup: the module's real title slide, projected in an illustrated lecture room. There are no photos of the lessons."
 ---
 
-DigiCamp is a USI initiative on digital skills. Between January and May 2026 I conceived, designed and taught a module called **AI and Communication: From Strategy to Prompt**.
+DigiCamp is a USI initiative on digital skills. Between January and May 2026 I conceived, designed and taught a module called **IA e Comunicazione: dal prompt alla strategia** (*AI and Communication: From Prompt to Strategy*).
 
 The idea behind it was simple: most introductions to generative AI start from the tool. I wanted to start from communication — from goals, audiences and messages — and only then show how a language model fits into that work.
 

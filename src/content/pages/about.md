@@ -29,7 +29,7 @@ Around the same time I worked as a video editor for a digital marketing agency i
 
 In 2024 I started my bachelor in communication at USI – Università della Svizzera italiana. University gave me a vocabulary and a method; working inside it gave me practice. I helped migrate the university's computers to a new operating system, interviewed children in primary schools for the MIKE study on children and media, and coordinated schools and questionnaires for the JAMES and ALICE research projects.
 
-In 2026 I designed and taught a module for DigiCamp USI, *AI and Communication: From Strategy to Prompt*, and began building the website of the Communication History Division of the International Communication Association.
+In 2026 I designed and taught a module for DigiCamp USI, *IA e Comunicazione: dal prompt alla strategia* (AI and Communication: From Prompt to Strategy), and began building the website of the Communication History Division of the International Communication Association.
 
 ## What I'm curious about
 
