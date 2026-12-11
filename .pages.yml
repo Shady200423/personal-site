@@ -123,6 +123,7 @@ content:
       - { name: abstract, label: Abstract, type: text, required: true }
       - { name: context, label: Context, type: string, description: "Course, programme or institution, e.g. Bachelor in Communication, USI." }
       - { name: pdf, label: PDF (optional), type: file, options: { media: uploads, extensions: [pdf] } }
+      - { name: doi, label: DOI (optional), type: string, description: "Only if the work has a DOI, e.g. from Zenodo. Write it without https://doi.org/, e.g. 10.5281/zenodo.25096936." }
       - { name: cover, label: Cover image (optional), type: image, description: "16:9, at least 1600px wide. Shown in black and white under the title, as the archive thumbnail and as the link preview. Without one, a generated graphic is used." }
       - { name: coverAlt, label: Cover description (alt text), type: string, description: "Describe the image for people who cannot see it." }
       - { name: coverCaption, label: Cover caption (optional), type: string, description: "Say what the image is, e.g. the paper's first pages, printed." }

@@ -47,6 +47,8 @@ const research = defineCollection({
     abstract: z.string(),
     context: optionalString,
     pdf: optionalString,
+    // Bare DOI (e.g. 10.5281/zenodo.25096936), only for work deposited with one; shown in the details and the citation.
+    doi: optionalString,
     // 16:9 image shown under the title and as the archive thumbnail; without one, a generated plate.
     cover: optionalString,
     coverAlt: z.string().default(""),

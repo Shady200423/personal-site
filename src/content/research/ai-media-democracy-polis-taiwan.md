@@ -5,6 +5,7 @@ status: completed
 date: 2026-06-08
 abstract: "The integration of artificial intelligence (AI) into media ecosystems threatens democracy through epistemic fragility and digitally mediated “sounding boxes.” The vTaiwan process demonstrates how AI‑supported tools like Polis can function as deliberative infrastructure, identifying common ground to mitigate polarization and support “positive alignment” toward human flourishing. Focusing on the intersection of AI, the digital public sphere, and deliberative democracy, this paper argues that AI is not inherently democratic or anti‑democratic. Instead, its effects depend on how it is embedded in socio‑technical systems such as vTaiwan, which reconfigure AI as assistive intelligence for large‑scale, structured public reasoning."
 pdf: /uploads/papers/ai-media-democracy-polis-taiwan.pdf
+doi: "10.5281/zenodo.25096936"
 context: "Course: Media and Global Challenges, Bachelor in Communication, USI – Università della Svizzera italiana"
 tags: [Artificial Intelligence, Democracy, Deliberation, Digital society, Platforms]
 cover: /src/assets/media/research-polis-taiwan.jpg

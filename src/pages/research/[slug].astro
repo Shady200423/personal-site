@@ -22,7 +22,8 @@ const { data } = item;
 const { Content } = await render(item);
 const isExternal = (url: string) => /^https?:\/\//.test(url);
 const [last, first] = [site.name.split(" ").slice(-1)[0], site.name.split(" ")[0]];
-const citation = `${last}, ${first[0]}. (${data.date.getUTCFullYear()}). ${data.title}${data.status !== "completed" ? " [in progress]" : ""}. ${researchTypeLabel(data.type)}${data.context ? `, ${data.context.replace(/^Course: /, "")}` : ""}.`;
+const doiUrl = data.doi ? `https://doi.org/${data.doi}` : undefined;
+const citation = `${last}, ${first[0]}. (${data.date.getUTCFullYear()}). ${data.title}${data.status !== "completed" ? " [in progress]" : ""}. ${researchTypeLabel(data.type)}${data.context ? `, ${data.context.replace(/^Course: /, "")}` : ""}.${doiUrl ? ` ${doiUrl}` : ""}`;
 const related = all
   .filter((r) => r.id !== item.id && r.data.tags.some((t) => data.tags.includes(t)))
   .slice(0, 3);
@@ -42,6 +43,7 @@ const jsonLd = {
   datePublished: isoDate(data.date),
   author: { "@id": `${new URL("/", Astro.site).href}#person` },
   keywords: data.tags.join(", "),
+  ...(data.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: data.doi }, sameAs: doiUrl } : {}),
   ...(data.pdf ? { encoding: { "@type": "MediaObject", contentUrl: new URL(data.pdf, Astro.site).href, encodingFormat: "application/pdf" } } : {})
 };
 ---
@@ -56,6 +58,7 @@ const jsonLd = {
         <div><dt>Status</dt><dd><span class="status" data-status={data.status}>{statusLabel(data.status)}</span></dd></div>
         <div><dt>{data.status === "completed" ? "Date" : "Last updated"}</dt><dd><time datetime={isoDate(data.date)}>{formatDate(data.date)}</time></dd></div>
         {data.context && <div class="wide"><dt>Context</dt><dd>{data.context}</dd></div>}
+        {data.doi && <div class="wide"><dt>DOI</dt><dd><a href={doiUrl}>{data.doi}</a></dd></div>}
       </dl>
     </header>
 

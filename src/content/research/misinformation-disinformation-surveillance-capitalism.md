@@ -5,6 +5,7 @@ status: completed
 date: 2026-06-08
 abstract: "This paper analyses the proliferation of information disorder in the contemporary digital public sphere, arguing that it is not a technical accident but a structural consequence of the current economic order. The discussion adopts Wardle and Derakhshan’s tripartite taxonomy of misinformation (unintentional sharing of falsehoods), disinformation (intentional creation and dissemination of false content to cause harm) and malinformation (accurate information shared out of context or with the intent to harm). Using the 2016 US election and the Brexit referendum as case studies, it shows how data extraction and emotional amplification have been deployed to distort political realities. The central thesis is that the primary engine of modern information disorder is the economic logic of surveillance capitalism, which structurally privileges engagement and behavioural prediction over truth (Zuboff, 2019, 2022). Cognitive heuristics, algorithmic architectures and strategic political communication operate within this macroeconomic framework, further entrenching an environment that is systematically vulnerable to manipulation."
 pdf: /uploads/papers/misinformation-disinformation-surveillance-capitalism.pdf
+doi: "10.5281/zenodo.25096938"
 context: "Course: Media and Global Challenges, Bachelor in Communication, USI – Università della Svizzera italiana"
 tags: [Disinformation, Surveillance capitalism, Social media, Political communication, Platforms]
 links:
