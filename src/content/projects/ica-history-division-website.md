@@ -4,8 +4,9 @@ summary: Architecture, development and launch of the official website of the Int
 kind: Web development & consulting
 organisation: International Communication Association (ICA) – Communication History Division
 role: Web Developer & Project Consultant
-status: ongoing
+status: completed
 start: 2026-05-01
+end: 2026-12-01
 responsibilities:
   - Defining the site architecture and choosing the technology stack
   - Advising the division on content-management workflows
@@ -50,4 +51,4 @@ I defined the structure of the site and the stack, built and integrated the fron
 
 ## Why it matters to me
 
-This project sits exactly where my interests meet: communication as an academic discipline, and the infrastructure that lets knowledge circulate. It is also ongoing — the site keeps evolving with the division's needs.
+This project sits exactly where my interests meet: communication as an academic discipline, and the infrastructure that lets knowledge circulate. The project was completed in December 2026. The site is online at icahistory.org, and the division can keep publishing on it through the CMS.
